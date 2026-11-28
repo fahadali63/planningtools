@@ -1,0 +1,647 @@
+{
+  "_label": "Typical value, verify for your project. These are NOT regulations. Edit them on the Settings page.",
+  "groups": [
+    {
+      "id": "traffic",
+      "title": "Traffic",
+      "items": [
+        {
+          "id": "pcu_rickshaw",
+          "label": "PCU: auto / chingchi rickshaw",
+          "value": 1.2,
+          "unit": "PCU"
+        },
+        {
+          "id": "sat_flow_lane",
+          "label": "Saturation flow per lane",
+          "value": 1800,
+          "unit": "PCU/h/lane"
+        },
+        {
+          "id": "lost_time_phase",
+          "label": "Lost time per phase",
+          "value": 4,
+          "unit": "s"
+        },
+        {
+          "id": "amber",
+          "label": "Amber (yellow) time",
+          "value": 3,
+          "unit": "s"
+        },
+        {
+          "id": "los_signal",
+          "label": "Signal LOS delay limits A/B/C/D/E (HCM-style)",
+          "value": [
+            10,
+            20,
+            35,
+            55,
+            80
+          ],
+          "unit": "s/veh"
+        },
+        {
+          "id": "los_vc",
+          "label": "Road LOS v/c limits A/B/C/D/E",
+          "value": [
+            0.35,
+            0.55,
+            0.77,
+            0.93,
+            1
+          ],
+          "unit": "v/c"
+        },
+        {
+          "id": "reaction_time",
+          "label": "Perception-reaction time",
+          "value": 2.5,
+          "unit": "s"
+        },
+        {
+          "id": "f_long",
+          "label": "Longitudinal friction factor",
+          "value": 0.35,
+          "unit": ""
+        },
+        {
+          "id": "f_side",
+          "label": "Side friction factor",
+          "value": 0.15,
+          "unit": ""
+        },
+        {
+          "id": "e_max",
+          "label": "Maximum superelevation",
+          "value": 0.07,
+          "unit": "m/m"
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "title": "Water, sewage, waste and energy",
+      "items": [
+        {
+          "id": "sewage_ratio",
+          "label": "Sewage as share of water supplied",
+          "value": 0.8,
+          "unit": "fraction"
+        },
+        {
+          "id": "elec_kw_hh",
+          "label": "Electric demand per household (after diversity)",
+          "value": 2,
+          "unit": "kW/household"
+        },
+        {
+          "id": "gas_m3_hh",
+          "label": "Gas use per household",
+          "value": 1.5,
+          "unit": "m³/household/day"
+        },
+        {
+          "id": "hh_size",
+          "label": "Average household size",
+          "value": 6.4,
+          "unit": "persons"
+        }
+      ]
+    },
+    {
+      "id": "drainage",
+      "title": "Drainage and runoff",
+      "items": [
+        {
+          "id": "c_roof",
+          "label": "Runoff coefficient: roofs",
+          "value": 0.85,
+          "unit": "C"
+        },
+        {
+          "id": "c_paved",
+          "label": "Runoff coefficient: paved roads/parking",
+          "value": 0.85,
+          "unit": "C"
+        },
+        {
+          "id": "c_gravel",
+          "label": "Runoff coefficient: gravel / kacha",
+          "value": 0.5,
+          "unit": "C"
+        },
+        {
+          "id": "c_bare",
+          "label": "Runoff coefficient: bare soil",
+          "value": 0.3,
+          "unit": "C"
+        },
+        {
+          "id": "c_lawn",
+          "label": "Runoff coefficient: lawns / parks",
+          "value": 0.2,
+          "unit": "C"
+        },
+        {
+          "id": "c_agri",
+          "label": "Runoff coefficient: agricultural land",
+          "value": 0.15,
+          "unit": "C"
+        },
+        {
+          "id": "n_concrete",
+          "label": "Manning n: concrete pipe",
+          "value": 0.013,
+          "unit": ""
+        },
+        {
+          "id": "n_pvc",
+          "label": "Manning n: PVC / HDPE pipe",
+          "value": 0.01,
+          "unit": ""
+        },
+        {
+          "id": "n_brick",
+          "label": "Manning n: brick drain",
+          "value": 0.015,
+          "unit": ""
+        },
+        {
+          "id": "n_earth",
+          "label": "Manning n: earthen channel",
+          "value": 0.025,
+          "unit": ""
+        },
+        {
+          "id": "v_min",
+          "label": "Minimum self-cleansing velocity",
+          "value": 0.6,
+          "unit": "m/s"
+        },
+        {
+          "id": "v_max",
+          "label": "Maximum velocity",
+          "value": 3,
+          "unit": "m/s"
+        },
+        {
+          "id": "c_roof_rwh",
+          "label": "Roof runoff coefficient for harvesting",
+          "value": 0.8,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "id": "sanitation",
+      "title": "Septic tank and soak pit (guidance factors)",
+      "items": [
+        {
+          "id": "septic_lpcd",
+          "label": "Wastewater to septic tank",
+          "value": 90,
+          "unit": "L/person/day"
+        },
+        {
+          "id": "septic_detention",
+          "label": "Detention time",
+          "value": 1,
+          "unit": "days"
+        },
+        {
+          "id": "septic_sludge",
+          "label": "Sludge accumulation",
+          "value": 30,
+          "unit": "L/person/year"
+        },
+        {
+          "id": "septic_desludge",
+          "label": "Desludging interval",
+          "value": 2,
+          "unit": "years"
+        },
+        {
+          "id": "septic_depth",
+          "label": "Liquid depth",
+          "value": 1.5,
+          "unit": "m"
+        },
+        {
+          "id": "septic_freeboard",
+          "label": "Freeboard",
+          "value": 0.3,
+          "unit": "m"
+        },
+        {
+          "id": "septic_lw",
+          "label": "Length : width",
+          "value": 2,
+          "unit": "ratio"
+        },
+        {
+          "id": "soak_rate",
+          "label": "Soak pit infiltration rate",
+          "value": 40,
+          "unit": "L/m²/day"
+        },
+        {
+          "id": "soak_dia",
+          "label": "Soak pit diameter",
+          "value": 1.5,
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "title": "Construction material ratios (RCC frame, per sq ft covered area)",
+      "items": [
+        {
+          "id": "mat_bricks",
+          "label": "Bricks",
+          "value": 25,
+          "unit": "nos/sq ft"
+        },
+        {
+          "id": "mat_cement",
+          "label": "Cement",
+          "value": 0.4,
+          "unit": "bags/sq ft"
+        },
+        {
+          "id": "mat_sand",
+          "label": "Sand",
+          "value": 1.8,
+          "unit": "cft/sq ft"
+        },
+        {
+          "id": "mat_crush",
+          "label": "Crush (aggregate)",
+          "value": 1,
+          "unit": "cft/sq ft"
+        },
+        {
+          "id": "mat_steel",
+          "label": "Steel",
+          "value": 3.5,
+          "unit": "kg/sq ft"
+        },
+        {
+          "id": "mat_concrete",
+          "label": "Concrete",
+          "value": 0.06,
+          "unit": "m³/sq ft"
+        },
+        {
+          "id": "mat_wastage",
+          "label": "Wastage allowance",
+          "value": 5,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "title": "Housing",
+      "items": [
+        {
+          "id": "vacancy",
+          "label": "Vacancy rate",
+          "value": 5,
+          "unit": "%"
+        },
+        {
+          "id": "density_du_acre",
+          "label": "Net density for land need",
+          "value": 10,
+          "unit": "DU/acre"
+        },
+        {
+          "id": "housing_share",
+          "label": "Share of income for housing",
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "id": "apt_efficiency",
+          "label": "Saleable / gross floor efficiency",
+          "value": 75,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "title": "Rooftop solar",
+      "items": [
+        {
+          "id": "pv_m2_per_kwp",
+          "label": "Panel area per kWp",
+          "value": 5,
+          "unit": "sq m/kWp"
+        },
+        {
+          "id": "pv_yield",
+          "label": "Specific yield (Punjab plains)",
+          "value": 1450,
+          "unit": "kWh/kWp/year"
+        },
+        {
+          "id": "pv_usable_roof",
+          "label": "Usable share of roof",
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "id": "pv_cost_kwp",
+          "label": "Installed cost",
+          "value": 150000,
+          "unit": "Rs/kWp"
+        },
+        {
+          "id": "pv_tariff",
+          "label": "Electricity tariff saved",
+          "value": 50,
+          "unit": "Rs/kWh"
+        },
+        {
+          "id": "grid_co2",
+          "label": "Grid emission factor",
+          "value": 0.45,
+          "unit": "kg CO2/kWh"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "title": "Trees, green and carbon",
+      "items": [
+        {
+          "id": "tree_canopy_m2",
+          "label": "Canopy of a mature street tree",
+          "value": 30,
+          "unit": "sq m"
+        },
+        {
+          "id": "cooling_per_pct",
+          "label": "Air cooling per 1% canopy cover (daytime)",
+          "value": 0.1,
+          "unit": "deg C"
+        },
+        {
+          "id": "tree_co2",
+          "label": "CO2 taken up by a mature tree",
+          "value": 20,
+          "unit": "kg/year"
+        },
+        {
+          "id": "green_m2_pp",
+          "label": "Green space target per person",
+          "value": 9,
+          "unit": "sq m/person"
+        },
+        {
+          "id": "ef_cement",
+          "label": "Embodied carbon: cement",
+          "value": 0.91,
+          "unit": "kg CO2e/kg"
+        },
+        {
+          "id": "ef_steel",
+          "label": "Embodied carbon: steel rebar",
+          "value": 1.99,
+          "unit": "kg CO2e/kg"
+        },
+        {
+          "id": "ef_brick",
+          "label": "Embodied carbon: fired clay brick (3 kg)",
+          "value": 0.65,
+          "unit": "kg CO2e/brick"
+        },
+        {
+          "id": "ef_sand",
+          "label": "Embodied carbon: sand",
+          "value": 0.0051,
+          "unit": "kg CO2e/kg"
+        },
+        {
+          "id": "ef_aggregate",
+          "label": "Embodied carbon: aggregate",
+          "value": 0.0048,
+          "unit": "kg CO2e/kg"
+        },
+        {
+          "id": "ef_asphalt",
+          "label": "Embodied carbon: asphalt",
+          "value": 0.191,
+          "unit": "kg CO2e/kg"
+        }
+      ]
+    },
+    {
+      "id": "disaster",
+      "title": "Disaster and emergency",
+      "items": [
+        {
+          "id": "shelter_covered_m2",
+          "label": "Covered shelter space per person",
+          "value": 3.5,
+          "unit": "sq m"
+        },
+        {
+          "id": "shelter_site_m2",
+          "label": "Camp site area per person",
+          "value": 45,
+          "unit": "sq m"
+        },
+        {
+          "id": "shelter_water",
+          "label": "Water per person (survival)",
+          "value": 15,
+          "unit": "L/day"
+        },
+        {
+          "id": "shelter_latrine",
+          "label": "Persons per latrine",
+          "value": 20,
+          "unit": "persons"
+        },
+        {
+          "id": "walk_speed",
+          "label": "Walking speed (evacuation)",
+          "value": 1.2,
+          "unit": "m/s"
+        },
+        {
+          "id": "exit_flow",
+          "label": "Specific flow through a door or exit",
+          "value": 1.3,
+          "unit": "persons/m/s"
+        },
+        {
+          "id": "resp_speed",
+          "label": "Emergency vehicle average speed (urban)",
+          "value": 30,
+          "unit": "km/h"
+        },
+        {
+          "id": "resp_turnout",
+          "label": "Turnout time",
+          "value": 1.5,
+          "unit": "min"
+        },
+        {
+          "id": "detour",
+          "label": "Road distance / straight-line distance",
+          "value": 1.3,
+          "unit": "ratio"
+        }
+      ]
+    },
+    {
+      "id": "housing2",
+      "title": "Housing and upgrading",
+      "items": [
+        {
+          "id": "lc_grey",
+          "label": "Low-cost house: grey structure",
+          "value": 2600,
+          "unit": "Rs/sq ft"
+        },
+        {
+          "id": "lc_finish",
+          "label": "Low-cost house: finishing",
+          "value": 1200,
+          "unit": "Rs/sq ft"
+        },
+        {
+          "id": "lc_services",
+          "label": "Plot services (roads, water, sewer) per plot",
+          "value": 350000,
+          "unit": "Rs/plot"
+        },
+        {
+          "id": "up_tap",
+          "label": "Households per public tap",
+          "value": 10,
+          "unit": "HH"
+        },
+        {
+          "id": "up_latrine",
+          "label": "Households per shared latrine",
+          "value": 5,
+          "unit": "HH"
+        },
+        {
+          "id": "up_light_m",
+          "label": "Spacing of street lights",
+          "value": 30,
+          "unit": "m"
+        },
+        {
+          "id": "up_drain_cost",
+          "label": "Drain cost",
+          "value": 9000,
+          "unit": "Rs/m"
+        },
+        {
+          "id": "up_paving_cost",
+          "label": "Street paving cost",
+          "value": 3500,
+          "unit": "Rs/sq m"
+        }
+      ]
+    },
+    {
+      "id": "publicspace",
+      "title": "Public space design",
+      "items": [
+        {
+          "id": "ps_play_pct",
+          "label": "Children play area share of a park",
+          "value": 10,
+          "unit": "%"
+        },
+        {
+          "id": "ps_paved_pct",
+          "label": "Paths and plazas share of a park",
+          "value": 15,
+          "unit": "%"
+        },
+        {
+          "id": "ps_bench_per_acre",
+          "label": "Benches per acre",
+          "value": 12,
+          "unit": "no./acre"
+        },
+        {
+          "id": "ps_trees_per_acre",
+          "label": "Trees per acre",
+          "value": 40,
+          "unit": "no./acre"
+        },
+        {
+          "id": "ps_light_spacing",
+          "label": "Path light spacing",
+          "value": 25,
+          "unit": "m"
+        },
+        {
+          "id": "ps_users_per_acre",
+          "label": "Peak users per acre",
+          "value": 100,
+          "unit": "persons"
+        }
+      ]
+    },
+    {
+      "id": "misc",
+      "title": "Other planning factors",
+      "items": [
+        {
+          "id": "physical_contingency",
+          "label": "Physical contingency (PC-I)",
+          "value": 5,
+          "unit": "%"
+        },
+        {
+          "id": "price_contingency",
+          "label": "Price contingency (PC-I)",
+          "value": 5,
+          "unit": "%"
+        },
+        {
+          "id": "transit_walk_m",
+          "label": "Walking catchment of a bus stop",
+          "value": 400,
+          "unit": "m"
+        },
+        {
+          "id": "access_walk_kmh",
+          "label": "Walking speed (accessibility)",
+          "value": 4.5,
+          "unit": "km/h"
+        },
+        {
+          "id": "epdo_fatal",
+          "label": "EPDO weight: fatal crash",
+          "value": 12,
+          "unit": "x PDO"
+        },
+        {
+          "id": "epdo_injury",
+          "label": "EPDO weight: injury crash",
+          "value": 3,
+          "unit": "x PDO"
+        },
+        {
+          "id": "pv2_warrant",
+          "label": "PV² warrant for a controlled crossing",
+          "value": 200000000,
+          "unit": "PV²"
+        }
+      ]
+    }
+  ]
+}

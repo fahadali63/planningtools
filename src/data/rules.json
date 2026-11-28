@@ -1,0 +1,4365 @@
+[
+  {
+    "id": "lda-bzr-2019-def-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Marlas)",
+    "page": 6,
+    "topic": "land units",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "lahore_sqft": 225,
+      "other_punjab_sqft": 272
+    },
+    "unit": "sq ft per marla",
+    "plain_english": "One marla is 225 sq ft in Lahore District and 272 sq ft in other districts of Punjab.",
+    "quote": "Marlas: means a size of land equal to 225 sq.ft. (20.91 sq.m) in case of Lahore District and 272 sq.ft."
+  },
+  {
+    "id": "lda-bzr-2019-def-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Kanal)",
+    "page": 6,
+    "topic": "land units",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": 20,
+    "unit": "marla per kanal",
+    "plain_english": "One kanal is 20 marla.",
+    "quote": "Kanal: means a size of land equal to 20 marlas."
+  },
+  {
+    "id": "lda-bzr-2019-def-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Acre)",
+    "page": 2,
+    "topic": "land units",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "sqft": 43560,
+      "sqm": 4047,
+      "sqyd": 4840,
+      "kanal": 9.68
+    },
+    "unit": "",
+    "plain_english": "One acre is 43,560 sq ft (4,047 sq m), 4,840 sq yd or 9.68 kanal.",
+    "quote": "Acre: means size of land equal to 43560 sq. ft (4047 sq.m) or 4840 sq. yards or 9.68 Kanals"
+  },
+  {
+    "id": "lda-bzr-2019-def-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Floor Area Ratio)",
+    "page": 5,
+    "topic": "FAR",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "formula",
+    "value": "FAR = aggregate covered area (excluding covered parking) / plot area",
+    "unit": "ratio",
+    "plain_english": "FAR is the total covered area of all floors (not counting covered parking) divided by the plot area.",
+    "quote": "the aggregate covered area of a building or buildings (excluding the area under covered parking) on a plot divided by the total area"
+  },
+  {
+    "id": "lda-bzr-2019-def-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Building Height)",
+    "page": 3,
+    "topic": "building height",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Measured from crown of road to top of parapet; mumty up to 9 ft 6 in excluded",
+    "unit": "ft",
+    "plain_english": "Building height is measured from the crown (centre top) of the road to the top of the parapet wall. Stair tower (mumty) up to 9 ft 6 in, lift heads and water tanks are not counted.",
+    "quote": "height of a building measured from the crown of the road to the top of the parapet wall"
+  },
+  {
+    "id": "lda-bzr-2019-def-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Low Rise / Multi-Storey Building)",
+    "page": 7,
+    "topic": "height zones",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "low_rise_below_ft": 48,
+      "medium_rise_1_ft": 90,
+      "medium_rise_2_ft": 120,
+      "high_rise_1_ft": 200,
+      "high_rise_2_ft": 300
+    },
+    "unit": "ft",
+    "plain_english": "Below 48 ft is low rise. Above 48 ft is multi-storey: medium rise 1 up to 90 ft, medium rise 2 up to 120 ft, high rise 1 up to 200 ft, high rise 2 up to 300 ft, skyscraper above 300 ft.",
+    "quote": "classified into medium rise 1(upto 90 feet), medium rise 2 (upto 120 feet), high rise 1(upto 200 feet), high rise 2 (upto 300 feet)"
+  },
+  {
+    "id": "lda-bzr-2019-def-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Farm House)",
+    "page": 5,
+    "topic": "farm house",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "agricultural",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 4,
+    "unit": "kanal",
+    "plain_english": "A farm house needs land of at least 4 kanal in an agriculture area of the Master Plan.",
+    "quote": "Farm House: means dwelling place attached to a farm on land having an area not less than four kanals"
+  },
+  {
+    "id": "lda-bzr-2019-def-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "1.1 (Mansion / Mega Project)",
+    "page": 7,
+    "topic": "plot categories",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "mansion_kanal_min_exclusive": 2,
+      "mansion_kanal_max": 60,
+      "mega_project_kanal_min_exclusive": 30
+    },
+    "unit": "kanal",
+    "plain_english": "A mansion is a residence of more than 2 kanal up to 60 kanal. A mega project is a mainly commercial multi-storey project on more than 30 kanal.",
+    "quote": "Mansion: means a large residence consisting of area more than 2 Kanal and upto maximum of 60 kanal"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.1(b)",
+    "page": 11,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 5,
+      "road_width_ft": 25.01,
+      "land_use": "residential",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 5,
+      "rear_ft": null,
+      "side_ft": null,
+      "side_note": "Not required"
+    },
+    "unit": "ft",
+    "plain_english": "Built-up area, road ROW above 25 ft: building line 5 ft, rear space not required, side space not required.",
+    "quote": "For the buildings abutting on roads having more than 25 ft (7.62 m) right of way, the mandatory open spaces shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.1(b)",
+    "page": 11,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 5,
+      "plot_size_max_marla": 10,
+      "road_width_ft": 25.01,
+      "land_use": "residential",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 5,
+      "rear_ft": 5,
+      "side_ft": null,
+      "side_note": "Not required"
+    },
+    "unit": "ft",
+    "plain_english": "Built-up area, road ROW above 25 ft: building line 5 ft, rear space 5 ft, side space not required.",
+    "quote": "For the buildings abutting on roads having more than 25 ft (7.62 m) right of way, the mandatory open spaces shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.1(b)",
+    "page": 11,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 30,
+      "road_width_ft": 25.01,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "plot_max_inclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 10,
+      "rear_ft": 7,
+      "side_ft": 5,
+      "side_note": "on one side"
+    },
+    "unit": "ft",
+    "plain_english": "Built-up area, road ROW above 25 ft: building line 10 ft, rear space 7 ft, side space 5 ft on one side.",
+    "quote": "For the buildings abutting on roads having more than 25 ft (7.62 m) right of way, the mandatory open spaces shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.1(b)",
+    "page": 11,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 30,
+      "plot_size_max_marla": 40,
+      "road_width_ft": 25.01,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 10,
+      "rear_ft": 7,
+      "side_ft": 5,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Built-up area, road ROW above 25 ft: building line 10 ft, rear space 7 ft, side space 5 ft on both sides.",
+    "quote": "For the buildings abutting on roads having more than 25 ft (7.62 m) right of way, the mandatory open spaces shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.1(b)",
+    "page": 11,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": null,
+      "road_width_ft": 25.01,
+      "land_use": "residential",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 20,
+      "rear_ft": 10,
+      "side_ft": 10,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Built-up area, road ROW above 25 ft: building line 20 ft, rear space 10 ft, side space 10 ft on both sides.",
+    "quote": "For the buildings abutting on roads having more than 25 ft (7.62 m) right of way, the mandatory open spaces shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.1(a)",
+    "page": 11,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "road_width_max_ft": 25
+    },
+    "rule_type": "text",
+    "value": "Building line as established by existing buildings; side and rear spaces as table 2.1.1(b)",
+    "unit": "",
+    "plain_english": "Built-up area on roads up to 25 ft ROW: the front building line follows the existing buildings on the street; side and rear spaces follow table 2.1.1(b).",
+    "quote": "the building line shall be as established by the buildings which are in existence but as far as side and rear spaces are concerned"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.2(a)",
+    "page": 11,
+    "topic": "building height",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "road_width_max_ft": 25
+    },
+    "rule_type": "max",
+    "value": 38,
+    "unit": "ft",
+    "plain_english": "Built-up area, road up to 25 ft ROW: a house (not an apartment building) may be at most 38 ft high.",
+    "quote": "measured from the crown of the road to the top of the parapet wall shall not exceed 38 ft"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.2(a)",
+    "page": 11,
+    "topic": "storey height",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 9.5,
+    "unit": "ft (clear height per storey)",
+    "plain_english": "Each storey (except basement) needs at least 9 ft 6 in clear height from finished floor to underside of slab.",
+    "quote": "the minimum clear height of each storey, other than the basement, shall not be less than 9-ft 6-inches (2.9m)"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-009",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.3",
+    "page": 11,
+    "topic": "ground coverage and FAR",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 5,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "road_width_max_ft": 25
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 85,
+      "max_far": 2,
+      "max_height_ft": 38,
+      "max_storeys": null
+    },
+    "unit": "% / ratio",
+    "plain_english": "Built-up area on roads up to 25 ft ROW: maximum ground coverage 85%, maximum FAR 1:2. Height limit 38 ft (clause 2.1.2a).",
+    "quote": "FAR and ground coverage on roads having right of way up to 25 ft (7.62m) shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-010",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.3",
+    "page": 11,
+    "topic": "ground coverage and FAR",
+    "applies_to": {
+      "plot_size_min_marla": 5,
+      "plot_size_max_marla": 10,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "road_width_max_ft": 25
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 80,
+      "max_far": 1.6,
+      "max_height_ft": 38,
+      "max_storeys": null
+    },
+    "unit": "% / ratio",
+    "plain_english": "Built-up area on roads up to 25 ft ROW: maximum ground coverage 80%, maximum FAR 1:1.6. Height limit 38 ft (clause 2.1.2a).",
+    "quote": "FAR and ground coverage on roads having right of way up to 25 ft (7.62m) shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-011",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.3",
+    "page": 11,
+    "topic": "ground coverage and FAR",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 20,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "road_width_max_ft": 25
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 70,
+      "max_far": 1.5,
+      "max_height_ft": 38,
+      "max_storeys": null
+    },
+    "unit": "% / ratio",
+    "plain_english": "Built-up area on roads up to 25 ft ROW: maximum ground coverage 70%, maximum FAR 1:1.5. Height limit 38 ft (clause 2.1.2a).",
+    "quote": "FAR and ground coverage on roads having right of way up to 25 ft (7.62m) shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-012",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.3",
+    "page": 11,
+    "topic": "ground coverage and FAR",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": 40,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "road_width_max_ft": 25
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 65,
+      "max_far": 1.4,
+      "max_height_ft": 38,
+      "max_storeys": null
+    },
+    "unit": "% / ratio",
+    "plain_english": "Built-up area on roads up to 25 ft ROW: maximum ground coverage 65%, maximum FAR 1:1.4. Height limit 38 ft (clause 2.1.2a).",
+    "quote": "FAR and ground coverage on roads having right of way up to 25 ft (7.62m) shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-013",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.3",
+    "page": 11,
+    "topic": "ground coverage and FAR",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "established_built_up",
+      "road_width_max_ft": 25
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 60,
+      "max_far": 1.3,
+      "max_height_ft": 38,
+      "max_storeys": null
+    },
+    "unit": "% / ratio",
+    "plain_english": "Built-up area on roads up to 25 ft ROW: maximum ground coverage 60%, maximum FAR 1:1.3. Height limit 38 ft (clause 2.1.2a).",
+    "quote": "FAR and ground coverage on roads having right of way up to 25 ft (7.62m) shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-res-builtup-014",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.3",
+    "page": 11,
+    "topic": "ground coverage and FAR",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 25.01,
+      "land_use": "residential",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "text",
+    "value": "As applicable in approved schemes (2.2.3)",
+    "unit": "",
+    "plain_english": "Built-up area on roads wider than 25 ft: use the approved-scheme limits in clause 2.2.3.",
+    "quote": "right of way, the FAR and ground coverage shall be as applicable in approved schemes."
+  },
+  {
+    "id": "lda-bzr-2019-res-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.4",
+    "page": 12,
+    "topic": "porch",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": 20,
+    "unit": "ft (porch length in side space)",
+    "plain_english": "A car porch up to 20 ft long is allowed in the side space. On corner plots it goes along the longer side.",
+    "quote": "Car porch not exceeding 20-ft (6.1m) in length shall be permissible in the side space."
+  },
+  {
+    "id": "lda-bzr-2019-res-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.1.5",
+    "page": 12,
+    "topic": "toilet in rear space",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": {
+      "area_sqft": 40,
+      "height_ft": 8
+    },
+    "unit": "sq ft / ft",
+    "plain_english": "A toilet/bath up to 40 sq ft and 8 ft high may be built in the rear corner against the dead wall.",
+    "quote": "A toilet / bathroom not exceeding 40 sq ft (3.72 sq.m) in area and 8 ft (2.44m) in height"
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.1",
+    "page": 12,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 5,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 5,
+      "rear_ft": 5,
+      "side_ft": null,
+      "side_note": "Not required"
+    },
+    "unit": "ft",
+    "plain_english": "Approved scheme: building line 5 ft, rear space 5 ft, side space not required.",
+    "quote": "2.2 Approved Schemes 2.2.1 Mandatory Open Space"
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.1",
+    "page": 12,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 5,
+      "plot_size_max_marla": 10,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 5,
+      "rear_ft": 5,
+      "side_ft": null,
+      "side_note": "Not required"
+    },
+    "unit": "ft",
+    "plain_english": "Approved scheme: building line 5 ft, rear space 5 ft, side space not required.",
+    "quote": "2.2 Approved Schemes 2.2.1 Mandatory Open Space"
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.1",
+    "page": 12,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 30,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme",
+      "plot_max_inclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 10,
+      "rear_ft": 7,
+      "side_ft": 5,
+      "side_note": "on one side"
+    },
+    "unit": "ft",
+    "plain_english": "Approved scheme: building line 10 ft, rear space 7 ft, side space 5 ft on one side.",
+    "quote": "2.2 Approved Schemes 2.2.1 Mandatory Open Space"
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.1",
+    "page": 12,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 30,
+      "plot_size_max_marla": 40,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme",
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 10,
+      "rear_ft": 7,
+      "side_ft": 5,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Approved scheme: building line 10 ft, rear space 7 ft, side space 5 ft on both sides.",
+    "quote": "2.2 Approved Schemes 2.2.1 Mandatory Open Space"
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.1",
+    "page": 12,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 20,
+      "rear_ft": 10,
+      "side_ft": 10,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Approved scheme: building line 20 ft, rear space 10 ft, side space 10 ft on both sides.",
+    "quote": "2.2 Approved Schemes 2.2.1 Mandatory Open Space"
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.1",
+    "page": 12,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 20,
+      "rear_ft": 13,
+      "side_ft": 13,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Approved scheme: building line 20 ft, rear space 13 ft, side space 13 ft on both sides.",
+    "quote": "2.2 Approved Schemes 2.2.1 Mandatory Open Space"
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.3",
+    "page": 13,
+    "topic": "ground coverage, FAR, height, storeys",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 5,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 80,
+      "max_far": 2.4,
+      "max_height_ft": 38,
+      "max_storeys": 3,
+      "storeys_note": "excluding basement",
+      "parking": "Optional"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Approved scheme house: max 3 storeys (basement excluded), max ground coverage 80%, max height 38 ft, max FAR 1:2.4. Basement counts in FAR. Parking optional.",
+    "quote": "Maximum ground coverage, height and floor area ratio (FAR) shall be as described",
+    "note": "Applies also to Predominantly Open Areas (clause 2.3.3) and to built-up areas on roads wider than 25 ft (2.1.2b, 2.1.3)."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.3",
+    "page": 13,
+    "topic": "ground coverage, FAR, height, storeys",
+    "applies_to": {
+      "plot_size_min_marla": 5,
+      "plot_size_max_marla": 10,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 75,
+      "max_far": 2.3,
+      "max_height_ft": 38,
+      "max_storeys": 3,
+      "storeys_note": "excluding basement",
+      "parking": "Optional"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Approved scheme house: max 3 storeys (basement excluded), max ground coverage 75%, max height 38 ft, max FAR 1:2.3. Basement counts in FAR. Parking optional.",
+    "quote": "Maximum ground coverage, height and floor area ratio (FAR) shall be as described",
+    "note": "Applies also to Predominantly Open Areas (clause 2.3.3) and to built-up areas on roads wider than 25 ft (2.1.2b, 2.1.3)."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-009",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.3",
+    "page": 13,
+    "topic": "ground coverage, FAR, height, storeys",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 20,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 70,
+      "max_far": 2.8,
+      "max_height_ft": 45,
+      "max_storeys": 3,
+      "storeys_note": "excluding basement",
+      "parking": "Optional"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Approved scheme house: max 3 storeys (basement excluded), max ground coverage 70%, max height 45 ft, max FAR 1:2.8. Basement counts in FAR. Parking optional.",
+    "quote": "Maximum ground coverage, height and floor area ratio (FAR) shall be as described",
+    "note": "Applies also to Predominantly Open Areas (clause 2.3.3) and to built-up areas on roads wider than 25 ft (2.1.2b, 2.1.3)."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-010",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.3",
+    "page": 13,
+    "topic": "ground coverage, FAR, height, storeys",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": 30,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme",
+      "plot_max_inclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 65,
+      "max_far": 2.6,
+      "max_height_ft": 45,
+      "max_storeys": 3,
+      "storeys_note": "excluding basement",
+      "parking": "Optional"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Approved scheme house: max 3 storeys (basement excluded), max ground coverage 65%, max height 45 ft, max FAR 1:2.6. Basement counts in FAR. Parking optional.",
+    "quote": "Maximum ground coverage, height and floor area ratio (FAR) shall be as described",
+    "note": "Applies also to Predominantly Open Areas (clause 2.3.3) and to built-up areas on roads wider than 25 ft (2.1.2b, 2.1.3)."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-011",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.3",
+    "page": 13,
+    "topic": "ground coverage, FAR, height, storeys",
+    "applies_to": {
+      "plot_size_min_marla": 30,
+      "plot_size_max_marla": 40,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme",
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 60,
+      "max_far": 2.4,
+      "max_height_ft": 45,
+      "max_storeys": 3,
+      "storeys_note": "excluding basement",
+      "parking": "Optional"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Approved scheme house: max 3 storeys (basement excluded), max ground coverage 60%, max height 45 ft, max FAR 1:2.4. Basement counts in FAR. Parking optional.",
+    "quote": "Maximum ground coverage, height and floor area ratio (FAR) shall be as described",
+    "note": "Applies also to Predominantly Open Areas (clause 2.3.3) and to built-up areas on roads wider than 25 ft (2.1.2b, 2.1.3)."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-012",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.3",
+    "page": 13,
+    "topic": "ground coverage, FAR, height, storeys",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "max_coverage_pct": 55,
+      "max_far": 2.2,
+      "max_height_ft": 45,
+      "max_storeys": 3,
+      "storeys_note": "excluding basement",
+      "parking": "Optional"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Approved scheme house: max 3 storeys (basement excluded), max ground coverage 55%, max height 45 ft, max FAR 1:2.2. Basement counts in FAR. Parking optional.",
+    "quote": "Maximum ground coverage, height and floor area ratio (FAR) shall be as described",
+    "note": "Applies also to Predominantly Open Areas (clause 2.3.3) and to built-up areas on roads wider than 25 ft (2.1.2b, 2.1.3)."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-013",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.3(a)",
+    "page": 13,
+    "topic": "FAR",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Basement is included in FAR",
+    "unit": "",
+    "plain_english": "For houses, basement floor area counts in the FAR.",
+    "quote": "Basement is included in FAR."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-014",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.7.1(a)",
+    "page": 17,
+    "topic": "storeys",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": 3,
+    "unit": "storeys",
+    "plain_english": "No house building plan is approved above 3 storeys.",
+    "quote": "No Building Plan shall be approved more than 3 storeys.",
+    "conflict": "Clause 2.2.3(b) mentions structural certificate \"above 38' (4 Storeys)\", while 2.2.3 and 2.7.1(a) cap houses at 3 storeys."
+  },
+  {
+    "id": "lda-bzr-2019-res-scheme-015",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.2.6",
+    "page": 13,
+    "topic": "farm house",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "farm_house",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "min_area_kanal": 4,
+      "max_storeys": 2,
+      "max_height_ft": 30,
+      "basements": 1,
+      "max_coverage_pct": 30,
+      "coverage_cap_note": "30% of 40 kanal for land above 40 kanal"
+    },
+    "unit": "",
+    "plain_english": "Farm house: minimum 4 kanal, max 2 storeys, max 30 ft high, one basement allowed, setbacks as for 2 kanal+ plots, max 30% ground coverage up to 40 kanal (above 40 kanal, coverage capped at 30% of 40 kanal).",
+    "quote": "The number of storey(s) permissible in a farm house shall not be more than two with a maximum building height of 30ft"
+  },
+  {
+    "id": "lda-bzr-2019-res-open-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.3.1",
+    "page": 14,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": "predominantly_open"
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "frontage_ft": "< 30",
+        "rear_ft": 5,
+        "side_ft": null,
+        "side_note": "Not required"
+      },
+      {
+        "frontage_ft": "30 to 50",
+        "rear_ft": 5,
+        "side_ft": 5,
+        "side_note": "both sides"
+      },
+      {
+        "frontage_ft": "> 50 to 70",
+        "rear_ft": 10,
+        "side_ft": 5,
+        "side_note": "both sides"
+      },
+      {
+        "frontage_ft": "> 70",
+        "rear_ft": 10,
+        "side_ft": 10,
+        "side_note": "both sides"
+      }
+    ],
+    "unit": "ft",
+    "plain_english": "Predominantly open areas: building line as approved schemes (2.2.1); rear and side spaces depend on plot frontage (under 30 ft, 30-50 ft, 50-70 ft, over 70 ft).",
+    "quote": "The permissible building line shall be the same as provided in section 2.2.1. The other mandatory spaces shall be as follows",
+    "note": "Table row alignment read from PDF text extraction; verify against the printed table before use."
+  },
+  {
+    "id": "lda-bzr-2019-res-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.4",
+    "page": 14,
+    "topic": "home office",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": 25,
+    "unit": "% of floor area",
+    "plain_english": "Up to 25% of a house floor area can be a professional office (doctor, lawyer, etc.) with permission.",
+    "quote": "A part, not exceeding 25% of the floor area of a residential building can be used subject to formal permission"
+  },
+  {
+    "id": "lda-bzr-2019-res-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.7 (iv)",
+    "page": 17,
+    "topic": "grey water",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Grey water treatment plant mandatory for plots 1 kanal and above",
+    "unit": "",
+    "plain_english": "Houses on 1 kanal or more must have a grey water treatment plant.",
+    "quote": "Grey water treatment plant is mandatory for plot size 1-Kanal and above."
+  },
+  {
+    "id": "lda-bzr-2019-res-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.7 (vi)",
+    "page": 17,
+    "topic": "rainwater recharge",
+    "applies_to": {
+      "plot_size_min_marla": 5,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null,
+      "plot_min_exclusive": true
+    },
+    "rule_type": "text",
+    "value": "Rain water invert well for houses above 5 marla",
+    "unit": "",
+    "plain_english": "Houses larger than 5 marla must provide a rain water invert (recharge) well.",
+    "quote": "Rain water invert wells for houses having area of more than 5 marla shall be provided to increase water aquifer level"
+  },
+  {
+    "id": "lda-bzr-2019-res-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.7 (vii)",
+    "page": 17,
+    "topic": "water tanks",
+    "applies_to": {
+      "plot_size_min_marla": 3,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Underground and overhead tanks for houses 3 marla and above",
+    "unit": "",
+    "plain_english": "Houses of 3 marla and above need both an underground and an overhead water tank.",
+    "quote": "Underground water tank and over head water tank shall be provided in all types ofresidential buildings having area of 3-marlas and above."
+  },
+  {
+    "id": "lda-bzr-2019-res-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.7 (xi)",
+    "page": 17,
+    "topic": "floor height",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": {
+      "floor_height_ft": 20,
+      "with_mezzanine_ft": 24,
+      "mezzanine_max_pct": 30
+    },
+    "unit": "ft",
+    "plain_english": "Floor height (not parking floors) may be up to 20 ft; with a mezzanine of at most 30% of floor area on one floor, up to 24 ft.",
+    "quote": "The Height of floor (other than parking floors) may be allowed upto 20 feet, depending on usage and structural stability."
+  },
+  {
+    "id": "lda-bzr-2019-apt-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5",
+    "page": 14,
+    "topic": "apartment building zones",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": 40,
+      "land_use": "apartment",
+      "area_type": null,
+      "zone": "Low Rise"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Low Rise",
+      "max_coverage_pct": 65,
+      "max_far": null,
+      "max_storeys": "G+3",
+      "max_height_ft": 48,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Apartment Low Rise: plot 2 kanal to under 4 kanal, road ROW at least 40 ft, coverage 65%, FAR not specified (N.A), G+3, height up to 48 ft.",
+    "quote": "The apartment building can be allowed in earmarked apartment site(s) in approved schemes, residential plot(s) in approved schemes and areas other than approved",
+    "note": "Table runs across PDF pages 14-15."
+  },
+  {
+    "id": "lda-bzr-2019-apt-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5",
+    "page": 14,
+    "topic": "apartment building zones",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": 40,
+      "land_use": "apartment",
+      "area_type": null,
+      "zone": "Medium Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-1",
+      "max_coverage_pct": 65,
+      "max_far": null,
+      "max_storeys": "G+6",
+      "max_height_ft": 90,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Apartment Medium Rise-1: plot 2 kanal to under 4 kanal, road ROW at least 40 ft, coverage 65%, FAR not specified (N.A), G+6, height up to 90 ft.",
+    "quote": "The apartment building can be allowed in earmarked apartment site(s) in approved schemes, residential plot(s) in approved schemes and areas other than approved",
+    "note": "Table runs across PDF pages 14-15."
+  },
+  {
+    "id": "lda-bzr-2019-apt-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5",
+    "page": 14,
+    "topic": "apartment building zones",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": 40,
+      "land_use": "apartment",
+      "area_type": null,
+      "zone": "Medium Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-2",
+      "max_coverage_pct": 65,
+      "max_far": 6,
+      "max_storeys": "G+11",
+      "max_height_ft": 160,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Apartment Medium Rise-2: plot 2 kanal to under 4 kanal, road ROW at least 40 ft, coverage 65%, FAR 1:6, G+11, height up to 160 ft.",
+    "quote": "The apartment building can be allowed in earmarked apartment site(s) in approved schemes, residential plot(s) in approved schemes and areas other than approved",
+    "conflict": "Apartment MR-2 height is 160 ft here (and 11.1(1)(c)(ii)) but MR-2 is 120 ft in clause 3.1.1 and the definitions.",
+    "note": "Table runs across PDF pages 14-15."
+  },
+  {
+    "id": "lda-bzr-2019-apt-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5",
+    "page": 14,
+    "topic": "apartment building zones",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": 160,
+      "road_width_ft": 60,
+      "land_use": "apartment",
+      "area_type": null,
+      "zone": "High Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-1",
+      "max_coverage_pct": 65,
+      "max_far": 10,
+      "max_storeys": "G+14+Service Floor",
+      "max_height_ft": 200,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Apartment High Rise-1: plot 4 kanal to under 8 kanal, road ROW at least 60 ft, coverage 65%, FAR 1:10, G+14+Service Floor, height up to 200 ft.",
+    "quote": "The apartment building can be allowed in earmarked apartment site(s) in approved schemes, residential plot(s) in approved schemes and areas other than approved",
+    "note": "Table runs across PDF pages 14-15."
+  },
+  {
+    "id": "lda-bzr-2019-apt-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5",
+    "page": 14,
+    "topic": "apartment building zones",
+    "applies_to": {
+      "plot_size_min_marla": 160,
+      "plot_size_max_marla": 240,
+      "road_width_ft": 80,
+      "land_use": "apartment",
+      "area_type": null,
+      "zone": "High Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-2",
+      "max_coverage_pct": 65,
+      "max_far": 12,
+      "max_storeys": "G+23+Service Floor",
+      "max_height_ft": 300,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Apartment High Rise-2: plot 8 kanal to under 12 kanal, road ROW at least 80 ft, coverage 65%, FAR 1:12, G+23+Service Floor, height up to 300 ft.",
+    "quote": "The apartment building can be allowed in earmarked apartment site(s) in approved schemes, residential plot(s) in approved schemes and areas other than approved",
+    "note": "Table runs across PDF pages 14-15."
+  },
+  {
+    "id": "lda-bzr-2019-apt-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5",
+    "page": 14,
+    "topic": "apartment building zones",
+    "applies_to": {
+      "plot_size_min_marla": 240,
+      "plot_size_max_marla": null,
+      "road_width_ft": 80,
+      "land_use": "apartment",
+      "area_type": null,
+      "zone": "Skyscraper"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Skyscraper",
+      "max_coverage_pct": 50,
+      "max_far": "formula: 0.04 x height (ft)",
+      "max_storeys": "No restriction (NOC from CAA)",
+      "max_height_ft": null,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Apartment Skyscraper: plot 12 kanal and above, road ROW at least 80 ft, coverage 50%, FAR formula: 0.04 x height (ft), No restriction (NOC from CAA), height above 300 ft.",
+    "quote": "The apartment building can be allowed in earmarked apartment site(s) in approved schemes, residential plot(s) in approved schemes and areas other than approved",
+    "note": "Table runs across PDF pages 14-15."
+  },
+  {
+    "id": "lda-bzr-2019-apt-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5(a)",
+    "page": 15,
+    "topic": "apartment setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "apartment",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "plot": "2 kanal to < 4 kanal",
+        "building_line_ft": 30,
+        "rear_ft": 10,
+        "side_ft": 10,
+        "side_note": "both sides"
+      },
+      {
+        "plot": "4 kanal & above",
+        "building_line_ft": 30,
+        "rear_ft": 13,
+        "side_ft": 13,
+        "side_note": "both sides"
+      }
+    ],
+    "unit": "ft",
+    "plain_english": "Apartment buildings: building line 30 ft; rear and side spaces 10 ft (2 to under 4 kanal) or 13 ft (4 kanal and above) on both sides.",
+    "quote": "Mandatory Open Space For Apartment Building shall be as follows"
+  },
+  {
+    "id": "lda-bzr-2019-apt-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5 (vi)",
+    "page": 16,
+    "topic": "apartment height",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "apartment",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 48,
+    "unit": "ft",
+    "plain_english": "An apartment building is not allowed with a height less than 48 ft.",
+    "quote": "Apartment Building shall not be allowed with height less than 48 feet."
+  },
+  {
+    "id": "lda-bzr-2019-apt-009",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5 (iv)",
+    "page": 16,
+    "topic": "extra height charges",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "apartment_rs_per_sqft": 200,
+      "commercial_rs_per_sqft": 120,
+      "above_ft": 38
+    },
+    "unit": "Rs per sq ft of covered area",
+    "plain_english": "Extra height charges above 38 ft: Rs 200 per sq ft of covered area for apartments, Rs 120 per sq ft for commercial buildings.",
+    "quote": "Extra Height Charges above 38 feet (Rs. 200/- per sft of covered area for apartment building & Rs.120/- per sft for commercial building)"
+  },
+  {
+    "id": "lda-bzr-2019-apt-010",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.5 (viii)",
+    "page": 16,
+    "topic": "convenience shops in apartments",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "apartment",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "shop_max_sqft": 350,
+      "upto_2_kanal_shops": 1,
+      "above_2_to_8_kanal_shops": 2,
+      "max_pct_ground_floor": 5
+    },
+    "unit": "",
+    "plain_english": "Apartments may have convenience shops on the ground floor (max 350 sq ft each): one shop up to 2 kanal, two shops above 2 up to 8 kanal; total not more than 5% of ground floor covered area, not on the road side.",
+    "quote": "Optional provision of a single muhalla shop (max. area 350 sft.) on ground floor upto plot size of 2-Kanal apartment building."
+  },
+  {
+    "id": "lda-bzr-2019-apt-011",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "2.6 (ii)",
+    "page": 16,
+    "topic": "motorcycle parking",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "formula",
+    "value": "motorcycle area = 0.16 x total car parking area",
+    "unit": "",
+    "plain_english": "In addition to car parking, provide motorcycle parking area equal to 16% of the total car parking area.",
+    "quote": "In addition to car parking space, an area equal to 16% of the total car parking area shall be provided for motor cycle."
+  },
+  {
+    "id": "lda-bzr-2019-com-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.1.1",
+    "page": 18,
+    "topic": "commercial building zones",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 20,
+      "road_width_ft": 30,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road",
+      "zone": "Low Rise"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Low Rise",
+      "max_coverage_pct": 65,
+      "max_far": null,
+      "max_storeys": "G+3",
+      "max_height_ft": 50,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Commercial (CBD, commercial roads, converted plots) Low Rise: plot 10 marla to under 1 kanal, ROW at least 30 ft, coverage 65%, FAR N.A, G+3, height up to 50 ft.",
+    "quote": "Allowed Coverage, FAR, No. of Storey, Height, Plot Size and but Minimum ROW of Roadare as under",
+    "conflict": "Low Rise is \"Upto 50 feet\" in table 3.1.1 but \"Upto 48 feet\" in 11.1 and the Low Rise definition.",
+    "note": "Table runs across PDF pages 18-19."
+  },
+  {
+    "id": "lda-bzr-2019-com-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.1.1",
+    "page": 18,
+    "topic": "commercial building zones",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": 40,
+      "road_width_ft": 40,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road",
+      "zone": "Medium Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-1",
+      "max_coverage_pct": 65,
+      "max_far": null,
+      "max_storeys": "G+6",
+      "max_height_ft": 90,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Commercial (CBD, commercial roads, converted plots) Medium Rise-1: plot 1 kanal to under 2 kanal, ROW at least 40 ft, coverage 65%, FAR N.A, G+6, height up to 90 ft.",
+    "quote": "Allowed Coverage, FAR, No. of Storey, Height, Plot Size and but Minimum ROW of Roadare as under",
+    "note": "Table runs across PDF pages 18-19."
+  },
+  {
+    "id": "lda-bzr-2019-com-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.1.1",
+    "page": 18,
+    "topic": "commercial building zones",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": 40,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road",
+      "zone": "Medium Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-2",
+      "max_coverage_pct": 65,
+      "max_far": 6,
+      "max_storeys": "G+9",
+      "max_height_ft": 120,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Commercial (CBD, commercial roads, converted plots) Medium Rise-2: plot 2 kanal to under 4 kanal, ROW at least 40 ft, coverage 65%, FAR 1:6, G+9, height up to 120 ft.",
+    "quote": "Allowed Coverage, FAR, No. of Storey, Height, Plot Size and but Minimum ROW of Roadare as under",
+    "note": "Table runs across PDF pages 18-19."
+  },
+  {
+    "id": "lda-bzr-2019-com-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.1.1",
+    "page": 18,
+    "topic": "commercial building zones",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": 120,
+      "road_width_ft": 50,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road",
+      "zone": "High Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-1",
+      "max_coverage_pct": 65,
+      "max_far": 10,
+      "max_storeys": "G+14+Service Floor",
+      "max_height_ft": 200,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Commercial (CBD, commercial roads, converted plots) High Rise-1: plot 4 kanal to under 6 kanal, ROW at least 50 ft, coverage 65%, FAR 1:10, G+14+Service Floor, height up to 200 ft.",
+    "quote": "Allowed Coverage, FAR, No. of Storey, Height, Plot Size and but Minimum ROW of Roadare as under",
+    "note": "Table runs across PDF pages 18-19."
+  },
+  {
+    "id": "lda-bzr-2019-com-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.1.1",
+    "page": 18,
+    "topic": "commercial building zones",
+    "applies_to": {
+      "plot_size_min_marla": 120,
+      "plot_size_max_marla": 240,
+      "road_width_ft": 80,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road",
+      "zone": "High Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-2",
+      "max_coverage_pct": 65,
+      "max_far": 12,
+      "max_storeys": "G+23+Service Floor",
+      "max_height_ft": 300,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Commercial (CBD, commercial roads, converted plots) High Rise-2: plot 6 kanal to under 12 kanal, ROW at least 80 ft, coverage 65%, FAR 1:12, G+23+Service Floor, height up to 300 ft.",
+    "quote": "Allowed Coverage, FAR, No. of Storey, Height, Plot Size and but Minimum ROW of Roadare as under",
+    "note": "Table runs across PDF pages 18-19."
+  },
+  {
+    "id": "lda-bzr-2019-com-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.1.1",
+    "page": 18,
+    "topic": "commercial building zones",
+    "applies_to": {
+      "plot_size_min_marla": 240,
+      "plot_size_max_marla": null,
+      "road_width_ft": 80,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road",
+      "zone": "Skyscraper"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Skyscraper",
+      "max_coverage_pct": 50,
+      "max_far": "formula: 0.04 x height (ft)",
+      "max_storeys": "No restriction (NOC from CAA)",
+      "max_height_ft": null,
+      "parking": "As per clause 3.11 by use"
+    },
+    "unit": "% / ratio / ft",
+    "plain_english": "Commercial (CBD, commercial roads, converted plots) Skyscraper: plot 12 kanal and above, ROW at least 80 ft, coverage 50%, FAR formula: 0.04 x height (ft), No restriction (NOC from CAA), height above 300 ft.",
+    "quote": "Allowed Coverage, FAR, No. of Storey, Height, Plot Size and but Minimum ROW of Roadare as under",
+    "note": "Table runs across PDF pages 18-19."
+  },
+  {
+    "id": "lda-bzr-2019-com-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.1.1 (Skyscraper)",
+    "page": 19,
+    "topic": "FAR",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": null,
+      "zone": "Skyscraper"
+    },
+    "rule_type": "formula",
+    "value": "FAR = 0.04 x proposed height (ft), for height above 300 ft",
+    "unit": "ratio",
+    "plain_english": "Above 300 ft, FAR grows with height: FAR = 0.04 x height in feet (e.g. 400 ft gives FAR 16).",
+    "quote": "Above 300 feet increase in F.A.R @ 4% Proportionate to height (e.g if height is 400 ft then F.A.R will be 400*0.04=16)"
+  },
+  {
+    "id": "lda-bzr-2019-com-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.2.1 / 3.3.1",
+    "page": 19,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre"
+    },
+    "rule_type": "text",
+    "value": "No mandatory open spaces",
+    "unit": "",
+    "plain_english": "Plots in the CBD and in main civic/commercial and neighbourhood centres need no mandatory open spaces (arcade level within 6 in of road).",
+    "quote": "No mandatory open spaces are required in commercial /office building use in the main Civic and Commercial Centers"
+  },
+  {
+    "id": "lda-bzr-2019-civic-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2",
+    "page": 19,
+    "topic": "civic and commercial centre zones",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 4,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "zone": "Low Rise"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Low Rise",
+      "coverage": "7/8 of plot on ground floor (incl. arcade) and 3/4 on upper floors",
+      "max_coverage_pct": 87.5,
+      "upper_floor_coverage_pct": 75,
+      "max_far": null,
+      "max_storeys": "G+2",
+      "max_height_ft": 38,
+      "parking": "Not Required"
+    },
+    "unit": "",
+    "plain_english": "Main civic/commercial centre Low Rise: ground floor coverage 7/8 of plot, upper floors 3/4, G+2, height up to 38 ft, FAR N.A, parking: Not Required.",
+    "quote": "Main Civic and Commercial Centers & Neighborhood Commercial Areas",
+    "note": "Table runs across PDF pages 19-20."
+  },
+  {
+    "id": "lda-bzr-2019-civic-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2",
+    "page": 19,
+    "topic": "civic and commercial centre zones",
+    "applies_to": {
+      "plot_size_min_marla": 4,
+      "plot_size_max_marla": 10,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "zone": "Low Rise"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Low Rise",
+      "coverage": "7/8 of plot on ground floor (incl. arcade) and 3/4 on upper floors",
+      "max_coverage_pct": 87.5,
+      "upper_floor_coverage_pct": 75,
+      "max_far": null,
+      "max_storeys": "G+5",
+      "max_height_ft": 72,
+      "parking": "Not Required"
+    },
+    "unit": "",
+    "plain_english": "Main civic/commercial centre Low Rise: ground floor coverage 7/8 of plot, upper floors 3/4, G+5, height up to 72 ft, FAR N.A, parking: Not Required.",
+    "quote": "Main Civic and Commercial Centers & Neighborhood Commercial Areas",
+    "note": "Table runs across PDF pages 19-20."
+  },
+  {
+    "id": "lda-bzr-2019-civic-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2",
+    "page": 19,
+    "topic": "civic and commercial centre zones",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 40,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "zone": "Medium Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-1",
+      "coverage": "7/8 of plot on ground floor (incl. arcade) and 3/4 on upper floors",
+      "max_coverage_pct": 87.5,
+      "upper_floor_coverage_pct": 75,
+      "max_far": null,
+      "max_storeys": "G+6",
+      "max_height_ft": 90,
+      "parking": "Not Required"
+    },
+    "unit": "",
+    "plain_english": "Main civic/commercial centre Medium Rise-1: ground floor coverage 7/8 of plot, upper floors 3/4, G+6, height up to 90 ft, FAR N.A, parking: Not Required.",
+    "quote": "Main Civic and Commercial Centers & Neighborhood Commercial Areas",
+    "note": "Table runs across PDF pages 19-20."
+  },
+  {
+    "id": "lda-bzr-2019-civic-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2",
+    "page": 19,
+    "topic": "civic and commercial centre zones",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "zone": "Medium Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-2",
+      "coverage": "7/8 of plot on ground floor (incl. arcade) and 3/4 on upper floors",
+      "max_coverage_pct": 87.5,
+      "upper_floor_coverage_pct": 75,
+      "max_far": 5.5,
+      "max_storeys": "G+9",
+      "max_height_ft": 120,
+      "parking": "Not Required"
+    },
+    "unit": "",
+    "plain_english": "Main civic/commercial centre Medium Rise-2: ground floor coverage 7/8 of plot, upper floors 3/4, G+9, height up to 120 ft, FAR 1:5.5, parking: Not Required.",
+    "quote": "Main Civic and Commercial Centers & Neighborhood Commercial Areas",
+    "note": "Table runs across PDF pages 19-20."
+  },
+  {
+    "id": "lda-bzr-2019-civic-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2",
+    "page": 19,
+    "topic": "civic and commercial centre zones",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": 160,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "zone": "High Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-1",
+      "coverage": "7/8 of plot on ground floor (incl. arcade) and 3/4 on upper floors",
+      "max_coverage_pct": 87.5,
+      "upper_floor_coverage_pct": 75,
+      "max_far": 8,
+      "max_storeys": "G+14+Service Floor",
+      "max_height_ft": 200,
+      "parking": "One car space for 1200 sft useable area"
+    },
+    "unit": "",
+    "plain_english": "Main civic/commercial centre High Rise-1: ground floor coverage 7/8 of plot, upper floors 3/4, G+14+Service Floor, height up to 200 ft, FAR 1:8, parking: One car space for 1200 sft useable area.",
+    "quote": "Main Civic and Commercial Centers & Neighborhood Commercial Areas",
+    "note": "Table runs across PDF pages 19-20."
+  },
+  {
+    "id": "lda-bzr-2019-civic-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2",
+    "page": 19,
+    "topic": "civic and commercial centre zones",
+    "applies_to": {
+      "plot_size_min_marla": 160,
+      "plot_size_max_marla": 240,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "zone": "High Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-2",
+      "coverage": "7/8 of plot on ground floor (incl. arcade) and 3/4 on upper floors",
+      "max_coverage_pct": 87.5,
+      "upper_floor_coverage_pct": 75,
+      "max_far": 12,
+      "max_storeys": "G+23+Service Floor",
+      "max_height_ft": 300,
+      "parking": "One car space for 1200 sft useable area"
+    },
+    "unit": "",
+    "plain_english": "Main civic/commercial centre High Rise-2: ground floor coverage 7/8 of plot, upper floors 3/4, G+23+Service Floor, height up to 300 ft, FAR 1:12, parking: One car space for 1200 sft useable area.",
+    "quote": "Main Civic and Commercial Centers & Neighborhood Commercial Areas",
+    "note": "Table runs across PDF pages 19-20."
+  },
+  {
+    "id": "lda-bzr-2019-civic-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2",
+    "page": 19,
+    "topic": "civic and commercial centre zones",
+    "applies_to": {
+      "plot_size_min_marla": 240,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "zone": "Skyscraper"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Skyscraper",
+      "coverage": "7/8 of plot on ground floor (incl. arcade) and 3/4 on upper floors",
+      "max_coverage_pct": 87.5,
+      "upper_floor_coverage_pct": 75,
+      "max_far": "formula: 0.04 x height (ft)",
+      "max_storeys": "No restriction (NOC from CAA)",
+      "max_height_ft": null,
+      "parking": "One car space for 1200 sft useable area"
+    },
+    "unit": "",
+    "plain_english": "Main civic/commercial centre Skyscraper: ground floor coverage 7/8 of plot, upper floors 3/4, No restriction (NOC from CAA), height above 300 ft, FAR formula: 0.04 x height (ft), parking: One car space for 1200 sft useable area.",
+    "quote": "Main Civic and Commercial Centers & Neighborhood Commercial Areas",
+    "note": "Table runs across PDF pages 19-20."
+  },
+  {
+    "id": "lda-bzr-2019-civic-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.3.2(a)",
+    "page": 20,
+    "topic": "basement",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 20,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "civic_commercial_centre",
+      "plot_max_inclusive": true
+    },
+    "rule_type": "max",
+    "value": 12,
+    "unit": "ft basement depth (one basement, plots up to 1 kanal)",
+    "plain_english": "Commercial plots up to 1 kanal may have only one basement, at most 12 ft deep from road level.",
+    "quote": "Only one basement is allowed with a maximum depth of 12ft (3.66m) from the road level for plot area up to 1 kanal."
+  },
+  {
+    "id": "lda-bzr-2019-conv-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.6.1",
+    "page": 21,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 5,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": null,
+      "building_line_note": "As specified by the Commercialization Committee",
+      "rear_ft": 5,
+      "side_ft": null,
+      "side_note": "Not Required"
+    },
+    "unit": "ft",
+    "plain_english": "Converted commercial plot: building line set by the Commercialization Committee; rear space 5 ft; side space not required.",
+    "quote": "The building lines for all categories of converted plots shall be as specified by the Commercialization Committee."
+  },
+  {
+    "id": "lda-bzr-2019-conv-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.6.1",
+    "page": 21,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 5,
+      "plot_size_max_marla": 10,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": null,
+      "building_line_note": "As specified by the Commercialization Committee",
+      "rear_ft": 5,
+      "side_ft": null,
+      "side_note": "Not Required"
+    },
+    "unit": "ft",
+    "plain_english": "Converted commercial plot: building line set by the Commercialization Committee; rear space 5 ft; side space not required.",
+    "quote": "The building lines for all categories of converted plots shall be as specified by the Commercialization Committee."
+  },
+  {
+    "id": "lda-bzr-2019-conv-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.6.1",
+    "page": 21,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 30,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": null,
+      "building_line_note": "As specified by the Commercialization Committee",
+      "rear_ft": 7,
+      "side_ft": 5,
+      "side_note": "on one side"
+    },
+    "unit": "ft",
+    "plain_english": "Converted commercial plot: building line set by the Commercialization Committee; rear space 7 ft; side space 5 ft on one side.",
+    "quote": "The building lines for all categories of converted plots shall be as specified by the Commercialization Committee."
+  },
+  {
+    "id": "lda-bzr-2019-conv-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.6.1",
+    "page": 21,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 30,
+      "plot_size_max_marla": 40,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road",
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": null,
+      "building_line_note": "As specified by the Commercialization Committee",
+      "rear_ft": 7,
+      "side_ft": 5,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Converted commercial plot: building line set by the Commercialization Committee; rear space 7 ft; side space 5 ft on both sides.",
+    "quote": "The building lines for all categories of converted plots shall be as specified by the Commercialization Committee."
+  },
+  {
+    "id": "lda-bzr-2019-conv-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.6.1",
+    "page": 21,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": null,
+      "building_line_note": "As specified by the Commercialization Committee",
+      "rear_ft": 10,
+      "side_ft": 10,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Converted commercial plot: building line set by the Commercialization Committee; rear space 10 ft; side space 10 ft on both sides.",
+    "quote": "The building lines for all categories of converted plots shall be as specified by the Commercialization Committee."
+  },
+  {
+    "id": "lda-bzr-2019-conv-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.6.1",
+    "page": 21,
+    "topic": "setbacks",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": "converted_or_commercial_road"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": null,
+      "building_line_note": "As specified by the Commercialization Committee",
+      "rear_ft": 13,
+      "side_ft": 13,
+      "side_note": "on both sides"
+    },
+    "unit": "ft",
+    "plain_english": "Converted commercial plot: building line set by the Commercialization Committee; rear space 13 ft; side space 13 ft on both sides.",
+    "quote": "The building lines for all categories of converted plots shall be as specified by the Commercialization Committee."
+  },
+  {
+    "id": "lda-bzr-2019-com-009",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.8.1",
+    "page": 22,
+    "topic": "bus stand",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "bus_stand",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "max_height_ft": 30,
+      "max_floors": 2,
+      "max_covered_pct": 20,
+      "building_line_ft": 20,
+      "other_sides_ft": 10
+    },
+    "unit": "",
+    "plain_english": "Bus/minibus stand: structures max 30 ft or 2 floors, covered area (excluding parking sheds) max 20% of plot, building line 20 ft and 10 ft on the other three sides.",
+    "quote": "Covered area excluding parking sheds shall not exceed 20% of the plot area."
+  },
+  {
+    "id": "lda-bzr-2019-com-010",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.8.2",
+    "page": 22,
+    "topic": "filling station",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 80,
+      "land_use": "filling_station",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "type": "Petrol",
+        "min_area_kanal": 1.5,
+        "min_row_ft": 80,
+        "min_front_ft": 70
+      },
+      {
+        "type": "CNG",
+        "min_area_kanal": 1,
+        "min_row_ft": 80,
+        "min_front_ft": 60
+      }
+    ],
+    "unit": "",
+    "plain_english": "Petrol pump: min 1.5 kanal, 80 ft ROW, 70 ft frontage. CNG station: min 1 kanal, 80 ft ROW, 60 ft frontage. Building line 20 ft, 5 ft on sides and rear, single storey.",
+    "quote": "A minimum of 20 ft (6.1m) building line shall be provided.",
+    "note": "Minimum area table is on PDF page 23."
+  },
+  {
+    "id": "lda-bzr-2019-com-011",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.8.3",
+    "page": 23,
+    "topic": "marriage hall / theatre",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "assembly",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "min_plot_kanal": 4,
+      "building_line_ft": 40,
+      "rear_side_ft": 15
+    },
+    "unit": "",
+    "plain_english": "Theatres, concert/marriage/banquet/exhibition halls and clubs need at least 4 kanal, building line 40 ft, rear and side spaces 15 ft.",
+    "quote": "minimum plot size of 4 kanals with a building line of 40ft and each of the rear and side spaces of 15ft."
+  },
+  {
+    "id": "lda-bzr-2019-pub-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.1",
+    "page": 24,
+    "topic": "public building setbacks and coverage",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 20,
+      "road_width_ft": null,
+      "land_use": "public_building",
+      "area_type": "approved_scheme",
+      "plot_max_inclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 10,
+      "rear_ft": 5,
+      "side_ft": 5,
+      "side_note": "on both sides",
+      "max_coverage_pct": 65,
+      "pick_drop": "Optional"
+    },
+    "unit": "ft / %",
+    "plain_english": "Public building site in approved scheme: building line 10 ft, rear 5 ft, sides 5 ft each, max coverage 65%, pick and drop: Optional.",
+    "quote": "Regulations for Sites Reserved for Public Buildings in Approved Housing Schemes",
+    "note": "Pick-and-drop column alignment read from PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.1",
+    "page": 24,
+    "topic": "public building setbacks and coverage",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": 40,
+      "road_width_ft": null,
+      "land_use": "public_building",
+      "area_type": "approved_scheme",
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 20,
+      "rear_ft": 10,
+      "side_ft": 10,
+      "side_note": "on both sides",
+      "max_coverage_pct": 60,
+      "pick_drop": "One drop lane in setback area"
+    },
+    "unit": "ft / %",
+    "plain_english": "Public building site in approved scheme: building line 20 ft, rear 10 ft, sides 10 ft each, max coverage 60%, pick and drop: One drop lane in setback area.",
+    "quote": "Regulations for Sites Reserved for Public Buildings in Approved Housing Schemes",
+    "note": "Pick-and-drop column alignment read from PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.1",
+    "page": 24,
+    "topic": "public building setbacks and coverage",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": null,
+      "land_use": "public_building",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 25,
+      "rear_ft": 10,
+      "side_ft": 10,
+      "side_note": "on both sides",
+      "max_coverage_pct": 55,
+      "pick_drop": "1 drop lane of 10 ft"
+    },
+    "unit": "ft / %",
+    "plain_english": "Public building site in approved scheme: building line 25 ft, rear 10 ft, sides 10 ft each, max coverage 55%, pick and drop: 1 drop lane of 10 ft.",
+    "quote": "Regulations for Sites Reserved for Public Buildings in Approved Housing Schemes",
+    "note": "Pick-and-drop column alignment read from PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.1",
+    "page": 24,
+    "topic": "public building setbacks and coverage",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "public_building",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 30,
+      "rear_ft": 13,
+      "side_ft": 13,
+      "side_note": "on both sides",
+      "max_coverage_pct": 55,
+      "pick_drop": "Two drop lanes (each 10 ft wide)"
+    },
+    "unit": "ft / %",
+    "plain_english": "Public building site in approved scheme: building line 30 ft, rear 13 ft, sides 13 ft each, max coverage 55%, pick and drop: Two drop lanes (each 10 ft wide).",
+    "quote": "Regulations for Sites Reserved for Public Buildings in Approved Housing Schemes",
+    "note": "Pick-and-drop column alignment read from PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.1 Note (c)",
+    "page": 24,
+    "topic": "building height",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "public_building",
+      "area_type": "residential"
+    },
+    "rule_type": "formula",
+    "value": "Permissible height = 1.5 x ROW",
+    "unit": "ft",
+    "plain_english": "For permissible uses in residential areas, maximum height = 1.5 x road right of way.",
+    "quote": "Permissible Height= 1.5 x Right of Way (ROW)"
+  },
+  {
+    "id": "lda-bzr-2019-pub-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.2",
+    "page": 25,
+    "topic": "public building height zones",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 20,
+      "road_width_ft": 30,
+      "land_use": "public_building",
+      "area_type": null,
+      "zone": "Low Rise"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Low Rise",
+      "max_far": null,
+      "max_storeys": "G+3",
+      "max_height_ft": 48,
+      "row_note": "ROW condition does not apply to designated public building sites"
+    },
+    "unit": "",
+    "plain_english": "Public building Low Rise: G+3, height up to 48 ft, FAR N.A, plot 10 marla to under 1 kanal, ROW 30 ft (for converted sites).",
+    "quote": "In case of designated public building sites, the condition of width of road, mentioned at clause 3.9.2 shall not be applicable.",
+    "note": "Plot-size and ROW columns of table 3.9.2 are misaligned in the PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.2",
+    "page": 25,
+    "topic": "public building height zones",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": 40,
+      "road_width_ft": 30,
+      "land_use": "public_building",
+      "area_type": null,
+      "zone": "Medium Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-1",
+      "max_far": null,
+      "max_storeys": "G+6",
+      "max_height_ft": 90,
+      "row_note": "ROW condition does not apply to designated public building sites"
+    },
+    "unit": "",
+    "plain_english": "Public building Medium Rise-1: G+6, height up to 90 ft, FAR N.A, plot 1 kanal to under 2 kanal, ROW 30 ft (for converted sites).",
+    "quote": "In case of designated public building sites, the condition of width of road, mentioned at clause 3.9.2 shall not be applicable.",
+    "note": "Plot-size and ROW columns of table 3.9.2 are misaligned in the PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.2",
+    "page": 25,
+    "topic": "public building height zones",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": 40,
+      "land_use": "public_building",
+      "area_type": null,
+      "zone": "Medium Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Medium Rise-2",
+      "max_far": 5.5,
+      "max_storeys": "G+9",
+      "max_height_ft": 120,
+      "row_note": "ROW condition does not apply to designated public building sites"
+    },
+    "unit": "",
+    "plain_english": "Public building Medium Rise-2: G+9, height up to 120 ft, FAR 1:5.5, plot 2 kanal to under 4 kanal, ROW 40 ft (for converted sites).",
+    "quote": "In case of designated public building sites, the condition of width of road, mentioned at clause 3.9.2 shall not be applicable.",
+    "note": "Plot-size and ROW columns of table 3.9.2 are misaligned in the PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-009",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.2",
+    "page": 25,
+    "topic": "public building height zones",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": 160,
+      "road_width_ft": 60,
+      "land_use": "public_building",
+      "area_type": null,
+      "zone": "High Rise-1"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-1",
+      "max_far": 8,
+      "max_storeys": "G+14+Service Floor",
+      "max_height_ft": 200,
+      "row_note": "ROW condition does not apply to designated public building sites"
+    },
+    "unit": "",
+    "plain_english": "Public building High Rise-1: G+14+Service Floor, height up to 200 ft, FAR 1:8, plot 4 kanal to under 8 kanal, ROW 60 ft (for converted sites).",
+    "quote": "In case of designated public building sites, the condition of width of road, mentioned at clause 3.9.2 shall not be applicable.",
+    "note": "Plot-size and ROW columns of table 3.9.2 are misaligned in the PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-010",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.2",
+    "page": 25,
+    "topic": "public building height zones",
+    "applies_to": {
+      "plot_size_min_marla": 160,
+      "plot_size_max_marla": 240,
+      "road_width_ft": 80,
+      "land_use": "public_building",
+      "area_type": null,
+      "zone": "High Rise-2"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "High Rise-2",
+      "max_far": 12,
+      "max_storeys": "G+23+Service Floor",
+      "max_height_ft": 300,
+      "row_note": "ROW condition does not apply to designated public building sites"
+    },
+    "unit": "",
+    "plain_english": "Public building High Rise-2: G+23+Service Floor, height up to 300 ft, FAR 1:12, plot 8 kanal to under 12 kanal, ROW 80 ft (for converted sites).",
+    "quote": "In case of designated public building sites, the condition of width of road, mentioned at clause 3.9.2 shall not be applicable.",
+    "note": "Plot-size and ROW columns of table 3.9.2 are misaligned in the PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-pub-011",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "3.9.2",
+    "page": 25,
+    "topic": "public building height zones",
+    "applies_to": {
+      "plot_size_min_marla": 240,
+      "plot_size_max_marla": null,
+      "road_width_ft": 80,
+      "land_use": "public_building",
+      "area_type": null,
+      "zone": "Skyscraper"
+    },
+    "rule_type": "table",
+    "value": {
+      "zone": "Skyscraper",
+      "max_far": "formula: 0.04 x height (ft)",
+      "max_storeys": "No restriction (NOC from CAA)",
+      "max_height_ft": null,
+      "row_note": "ROW condition does not apply to designated public building sites"
+    },
+    "unit": "",
+    "plain_english": "Public building Skyscraper: No restriction (NOC from CAA), height above 300 ft, FAR formula: 0.04 x height (ft), plot 12 kanal+, ROW 80 ft (for converted sites).",
+    "quote": "In case of designated public building sites, the condition of width of road, mentioned at clause 3.9.2 shall not be applicable.",
+    "note": "Plot-size and ROW columns of table 3.9.2 are misaligned in the PDF text; verify against printed table."
+  },
+  {
+    "id": "lda-bzr-2019-ind-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.1.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 20,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "approved_scheme",
+      "plot_max_inclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 10,
+      "rear_ft": 5,
+      "side_ft": 5,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 90
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial estate / approved scheme: front 10 ft, rear 5 ft, sides 5 ft each, max FAR 1:2, max coverage 55%, max height 90 ft (Mid Rise-1, clause 4.1.2).",
+    "quote": "Industrial Estates and Industrial Areas in Approved Schemes and Areas Declared as Industrial Zone in the Master Plan"
+  },
+  {
+    "id": "lda-bzr-2019-ind-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.1.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": 80,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "approved_scheme",
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 20,
+      "rear_ft": 13,
+      "side_ft": 13,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 90
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial estate / approved scheme: front 20 ft, rear 13 ft, sides 13 ft each, max FAR 1:2, max coverage 55%, max height 90 ft (Mid Rise-1, clause 4.1.2).",
+    "quote": "Industrial Estates and Industrial Areas in Approved Schemes and Areas Declared as Industrial Zone in the Master Plan"
+  },
+  {
+    "id": "lda-bzr-2019-ind-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.1.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": 193.6,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 30,
+      "rear_ft": 13,
+      "side_ft": 13,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 90
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial estate / approved scheme: front 30 ft, rear 13 ft, sides 13 ft each, max FAR 1:2, max coverage 55%, max height 90 ft (Mid Rise-1, clause 4.1.2).",
+    "quote": "Industrial Estates and Industrial Areas in Approved Schemes and Areas Declared as Industrial Zone in the Master Plan"
+  },
+  {
+    "id": "lda-bzr-2019-ind-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.1.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 193.6,
+      "plot_size_max_marla": 968,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 50,
+      "rear_ft": 20,
+      "side_ft": 20,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 90
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial estate / approved scheme: front 50 ft, rear 20 ft, sides 20 ft each, max FAR 1:2, max coverage 55%, max height 90 ft (Mid Rise-1, clause 4.1.2).",
+    "quote": "Industrial Estates and Industrial Areas in Approved Schemes and Areas Declared as Industrial Zone in the Master Plan"
+  },
+  {
+    "id": "lda-bzr-2019-ind-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.1.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 968,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "approved_scheme"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 70,
+      "rear_ft": 20,
+      "side_ft": 20,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 90
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial estate / approved scheme: front 70 ft, rear 20 ft, sides 20 ft each, max FAR 1:2, max coverage 55%, max height 90 ft (Mid Rise-1, clause 4.1.2).",
+    "quote": "Industrial Estates and Industrial Areas in Approved Schemes and Areas Declared as Industrial Zone in the Master Plan"
+  },
+  {
+    "id": "lda-bzr-2019-ind-006",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.2.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": 10,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 5,
+      "rear_ft": 5,
+      "side_ft": 5,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 65,
+      "max_height_ft": 48
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial zone in built-up area: front 5 ft, rear 5 ft, sides 5 ft each, FAR 1:2, coverage 65%, max height 48 ft (clause 4.2.2).",
+    "quote": "Industrial Zones in Established Built-Up Areas"
+  },
+  {
+    "id": "lda-bzr-2019-ind-007",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.2.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 10,
+      "plot_size_max_marla": 20,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "established_built_up",
+      "plot_max_inclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 10,
+      "rear_ft": 5,
+      "side_ft": 5,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 60,
+      "max_height_ft": 48
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial zone in built-up area: front 10 ft, rear 5 ft, sides 5 ft each, FAR 1:2, coverage 60%, max height 48 ft (clause 4.2.2).",
+    "quote": "Industrial Zones in Established Built-Up Areas"
+  },
+  {
+    "id": "lda-bzr-2019-ind-008",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.2.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 20,
+      "plot_size_max_marla": 40,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "established_built_up",
+      "plot_max_inclusive": true,
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 15,
+      "rear_ft": 7,
+      "side_ft": 7,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 48
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial zone in built-up area: front 15 ft, rear 7 ft, sides 7 ft each, FAR 1:2, coverage 55%, max height 48 ft (clause 4.2.2).",
+    "quote": "Industrial Zones in Established Built-Up Areas"
+  },
+  {
+    "id": "lda-bzr-2019-ind-009",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.2.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 40,
+      "plot_size_max_marla": 80,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "established_built_up",
+      "plot_min_exclusive": true
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 20,
+      "rear_ft": 13,
+      "side_ft": 13,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 48
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial zone in built-up area: front 20 ft, rear 13 ft, sides 13 ft each, FAR 1:2, coverage 55%, max height 48 ft (clause 4.2.2).",
+    "quote": "Industrial Zones in Established Built-Up Areas"
+  },
+  {
+    "id": "lda-bzr-2019-ind-010",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.2.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": 193.6,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 30,
+      "rear_ft": 13,
+      "side_ft": 13,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 48
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial zone in built-up area: front 30 ft, rear 13 ft, sides 13 ft each, FAR 1:2, coverage 55%, max height 48 ft (clause 4.2.2).",
+    "quote": "Industrial Zones in Established Built-Up Areas"
+  },
+  {
+    "id": "lda-bzr-2019-ind-011",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.2.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 193.6,
+      "plot_size_max_marla": 968,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 50,
+      "rear_ft": 20,
+      "side_ft": 20,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 48
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial zone in built-up area: front 50 ft, rear 20 ft, sides 20 ft each, FAR 1:2, coverage 55%, max height 48 ft (clause 4.2.2).",
+    "quote": "Industrial Zones in Established Built-Up Areas"
+  },
+  {
+    "id": "lda-bzr-2019-ind-012",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.2.1",
+    "page": 30,
+    "topic": "industrial setbacks, FAR, coverage",
+    "applies_to": {
+      "plot_size_min_marla": 968,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": "established_built_up"
+    },
+    "rule_type": "table",
+    "value": {
+      "building_line_ft": 70,
+      "rear_ft": 20,
+      "side_ft": 20,
+      "side_note": "both sides",
+      "max_far": 2,
+      "max_coverage_pct": 55,
+      "max_height_ft": 48
+    },
+    "unit": "ft / ratio / %",
+    "plain_english": "Industrial zone in built-up area: front 70 ft, rear 20 ft, sides 20 ft each, FAR 1:2, coverage 55%, max height 48 ft (clause 4.2.2).",
+    "quote": "Industrial Zones in Established Built-Up Areas"
+  },
+  {
+    "id": "lda-bzr-2019-ind-013",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "4.4",
+    "page": 31,
+    "topic": "parking",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Optional as per requirements",
+    "unit": "",
+    "plain_english": "Parking for industrial plots is optional as per requirements.",
+    "quote": "4.4 Parking Optional as per requirements."
+  },
+  {
+    "id": "lda-bzr-2019-gen-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.1.1(a)(iv)",
+    "page": 32,
+    "topic": "road width",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 30,
+    "unit": "ft ROW",
+    "plain_english": "Where the Master Plan or scheme gives no ROW, a road must be at least 30 ft wide (other cases).",
+    "quote": "Not less than 30 ft (9.15 m) in all other cases."
+  },
+  {
+    "id": "lda-bzr-2019-park-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.7.2",
+    "page": 43,
+    "topic": "parking floor height",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 8,
+    "unit": "ft",
+    "plain_english": "Parking floors need at least 8 ft height.",
+    "quote": "Minimum height of parking floors shall not be less than 8 ft (2.44m)."
+  },
+  {
+    "id": "lda-bzr-2019-park-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.7.3",
+    "page": 43,
+    "topic": "parking geometry",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "car": {
+        "stall_width_ft": 8,
+        "stall_length_ft": 16,
+        "turning_radius_ft": 20,
+        "lot_turning_radius_ft": 17.5,
+        "ramp_one_way_ft": 10,
+        "ramp_two_way_ft": 18,
+        "ramp_gradient": "1:10 (max 1:5 with 8 ft transitions)",
+        "aisle_one_way_90_ft": 16,
+        "aisle_one_way_lt90_ft": 14,
+        "aisle_two_way_ft": 18
+      },
+      "motorcycle": {
+        "stall_width_ft": 2.5,
+        "stall_length_ft": 6,
+        "turning_radius_ft": 6,
+        "ramp_one_way_ft": 3,
+        "ramp_two_way_ft": 6,
+        "aisle_ft": 6
+      }
+    },
+    "unit": "ft",
+    "plain_english": "Car stall 8 x 16 ft; aisle 16 ft one-way 90 degree, 14 ft less than 90 degree, 18 ft two-way; ramp 10 ft one-way / 18 ft two-way at 1:10 (max 1:5 with transitions). Motorcycle stall 2.5 x 6 ft.",
+    "quote": "Configuration of parking spaces and drive way etc shall conform to the following minimum standards"
+  },
+  {
+    "id": "lda-bzr-2019-park-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.7.6(l)",
+    "page": 44,
+    "topic": "mechanical parking",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": 40,
+    "unit": "% of required car parking",
+    "plain_english": "Mechanical parking may be at most 40% of required car parking; 60% must be conventional.",
+    "quote": "it shall not constitute more than 40% of the total car parking space required for the building."
+  },
+  {
+    "id": "lda-bzr-2019-park-004",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.7.9",
+    "page": 45,
+    "topic": "parking incentive",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "extra_parking_pct": 10,
+        "fee_reduction_pct": 10
+      },
+      {
+        "extra_parking_pct": 20,
+        "fee_reduction_pct": 20
+      }
+    ],
+    "unit": "%",
+    "plain_english": "10% more parking than required gives 10% off the building plan fee; 20% more gives 20% off.",
+    "quote": "If the car parking spaces are 10% more than the requirement then the building plan fee shall be reduced by 10%."
+  },
+  {
+    "id": "lda-bzr-2019-park-005",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.7.10",
+    "page": 45,
+    "topic": "accessible parking",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": {
+      "spaces_per_20_to_50": 1,
+      "car_space_width_ft": 12,
+      "aisle_in": 48,
+      "motorcycle_space_width_ft": 6
+    },
+    "unit": "",
+    "plain_english": "For 20 to 50 parking spaces, reserve at least one accessible space; accessible car space at least 12 ft wide (incl. 48 in aisle).",
+    "quote": "For car parking places requiring a minimum of twenty and maximum of fifty parking spaces, at least one deicated parking space shall be reserved"
+  },
+  {
+    "id": "lda-bzr-2019-gen-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.8",
+    "page": 46,
+    "topic": "tree plantation",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "plot": "5 to < 10 marla",
+        "trees": 1
+      },
+      {
+        "plot": "10 marla to < 1 kanal",
+        "trees": 2
+      },
+      {
+        "plot": "1 to < 2 kanal",
+        "trees": 3
+      },
+      {
+        "plot": "2 kanal and above",
+        "trees": 4
+      }
+    ],
+    "unit": "trees",
+    "plain_english": "Trees to plant on a plot: 1 (5-10 marla), 2 (10 marla-1 kanal), 3 (1-2 kanal), 4 (2 kanal+).",
+    "quote": "Proposed building plan will also ensure the space for tree plantation as per the plot size given below"
+  },
+  {
+    "id": "lda-bzr-2019-gen-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "5.7.1(a)",
+    "page": 43,
+    "topic": "parking floor area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Gross floor area for parking excludes plant rooms, AC plant, substation, prayer space (max 5% of covered area)",
+    "unit": "",
+    "plain_english": "When working out parking, leave out plant rooms, AC plant, electric substation and prayer space (prayer up to 5% of covered area).",
+    "quote": "the gross floor area shall not include the area of mechanical plant rooms, air conditioning plants, electric substation, space provided for prayer"
+  },
+  {
+    "id": "lda-bzr-2019-zone-001",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "11.1(1)",
+    "page": 82,
+    "topic": "height zones",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "zone": "Low Rise",
+        "max_height_ft": 48
+      },
+      {
+        "zone": "Mid Rise-1",
+        "max_height_ft": 90
+      },
+      {
+        "zone": "Mid Rise-2",
+        "max_height_ft": 120,
+        "note": "up to 160 ft for residential apartments"
+      },
+      {
+        "zone": "High Rise-1",
+        "max_height_ft": 200
+      },
+      {
+        "zone": "High Rise-2",
+        "max_height_ft": 300
+      },
+      {
+        "zone": "Skyscraper",
+        "max_height_ft": null,
+        "note": "above 300 ft"
+      }
+    ],
+    "unit": "ft",
+    "plain_english": "Height zones: Low Rise up to 48 ft, Mid Rise-1 up to 90 ft, Mid Rise-2 up to 120 ft (160 ft for apartments), High Rise-1 up to 200 ft, High Rise-2 up to 300 ft, Skyscraper above 300 ft.",
+    "quote": "(a) Low Rise (Upto 48 feet); (b) Mid Rise-1 (Upto 90 feet); (c) (i) Mid Rise-2 (Upto 120 feet)"
+  },
+  {
+    "id": "lda-bzr-2019-zone-002",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "11.1(3)",
+    "page": 82,
+    "topic": "height zones",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Owner may opt for any lower zone",
+    "unit": "",
+    "plain_english": "If a plot qualifies for a higher height zone, the owner may choose any lower zone.",
+    "quote": "In case the area of plot(s) falls in higher zone, the owner /developer is allowed to opt for any lower zone/category."
+  },
+  {
+    "id": "lda-bzr-2019-zone-003",
+    "authority": "LDA",
+    "document": "LDA Building and Zoning Regulations 2019 (with amendments approved till 28-01-2020)",
+    "source_file": "09-02-2026-amended-building-regulations-2019-with-amendment.pdf",
+    "clause": "11.2(1) Sr. 5",
+    "page": 83,
+    "topic": "height zones",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": 48,
+    "unit": "ft",
+    "plain_english": "Residential plots fall in the Low Rise (48 ft) height zone.",
+    "quote": "Residential Plots Low Rise (48 ft)",
+    "conflict": "Table 2.2.3 caps houses at 38-45 ft and 3 storeys; 11.2 places residential plots in Low Rise (48 ft). Use the lower plot-specific value from 2.2.3."
+  },
+  {
+    "id": "lda-lur-2014-001",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2014 (amended 2015)",
+    "source_file": "lahore-development-authority-land-use-rules-2014-pdf.pdf",
+    "clause": "Rule 4(b) (residential permissible uses)",
+    "page": 5,
+    "topic": "permissible uses - minimum plot size",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "use": "dispensary",
+        "min_kanal": 1
+      },
+      {
+        "use": "hospital",
+        "min_kanal": 6
+      },
+      {
+        "use": "place of worship",
+        "min_kanal": 1
+      }
+    ],
+    "unit": "kanal",
+    "plain_english": "In residential areas (permissible uses): dispensary needs at least 1 kanal, hospital at least 6 kanal.",
+    "quote": "dispensary (not less than 1 kanal) and hospital (not less than 6 kanal)",
+    "conflict": "DRAFT LDA Land Use Regulations 2020 allow hospital in residential area on min 2 kanal (Lahore) / 1 kanal (other districts)."
+  },
+  {
+    "id": "lda-lur-2014-002",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2014 (amended 2015)",
+    "source_file": "lahore-development-authority-land-use-rules-2014-pdf.pdf",
+    "clause": "Rule 28(1)",
+    "page": 15,
+    "topic": "conversion fee",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "case": "List A approved roads",
+        "rate": "20% of commercial value"
+      },
+      {
+        "case": "Reclassification: residential/agri/peri-urban to commercial",
+        "rate": "20% of commercial value"
+      },
+      {
+        "case": "Reclassification: to industrial/institutional/intercity service",
+        "rate": "10% of commercial value"
+      },
+      {
+        "case": "Reclassification: institutional/industrial to commercial",
+        "rate": "10% of commercial value"
+      },
+      {
+        "case": "Peri-urban declaration: agriculture to residential",
+        "rate": "5% of residential value"
+      },
+      {
+        "case": "Peri-urban declaration: agriculture to commercial",
+        "rate": "20% of commercial value"
+      },
+      {
+        "case": "Peri-urban declaration: agriculture to industrial/institutional",
+        "rate": "10% of commercial value"
+      },
+      {
+        "case": "Permissible uses",
+        "rate": "20% of commercial value"
+      }
+    ],
+    "unit": "% of valuation table value",
+    "plain_english": "Conversion fee is a % of the valuation-table value of the whole area owned: 20% for commercial conversions, 10% for industrial/institutional, 5% for agriculture to residential on peri-urban declaration.",
+    "quote": "20% of the commercial value of the total area of ownership, as provided in the valuation table.",
+    "conflict": "LDA Land Use Rules 2020 use 20% for most of these cases (e.g. agriculture to residential 20% of residential value; to industrial/institutional 20% of intended-use value)."
+  },
+  {
+    "id": "lda-lur-2014-003",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2014 (amended 2015)",
+    "source_file": "lahore-development-authority-land-use-rules-2014-pdf.pdf",
+    "clause": "Rule 31(5)(d),(g)",
+    "page": 18,
+    "topic": "temporary commercialization",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "setback_ft_above_7_marla": 10,
+      "setback_ft_upto_7_marla": 5,
+      "min_road_width_ft": 20,
+      "max_share_of_road_properties_pct": 20,
+      "annual_fee_pct": 1.25,
+      "annual_fee_pct_education_health": 0.625
+    },
+    "unit": "",
+    "plain_english": "Temporary commercialization: 10 ft setback for plots above 7 marla (5 ft up to 7 marla), road at least 20 ft wide, max 20% of properties on a road, annual fee 1.25% of commercial value (0.625% for education/health).",
+    "quote": "the minimum width of a road allowable for temporary commercialization shall be twenty feet"
+  },
+  {
+    "id": "lda-lur-2014-004",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2014 (amended 2015)",
+    "source_file": "lahore-development-authority-land-use-rules-2014-pdf.pdf",
+    "clause": "Rule 35",
+    "page": 20,
+    "topic": "building line",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "row_80ft_and_above": 30,
+      "other_roads": 10
+    },
+    "unit": "ft",
+    "plain_english": "In a land use reclassification scheme, building line is at least 30 ft on roads of 80 ft ROW or more, and 10 ft on other roads (or the building regulations value if greater).",
+    "quote": "thirty feet along a road with right of way of eighty feet and above; and (c) ten feet along any other road."
+  },
+  {
+    "id": "lda-lur-2020-001",
+    "authority": "Govt of Punjab / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2020 (Punjab Gazette, 06-08-2020)",
+    "source_file": "2.LDA Landuse Rules_2020.pdf",
+    "clause": "Conversion fee table (Gazette p.347)",
+    "page": 23,
+    "topic": "conversion fee",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "case": "List A roads",
+        "rate": "20% of commercial value"
+      },
+      {
+        "case": "Reclassification to commercial",
+        "rate": "20% of commercial value"
+      },
+      {
+        "case": "Reclassification to industrial/institutional/intercity service",
+        "rate": "20% of intended land use value"
+      },
+      {
+        "case": "Institutional/industrial to commercial",
+        "rate": "20% of commercial value"
+      },
+      {
+        "case": "Peri-urban: agriculture to residential",
+        "rate": "20% of residential value"
+      },
+      {
+        "case": "Peri-urban: agriculture to commercial",
+        "rate": "20% of commercial value"
+      },
+      {
+        "case": "Permissible uses",
+        "rate": "20% of commercial value"
+      }
+    ],
+    "unit": "% of valuation table value",
+    "plain_english": "Under the 2020 rules, conversion fee is 20% of the valuation-table value (of the intended use) of the total area owned for most conversions.",
+    "quote": "20% of the commercial value of the total area of ownership as provided in the valuation table.",
+    "conflict": "Differs from LDA Land Use Rules 2014 Rule 28 (5% and 10% rates for some cases).",
+    "note": "Source PDF text layer is low-quality OCR; values cross-checked visually in extracted text."
+  },
+  {
+    "id": "lda-lur-2020-002",
+    "authority": "Govt of Punjab / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2020 (Punjab Gazette, 06-08-2020)",
+    "source_file": "2.LDA Landuse Rules_2020.pdf",
+    "clause": "Rule 38",
+    "page": 32,
+    "topic": "building line",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "row_80ft_and_above": 30,
+      "other_roads": 10
+    },
+    "unit": "ft",
+    "plain_english": "Building line in a reclassification scheme: not less than the building regulations value, 30 ft on roads of 80 ft ROW or more, 10 ft on other roads.",
+    "quote": "thirty feet along a road with right of way of eighty feet and"
+  },
+  {
+    "id": "lda-lur-2020-003",
+    "authority": "Govt of Punjab / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2020 (Punjab Gazette, 06-08-2020)",
+    "source_file": "2.LDA Landuse Rules_2020.pdf",
+    "clause": "Area development project, sub-division conditions",
+    "page": 30,
+    "topic": "area development project",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "min_plot_marla": 4,
+      "internal_road_ft": 40,
+      "front_parking_ft": 30,
+      "open_space_pct": 5,
+      "public_utilities_pct": 1
+    },
+    "unit": "",
+    "plain_english": "Sub-dividing an area development project: plots at least 4 marla, internal roads at least 40 ft, 30 ft parking in front, at least 5% open space and 1% public utilities.",
+    "quote": "minimum 5% of the area is used for open space; (e) at least 1% of the total area is used for public utilities",
+    "note": "Quote normalised from a low-quality OCR text layer (source shows \"5Yo\" and \"lo/o\" for 5% and 1%)."
+  },
+  {
+    "id": "lda-lur-2020-004",
+    "authority": "Govt of Punjab / LDA",
+    "document": "Lahore Development Authority Land Use Rules 2020 (Punjab Gazette, 06-08-2020)",
+    "source_file": "2.LDA Landuse Rules_2020.pdf",
+    "clause": "Agricultural permissible uses (farm house, warehouse)",
+    "page": 13,
+    "topic": "farm house",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "farm_house_min_kanal": 4,
+      "farm_house_coverage_pct": 30,
+      "coverage_cap_kanal": 40,
+      "warehouse_max_sqft": 10000,
+      "warehouse_min_row_ft": 50,
+      "corner_shop_max_sqft": 450
+    },
+    "unit": "",
+    "plain_english": "Farm house: plot at least 4 kanal, residential coverage up to 30% (capped at 30% of 40 kanal). Agricultural warehouse up to 10,000 sq ft on a road of at least 50 ft. Corner shop under 450 sq ft.",
+    "quote": "Farm house on a plot of an area not less than 4 kanals and coverage of resldential building upto 30% for tota! area",
+    "note": "Quote copied from a low-quality OCR text layer (typos are in the source text)."
+  },
+  {
+    "id": "lda-lureg-2020-draft-001",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 6,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 30,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Corner / convenience shop",
+      "criteria": "Not more than 450 sq ft on specified/corner plots",
+      "min_row_ft_lahore_approved_scheme": 30
+    },
+    "unit": "",
+    "plain_english": "Corner / convenience shop in a residential area (DRAFT 2020): Not more than 450 sq ft on specified/corner plots; road at least 30 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Not more than 450 sq. ft. on specified plots in the scheme plan",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-002",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 7,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 40,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Day-care centre / pre-school",
+      "criteria": "Plot 10 marla to 2 kanal; max two within 250 m",
+      "min_row_ft_lahore_approved_scheme": 40
+    },
+    "unit": "",
+    "plain_english": "Day-care centre / pre-school in a residential area (DRAFT 2020): Plot 10 marla to 2 kanal; max two within 250 m; road at least 40 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "two will be allowed within 250 meter radius",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-003",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 7,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 30,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Primary and junior school",
+      "criteria": "Plot at least 1 kanal; play area min 20%; max two within 500 m",
+      "min_row_ft_lahore_approved_scheme": 30
+    },
+    "unit": "",
+    "plain_english": "Primary and junior school in a residential area (DRAFT 2020): Plot at least 1 kanal; play area min 20%; max two within 500 m; road at least 30 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Play area facility min 20% (Open / Covered) of the plot area",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-004",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 8,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 40,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Coaching centre / academy",
+      "criteria": "Min 4 kanal (new areas), 2 kanal (built-up); 20% open area",
+      "min_row_ft_lahore_approved_scheme": 40
+    },
+    "unit": "",
+    "plain_english": "Coaching centre / academy in a residential area (DRAFT 2020): Min 4 kanal (new areas), 2 kanal (built-up); 20% open area; road at least 40 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Open Area 20% of the plot area to be provided",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-005",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 8,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 40,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Secondary / higher secondary school",
+      "criteria": "Min 4 kanal (new areas), 2 kanal (built-up); playground min 20%",
+      "min_row_ft_lahore_approved_scheme": 40
+    },
+    "unit": "",
+    "plain_english": "Secondary / higher secondary school in a residential area (DRAFT 2020): Min 4 kanal (new areas), 2 kanal (built-up); playground min 20%; road at least 40 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Playground facility min 20% (open/covered)",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-006",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 8,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 30,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Dispensary",
+      "criteria": "Not more than 5 marla",
+      "min_row_ft_lahore_approved_scheme": 30
+    },
+    "unit": "",
+    "plain_english": "Dispensary in a residential area (DRAFT 2020): Not more than 5 marla; road at least 30 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Not more than 5 Marla",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-007",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 9,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 40,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Guest house",
+      "criteria": "Min 2 kanal (1 kanal in built-up)",
+      "min_row_ft_lahore_approved_scheme": 40
+    },
+    "unit": "",
+    "plain_english": "Guest house in a residential area (DRAFT 2020): Min 2 kanal (1 kanal in built-up); road at least 40 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Plot not less than 1 Kanal in established built-up area",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-008",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 9,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 40,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Community centre / club",
+      "criteria": "Area 4 kanal",
+      "min_row_ft_lahore_approved_scheme": 40
+    },
+    "unit": "",
+    "plain_english": "Community centre / club in a residential area (DRAFT 2020): Area 4 kanal; road at least 40 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Area 4 Kanal",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-009",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 9,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 40,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Poly-clinic",
+      "criteria": "Min 10 marla (built-up), 1 kanal (controlled area)",
+      "min_row_ft_lahore_approved_scheme": 40
+    },
+    "unit": "",
+    "plain_english": "Poly-clinic in a residential area (DRAFT 2020): Min 10 marla (built-up), 1 kanal (controlled area); road at least 40 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Min area 10 Marla in existing built up area",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-010",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 10,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 30,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Parking plaza",
+      "criteria": "Min 2 kanal (plaza), 5 marla (parking lot)",
+      "min_row_ft_lahore_approved_scheme": 30
+    },
+    "unit": "",
+    "plain_english": "Parking plaza in a residential area (DRAFT 2020): Min 2 kanal (plaza), 5 marla (parking lot); road at least 30 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Min 5 marla for parking site",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-011",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 11,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 20,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Library",
+      "criteria": "Min 10 marla",
+      "min_row_ft_lahore_approved_scheme": 20
+    },
+    "unit": "",
+    "plain_english": "Library in a residential area (DRAFT 2020): Min 10 marla; road at least 20 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Min 10 Marla",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-012",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 11,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 60,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Government / semi-government office",
+      "criteria": "Min 4 kanal",
+      "min_row_ft_lahore_approved_scheme": 60
+    },
+    "unit": "",
+    "plain_english": "Government / semi-government office in a residential area (DRAFT 2020): Min 4 kanal; road at least 60 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Min 4 Kanal",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-013",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 11,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 50,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Hospital",
+      "criteria": "Min 2 kanal in Lahore, 1 kanal in other districts",
+      "min_row_ft_lahore_approved_scheme": 50
+    },
+    "unit": "",
+    "plain_english": "Hospital in a residential area (DRAFT 2020): Min 2 kanal in Lahore, 1 kanal in other districts; road at least 50 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Min 2 Kanal in Lahore District and min 1 Kanal in other districts",
+    "conflict": "LDA Land Use Rules 2014 Rule 4(b) require hospital plot not less than 6 kanal.",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-lureg-2020-draft-014",
+    "authority": "LDA",
+    "document": "DRAFT LDA Land Use Regulations 2020",
+    "source_file": "3.LDA Land Use Regulations 2020.pdf",
+    "clause": "Chapter II (b) Permissible Land Uses of Residential Area",
+    "page": 11,
+    "topic": "permissible uses in residential area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 30,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "use": "Professional office",
+      "criteria": "Min 2 kanal; max height 48 ft",
+      "min_row_ft_lahore_approved_scheme": 30
+    },
+    "unit": "",
+    "plain_english": "Professional office in a residential area (DRAFT 2020): Min 2 kanal; max height 48 ft; road at least 30 ft in approved schemes in Lahore (other districts generally 20 ft).",
+    "quote": "Max building height of 48 feet",
+    "note": "ROW applies in Lahore district; other districts 20 ft (Chapter 1, clause 2(8), PDF p.5). Table cells are split across lines in the PDF."
+  },
+  {
+    "id": "lda-mpr-2014-001",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Master Plan Rules 2014",
+    "source_file": "21.LDA_MASTER_PLAN_RULES_2014.pdf",
+    "clause": "Rule 6",
+    "page": 4,
+    "topic": "land use classes",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": [
+      "residential",
+      "commercial",
+      "industrial",
+      "institutional",
+      "mixed use",
+      "peri-urban",
+      "special development zone",
+      "agricultural",
+      "notified area"
+    ],
+    "unit": "",
+    "plain_english": "The master plan classifies land into residential, commercial, industrial, institutional, mixed use, peri-urban, special development zone, agricultural and notified area.",
+    "quote": "In the master plan, the area shall be classified into various land use classes, such as",
+    "note": "Text from OCR of a scanned PDF."
+  },
+  {
+    "id": "lda-mpr-2014-002",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Master Plan Rules 2014",
+    "source_file": "21.LDA_MASTER_PLAN_RULES_2014.pdf",
+    "clause": "Rule 7(1)",
+    "page": 4,
+    "topic": "peri-urban area",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": 20,
+    "unit": "years planning horizon",
+    "plain_english": "The peri-urban boundary is marked for urban development needs of the next twenty years.",
+    "quote": "requirements of urban development for the next twenty years.",
+    "note": "Text from OCR of a scanned PDF."
+  },
+  {
+    "id": "lda-mpr-2014-003",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Master Plan Rules 2014",
+    "source_file": "21.LDA_MASTER_PLAN_RULES_2014.pdf",
+    "clause": "Rule 11(1),(3)",
+    "page": 7,
+    "topic": "appeal period",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": {
+      "file_within_days": 30,
+      "decided_within_days": 60
+    },
+    "unit": "days",
+    "plain_english": "An appeal against action under these rules is filed with Government within 30 days and decided within 60 days.",
+    "quote": "Any person aggrieved by an action taken under these rules, may, within thirty days, file an appeal before the Government.",
+    "note": "Text from OCR of a scanned PDF."
+  },
+  {
+    "id": "punjab-plg-lup-2020-001",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Rule 2(1)(l)",
+    "page": 3,
+    "topic": "commercial corridor",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "commercial",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 60,
+    "unit": "ft ROW",
+    "plain_english": "A commercial corridor is a road (or segment) with at least 60 ft right of way designated as commercial.",
+    "quote": "a road or a segment of a road, with not less than sixty feet right of way",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%)."
+  },
+  {
+    "id": "punjab-plg-lup-2020-002",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Rule 2(1)(o)",
+    "page": 3,
+    "topic": "condominium complex",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "mixed_use",
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": 20,
+    "unit": "% of floor area commercial",
+    "plain_english": "A condominium complex is a multi-storey mixed-use residential building with at most 20% floor area for commercial use.",
+    "quote": "having residential apartments with maximum 20% floor area for commercial use",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%)."
+  },
+  {
+    "id": "punjab-plg-lup-2020-003",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Rule 2(1)(cc)",
+    "page": 4,
+    "topic": "industrial corridor",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "industrial",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 60,
+    "unit": "ft ROW",
+    "plain_english": "An industrial corridor is a road (or segment) with at least 60 ft right of way classified as industrial.",
+    "quote": "road, with not less than sixty feet right of way and has been classified or reclassified as such",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%)."
+  },
+  {
+    "id": "punjab-plg-lup-2020-004",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Residential permitted uses (xvi),(xvii)",
+    "page": 8,
+    "topic": "corner shop and home office",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "max",
+    "value": {
+      "corner_shop_sqft": 144,
+      "professional_office_pct_floor_area": 25
+    },
+    "unit": "",
+    "plain_english": "In residential areas under local governments: a corner shop up to 144 sq ft on the ground floor, and a professional office up to 25% of floor area.",
+    "quote": "small size corner or neighborhood shop, up to maximum of 144 square feet, on the ground floor",
+    "conflict": "DRAFT LDA Land Use Regulations 2020 allow corner/convenience shop up to 450 sq ft (Lahore). Different jurisdictions.",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%)."
+  },
+  {
+    "id": "punjab-plg-lup-2020-005",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Residential permissible uses (iii),(v)",
+    "page": 9,
+    "topic": "marriage hall / theatre",
+    "applies_to": {
+      "plot_size_min_marla": 80,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "residential",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 4,
+    "unit": "kanal",
+    "plain_english": "Marriage/banquet halls and theatres/auditoriums/exhibition halls need a plot of at least 4 kanal.",
+    "quote": "marriage or banquet hall with a minimum plot size of four kanal",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%)."
+  },
+  {
+    "id": "punjab-plg-lup-2020-006",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Site development zone structure plan",
+    "page": 21,
+    "topic": "planning horizon",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": 8,
+    "unit": "years",
+    "plain_english": "The site development zone boundary is based on growth trend, population growth rate and development needs for the next eight years.",
+    "quote": "requirements of urban, rural and industrial development for the next eight years",
+    "conflict": "LDA Master Plan Rules 2014 use a twenty-year horizon for the peri-urban area.",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%)."
+  },
+  {
+    "id": "punjab-plg-lup-2020-007",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Rule 50(1)",
+    "page": 29,
+    "topic": "conversion fee",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "case": "Residential/industrial/agriculture on List A road to commercial",
+        "rate": "10% of commercial value"
+      },
+      {
+        "case": "Industrial to residential",
+        "rate": "5% of residential value"
+      },
+      {
+        "case": "Agriculture (site development zone) to residential",
+        "rate": "2% of agricultural value"
+      },
+      {
+        "case": "Agriculture (site development zone) to industrial",
+        "rate": "5% of agricultural value"
+      },
+      {
+        "case": "Any use to educational or healthcare",
+        "rate": "10% of existing value"
+      },
+      {
+        "case": "Any use to recreational park",
+        "rate": "2% of existing value"
+      }
+    ],
+    "unit": "% of valuation table value (or 12-month average sale price)",
+    "plain_english": "Local government conversion fees: 10% for commercial on List A roads, 5% industrial to residential, 2% agriculture to residential, 5% agriculture to industrial, 10% to education/health, 2% to a park.",
+    "quote": "shall be ten percent of the commercial value of the land",
+    "conflict": "LDA (Lahore) rates are higher: 20% under LDA Land Use Rules 2020; 5-20% under 2014 rules.",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%). Table continues on PDF page 30."
+  },
+  {
+    "id": "punjab-plg-lup-2020-008",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Local Governments Land Use Plan (Classification, Reclassification and Redevelopment) Rules 2020",
+    "source_file": "The_PLG_LAND_USE_PLAN_RULES_2020.pdf",
+    "clause": "Rule 57",
+    "page": 32,
+    "topic": "building line",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": null,
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "row_80ft_and_above": 30,
+      "other_roads": 10
+    },
+    "unit": "ft",
+    "plain_english": "Building line in a reclassification scheme: not less than the bye-law value, 30 ft on roads of 80 ft ROW or more, 10 ft on other roads.",
+    "quote": "thirty feet along a road with right of way of eighty feet and above",
+    "note": "Text from OCR of a scanned PDF (average confidence ~82%)."
+  },
+  {
+    "id": "punjab-phs-2022-001",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 10(1)(b)(viii)",
+    "page": 14,
+    "topic": "low income housing",
+    "applies_to": {
+      "plot_size_min_marla": 800,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 20,
+    "unit": "% of residential area",
+    "plain_english": "At least 20% of residential area must be apartments or small plots (3-5 marla), except farm, apartment and under-40-kanal schemes.",
+    "quote": "Minimum 20% of total residential area shall be provided for apartments or small plots (3Marla-5Marla) or combination of both",
+    "conflict": "LDA PHS Rules 2014 10(1)(b)(viii) use 20% of plots (10% 3-5 marla plots + 10% flats) instead of 20% of residential area."
+  },
+  {
+    "id": "punjab-phs-2022-002",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 10(1)(b)(xi)",
+    "page": 15,
+    "topic": "tree plantation",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 10,
+    "unit": "trees per kanal of gross area",
+    "plain_english": "Plant at least 10 native trees (preferably fruit, 3 ft min height) per kanal of gross scheme area.",
+    "quote": "the sponsor shall plant at least ten trees per kanal of gross area of housing scheme"
+  },
+  {
+    "id": "punjab-phs-2022-003",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 10(1)(b)(xii),(xiv)",
+    "page": 15,
+    "topic": "footpath and commercial parking",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": {
+      "footpath_ft_on_60ft_plus_roads": 4,
+      "commercial_front_parking_ft": 30
+    },
+    "unit": "ft",
+    "plain_english": "4 ft footpaths on both sides of roads of 60 ft ROW and above; a 30 ft parking strip in front of commercial areas.",
+    "quote": "minimum four feet wide foot-path in road having right of way of sixty feet and above shall be provided on both sides of road"
+  },
+  {
+    "id": "punjab-phs-2022-004",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 13(d)",
+    "page": 16,
+    "topic": "service road",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": 80.01,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "text",
+    "value": "Service roads on both sides of roads above 80 ft ROW",
+    "unit": "",
+    "plain_english": "Roads with more than 80 ft ROW need a service road on both sides.",
+    "quote": "ensure that service road is provided on both sides of a road with more than 80 feet right of way"
+  },
+  {
+    "id": "punjab-phs-2022-005",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 9 (e)",
+    "page": 11,
+    "topic": "corner chamfer",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "upto_1_kanal_ft": "5 x 5",
+      "above_1_kanal_ft": "10 x 10"
+    },
+    "unit": "ft",
+    "plain_english": "Corner plots are chamfered 5 x 5 ft up to 1 kanal and 10 x 10 ft above 1 kanal.",
+    "quote": "chamfering of a corner plot up to one kanal by 5x5 feet and above one kanal by 10x10 feet"
+  },
+  {
+    "id": "punjab-phs-2022-006",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 21(e)",
+    "page": 18,
+    "topic": "mortgage",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 20,
+    "unit": "% of saleable area",
+    "plain_english": "The sponsor mortgages 20% of saleable area (10% of saleable plots in farm housing) to the local government as security for development works.",
+    "quote": "to the extent of twenty percent saleable area of the housing scheme or 10% of the saleable plots in case of farm housing scheme"
+  },
+  {
+    "id": "punjab-phs-2022-007",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 24",
+    "page": 19,
+    "topic": "approval fee",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "scheme_rs_per_kanal": 1000,
+      "water_sewer_design_rs_per_kanal": 500,
+      "roads_design_rs_per_kanal": 500
+    },
+    "unit": "Rs per kanal",
+    "plain_english": "Fees: Rs 1,000/kanal for scheme approval, Rs 500/kanal for water/sewer/drainage design, Rs 500/kanal for roads design.",
+    "quote": "approval of a housing scheme at the rate of rupees one thousand per kanal for the total housing scheme area"
+  },
+  {
+    "id": "punjab-phs-2022-008",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 7 (b)",
+    "page": 8,
+    "topic": "access road",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 40,
+    "unit": "ft",
+    "plain_english": "A housing scheme site must be on an access road at least 40 ft wide.",
+    "quote": "the site falls on access road having minimum width of 40 feet"
+  },
+  {
+    "id": "punjab-phs-2022-009",
+    "authority": "Govt of Punjab (Local Government)",
+    "document": "Punjab Private Housing Schemes Rules 2022",
+    "source_file": "punjab-private-housing-schemes-rules-2022-pdf.pdf",
+    "clause": "Rule 29 (development period)",
+    "page": 22,
+    "topic": "development period",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": [
+      {
+        "area": "up to 100 kanal",
+        "years": 2
+      },
+      {
+        "area": "100 to 300 kanal",
+        "years": 3
+      },
+      {
+        "area": "above 300 kanal",
+        "years": 5
+      }
+    ],
+    "unit": "years",
+    "plain_english": "Development must be completed in 2 years (up to 100 kanal), 3 years (100-300 kanal) or 5 years (above 300 kanal).",
+    "quote": "two years, in case of housing scheme of an area up to hundred kanal"
+  },
+  {
+    "id": "lda-phs-2014-001",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Private Housing Schemes Rules 2014 (amended 2017)",
+    "source_file": "lahore-development-authority-private-housing-schemes-rules-2014-pdf.pdf",
+    "clause": "Rule 10(1)(b)(viii)",
+    "page": 11,
+    "topic": "low income housing",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "table",
+    "value": {
+      "plots_3_to_5_marla_pct": 10,
+      "low_cost_flats_pct": 10
+    },
+    "unit": "% of plots",
+    "plain_english": "20% of plots for low income group: 10% as 3-5 marla plots and 10% as low-cost flats (not for farm housing or sub-division under 40 kanal).",
+    "quote": "10 % of the plots in a housing scheme shall be allocated for three to five marla plots",
+    "conflict": "Punjab PHS Rules 2022 use 20% of residential area instead."
+  },
+  {
+    "id": "lda-phs-2014-002",
+    "authority": "Govt of Punjab (HUD&PHED) / LDA",
+    "document": "Lahore Development Authority Private Housing Schemes Rules 2014 (amended 2017)",
+    "source_file": "lahore-development-authority-private-housing-schemes-rules-2014-pdf.pdf",
+    "clause": "Rule 10(1)(b)(ix)",
+    "page": 11,
+    "topic": "commercial parking",
+    "applies_to": {
+      "plot_size_min_marla": null,
+      "plot_size_max_marla": null,
+      "road_width_ft": null,
+      "land_use": "housing_scheme",
+      "area_type": null
+    },
+    "rule_type": "min",
+    "value": 30,
+    "unit": "ft depth",
+    "plain_english": "A parking strip at least 30 ft deep along roads in front of commercial blocks.",
+    "quote": "the parking space of minimum 30 feet in depth shall be provided along the roads for commercial blocks or area."
+  }
+]

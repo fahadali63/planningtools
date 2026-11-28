@@ -1,0 +1,36 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment files (keep only the example)
+.env
+.env.*
+!.env.example
+
+# Optional on-device AI model (downloaded by `npm run setup:ai`, ~23 MB)
+public/models/
+public/ort/
+
+# Large or copyrighted source books (not redistributable; over GitHub's 100 MB limit)
+library/Time-saver Standards for Building Types.pdf
+
+# Private notes about the owner's own folders (kept local only)
+docs/project-scan.md
+
+# Logs and caches
+*.log
+npm-debug.log*
+.vite/
+coverage/
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Claude Code settings
+.claude/settings.local.json
