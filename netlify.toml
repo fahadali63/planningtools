@@ -1,0 +1,17 @@
+# Netlify build settings for FPro (static Vite site, no server functions).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Skip package install scripts. @huggingface/transformers pulls in onnxruntime-node and sharp,
+  # whose install scripts download native server binaries. FPro runs the model in the browser,
+  # so they are not needed, and their downloads make the "Initializing" step fail.
+  NPM_FLAGS = "--ignore-scripts"
+
+# Single-page app: send every route (e.g. /tools/massing) to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
