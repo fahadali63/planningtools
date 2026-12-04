@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { AlertCircle, Info } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { AlertCircle, Download, Info, RotateCcw } from 'lucide-react';
 import type { SourceRef } from '../data/types';
 import { SourceBadge } from './SourceBadge';
 import { Accordion } from './Accordion';
@@ -31,10 +32,38 @@ function convert(item: ResultItem, unit: LengthUnit): { value: string; unit: str
   return { value: fmt(item.value, item.digits ?? 2), unit: item.unit ?? '' };
 }
 
+/** Phone headline: the main figures in a dark card above the inputs, updating as you type. */
+export function ResultSummary({ results, unit, error }: { results: ResultItem[]; unit: LengthUnit; error?: string | null }) {
+  const [first, ...rest] = results;
+  return (
+    <section aria-live="polite" aria-label="Result" className="no-print rounded-[18px] bg-navy-950 p-5 text-paper">
+      {error || !first ? (
+        <p className="flex items-start gap-2.5 text-sm leading-6"><AlertCircle size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-gold-400" />{error ?? 'Enter values to see the result.'}</p>
+      ) : (
+        <>
+          <p className="text-[13px] text-paper/70">{first.label}</p>
+          <p className="mt-1"><span key={convert(first, unit).value} className="num digits font-display text-[46px] font-medium leading-none tracking-[-0.02em]">{convert(first, unit).value}</span><span className="ml-1.5 font-mono text-xs text-paper/70">{convert(first, unit).unit}</span></p>
+          <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-paper/10 pt-3">
+            {rest.slice(0, 3).map((r, i) => {
+              const c = convert(r, unit);
+              return (
+                <div key={r.label} className="min-w-0">
+                  <dt className="text-xs text-paper/50">{r.label.replace(/^Area in (\w)/, (_, a: string) => a.toUpperCase())}</dt>
+                  <dd className={`num mt-1 text-[19px] font-medium ${i === 0 ? 'text-gold-400' : ''}`}><span key={c.value} className="digits">{c.value}</span>{r.dim ? <span className="ml-1 text-sm">{c.unit}</span> : null}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </>
+      )}
+    </section>
+  );
+}
+
 const TONE = { good: 'text-[#2f7d4f]', bad: 'text-[#a50e27]', neutral: 'text-slate-500' };
 
 export function ResultCard({
-  title = 'Result', results, inputs, method, formula, sources, assumptions, children, fileName, extraSheets, error, empty,
+  title = 'Result', results, inputs, method, formula, sources, assumptions, children, fileName, extraSheets, error, empty, phone,
 }: {
   title?: string;
   results: ResultItem[];
@@ -48,9 +77,13 @@ export function ResultCard({
   extraSheets?: Sheet[];
   error?: string | null;
   empty?: string | null;
+  /** Compact phone layout: the headline figures live in ResultSummary; export and reset sit at the bottom. */
+  phone?: { unit: LengthUnit; note: string; onReset: () => void };
 }) {
   const globalUnit = useSettings((s) => s.lengthUnit);
-  const [unit, setUnit] = useState<LengthUnit>(globalUnit);
+  const [cardUnit, setUnit] = useState<LengthUnit>(globalUnit);
+  const unit = phone ? phone.unit : cardUnit;
+  const [exporting, setExporting] = useState(false);
   const hasDims = results.some((r) => r.dim);
   const primary = results.filter((r) => r.primary);
   const secondary = results.filter((r) => !r.primary);
@@ -68,6 +101,45 @@ export function ResultCard({
     rows.push([], ['Method', method], ...formula.map((f) => ['', f] as Cell[]), [], ['Sources'], ...sources.map((s) => [s.kind, s.text, s.quote ?? ''] as Cell[]), [], ['Assumptions'], ...assumptions.map((a) => ['', a] as Cell[]), [], [ADVISORY]);
     return [{ name: 'Summary', rows }, ...(extraSheets ?? [])];
   };
+
+  if (phone) {
+    const heading = 'mb-1.5 mt-4 text-xs text-slate-500 first:mt-0';
+    return (
+      <>
+        <section className="print-card rounded-2xl border border-navy-950/[0.08] bg-white px-4 pb-2 pt-3">
+          <h2 className="print-only text-sm font-medium">{title}</h2>
+          {!error && !empty && children}
+          {!error && !empty && (
+            <dl className="print-only text-sm">{results.map((r) => { const c = convert(r, unit); return <div key={r.label} className="flex justify-between gap-3 py-1"><dt>{r.label}</dt><dd className="num">{c.value} {c.unit}</dd></div>; })}</dl>
+          )}
+          <p className="border-t border-navy-950/[0.07] py-3 text-xs leading-5 text-slate-600">{phone.note}</p>
+          <Accordion title="Sources, method and assumptions">
+            <p className={heading}>Sources</p>
+            <ul className="space-y-1">{sources.map((s, i) => <li key={i}><SourceBadge source={s} />{s.quote ? <blockquote className="mt-1 border-l-2 border-gold-400 pl-3 text-[13px] text-navy-900">“{s.quote}”</blockquote> : null}</li>)}</ul>
+            <p className={heading}>Method</p>
+            <p className="text-navy-950">{method}</p>
+            <ul className="font-mono text-xs leading-5">{formula.map((f, i) => <li key={i}>{f}</li>)}</ul>
+            <p className={heading}>Assumptions</p>
+            <ul className="list-disc pl-4">{assumptions.map((a, i) => <li key={i}>{a}</li>)}</ul>
+            <p className={heading}>Inputs used</p>
+            <dl>{inputs.map((i, k) => <div key={`${i.label}-${k}`} className="flex justify-between gap-3 py-0.5"><dt>{i.label}</dt><dd className="num text-right text-navy-950">{i.value}</dd></div>)}</dl>
+            {!error && !empty && <dl className="mt-3 border-t border-navy-950/[0.07] pt-2">{results.map((r) => { const c = convert(r, unit); return <div key={r.label} className="flex justify-between gap-3 py-0.5"><dt>{r.label}</dt><dd className="num text-right text-navy-950">{c.value} {c.unit}</dd></div>; })}</dl>}
+          </Accordion>
+        </section>
+        <p className="mt-3 px-1 pb-24 text-xs leading-5 text-slate-500">{ADVISORY}</p>
+        {createPortal(
+          <div className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-navy-950/[0.08] bg-slate-50 px-3 pt-2 pb-[max(12px,env(safe-area-inset-bottom))]">
+            {exporting && !error && !empty && <div className="mb-2 flex justify-center rounded-xl bg-white p-1 ring-1 ring-navy-950/[0.08]"><ExportBar fileName={fileName} getText={text} getSheets={sheets} /></div>}
+            <div className="flex gap-2">
+              <button type="button" disabled={!!error || !!empty} aria-expanded={exporting} onClick={() => setExporting((v) => !v)} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[11px] bg-gold-400 text-sm font-medium text-navy-950 transition-transform duration-150 active:scale-[0.97] disabled:opacity-50"><Download size={16} strokeWidth={1.75} /> Export result</button>
+              <button type="button" onClick={phone.onReset} aria-label="Reset inputs" className="grid h-12 w-14 place-items-center rounded-[11px] bg-white text-navy-950 ring-1 ring-navy-950/[0.14] transition-transform duration-150 active:scale-[0.97]"><RotateCcw size={18} strokeWidth={1.5} /></button>
+            </div>
+          </div>,
+          document.body,
+        )}
+      </>
+    );
+  }
 
   return (
     <section className="print-card rounded-2xl border border-navy-950/[0.08] bg-white">

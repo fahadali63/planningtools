@@ -105,3 +105,17 @@ export function CellInput({ value, onChange, min = 0, className = '', ariaLabel 
 export function allValid(...checks: (string | null)[]): boolean {
   return checks.every((c) => c === null);
 }
+
+/** Two or three short choices side by side. */
+export function Segmented<T extends string>({ label, value, onChange, options, className = '' }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; className?: string }) {
+  return (
+    <div role="group" aria-label={label} className={`flex rounded-[12px] bg-slate-100 p-1 ${className}`}>
+      {options.map((o) => (
+        <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
+          className={`h-9 flex-1 whitespace-nowrap rounded-[9px] px-3 text-[13px] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${value === o.value ? 'bg-white font-medium text-navy-950 shadow-[0_1px_2px_rgba(11,11,12,0.1)]' : 'text-slate-600 hover:text-navy-950'}`}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}

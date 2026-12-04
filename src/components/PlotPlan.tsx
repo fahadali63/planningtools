@@ -9,10 +9,12 @@ export interface PlotPlanProps {
   setbackRef?: string; coverageRef?: string;
   coveragePct?: number | null;
   theme?: 'dark' | 'light';
+  /** Draw the setback lines in once when the drawing appears. */
+  animate?: boolean;
   className?: string;
 }
 
-export function PlotPlan({ width, depth, front, rear, sideLeft, sideRight, road, setbackRef, coverageRef, coveragePct, theme = 'light', className = '' }: PlotPlanProps) {
+export function PlotPlan({ width, depth, front, rear, sideLeft, sideRight, road, setbackRef, coverageRef, coveragePct, theme = 'light', animate = false, className = '' }: PlotPlanProps) {
   const dark = theme === 'dark';
   const ink = dark ? '#faf6ec' : '#0b0b0c';
   const plan = dark ? '#f2b92b' : '#0b0b0c';
@@ -45,7 +47,7 @@ export function PlotPlan({ width, depth, front, rear, sideLeft, sideRight, road,
   const strong = { ...label, fill: ink } as const;
 
   return (
-    <svg viewBox={`0 0 ${VW} ${VH}`} className={className} role="img" aria-label={`Plot ${fmt(width, 1)} by ${fmt(depth, 1)} ft with building line ${f} ft, rear ${r} ft, side ${sl || sr} ft; buildable footprint ${fmt(buildable, 0)} sq ft`}>
+    <svg viewBox={`0 0 ${VW} ${VH}`} className={`${animate ? 'plot-draw ' : ''}${className}`} role="img" aria-label={`Plot ${fmt(width, 1)} by ${fmt(depth, 1)} ft with building line ${f} ft, rear ${r} ft, side ${sl || sr} ft; buildable footprint ${fmt(buildable, 0)} sq ft`}>
       <defs>
         <pattern id={`hatch-${theme}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="7" stroke={fill} strokeWidth="1" strokeOpacity={dark ? 0.55 : 0.75} />
@@ -65,7 +67,7 @@ export function PlotPlan({ width, depth, front, rear, sideLeft, sideRight, road,
         <g>
           <rect x={bx} y={by} width={bw} height={bh} fill={dark ? 'rgba(242,185,43,0.08)' : 'rgba(242,185,43,0.16)'} />
           <rect x={bx} y={by} width={bw} height={bh} fill={`url(#hatch-${theme})`} />
-          <rect x={bx} y={by} width={bw} height={bh} fill="none" stroke={plan} strokeWidth={1.25} />
+          <rect x={bx} y={by} width={bw} height={bh} fill="none" stroke={plan} strokeWidth={1.25} pathLength={1} className="setback" />
           <text x={bx + bw / 2} y={by + bh / 2 - 6} textAnchor="middle" style={{ ...strong, fontSize: 12 }}>{fmt(buildable, 0)} sq ft</text>
           <text x={bx + bw / 2} y={by + bh / 2 + 12} textAnchor="middle" style={label}>{fmt(pct, 0)}% of plot{coveragePct ? ` · cap ${coveragePct}%` : ''}</text>
           {coverageRef && <text x={bx + bw / 2} y={by + bh / 2 + 28} textAnchor="middle" style={label}>{coverageRef}</text>}

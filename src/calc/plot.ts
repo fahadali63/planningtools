@@ -50,3 +50,18 @@ export function polygonPerimeter(points: Point[]): number {
 function assertNonNeg(v: number, name: string) {
   if (!Number.isFinite(v) || v < 0) throw new Error(`${name} must be zero or more.`);
 }
+
+/**
+ * Corner positions of a four-sided plot from four sides and diagonal AC, for drawing.
+ * A sits at the origin and C on the x axis; B is above the diagonal and D below it.
+ */
+export function quadCorners(ab: number, bc: number, cd: number, da: number, ac: number): Point[] {
+  quadAreaFromSidesAndDiagonal(ab, bc, cd, da, ac); // throws if the sides cannot close
+  const apex = (fromA: number, fromC: number) => {
+    const x = (fromA * fromA - fromC * fromC + ac * ac) / (2 * ac);
+    return { x, y: Math.sqrt(Math.max(0, fromA * fromA - x * x)) };
+  };
+  const b = apex(ab, bc);
+  const d = apex(da, cd);
+  return [{ x: 0, y: 0 }, b, { x: ac, y: 0 }, { x: d.x, y: -d.y }];
+}

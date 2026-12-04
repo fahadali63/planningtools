@@ -123,3 +123,7 @@ Each tool page also shows its own formula, method and sources. Code: `src/calc/g
 | Road network | User equilibrium (MSA), BPR | t = t0 (1 + 0.15 (v/c)^4); flow ← flow + (aux - flow)/k |
 | Crowd simulator | Floor-field CA | step to the free neighbour with the lowest BFS distance to an exit |
 | Urban growth | Constrained CA | P = rate (built neighbours/8)^c (1 + road pull if a road is within 2 cells) |
+
+## Plot drawing (four sides + one diagonal)
+
+Standard formula: law of cosines. Corners B and D are placed from their distances to A and C along diagonal AC, only to draw the plot. The area still comes from Heron's formula. Code: `quadCorners` in `src/calc/plot.ts`.

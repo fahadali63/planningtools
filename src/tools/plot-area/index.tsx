@@ -1,13 +1,15 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { ToolPage, FieldGroup } from '../../components/ToolPage';
-import { CellInput, NumberField, SelectField, validateNumber } from '../../components/InputField';
-import { ResultCard, type ResultItem } from '../../components/ResultCard';
+import { CellInput, NumberField, Segmented, validateNumber } from '../../components/InputField';
+import { ResultCard, ResultSummary, type ResultItem } from '../../components/ResultCard';
+import { PlotShape } from '../../components/PlotShape';
+import { usePhone } from '../../lib/usePhone';
 import { formulaSource } from '../../components/SourceBadge';
 import { usePersisted } from '../../lib/storage';
 import { useSettings } from '../../store/settings';
-import { rectangleArea, quadAreaFromSidesAndDiagonal, shoelaceArea, polygonPerimeter, type Point } from '../../calc/plot';
+import { rectangleArea, quadAreaFromSidesAndDiagonal, shoelaceArea, polygonPerimeter, quadCorners, type Point } from '../../calc/plot';
 import { AREA_UNITS, fromSqft } from '../../calc/units';
-import { num } from '../../lib/format';
+import { fmt, num } from '../../lib/format';
 
 type Mode = 'rect' | 'quad' | 'coords';
 const INIT = { mode: 'rect' as Mode, unit: 'ft' as 'ft' | 'm', length: '60', width: '30', ab: '30', bc: '60', cd: '32', da: '58', ac: '67', pts: [['0', '0'], ['30', '0'], ['32', '60'], ['0', '58']] as string[][] };
@@ -15,6 +17,7 @@ const INIT = { mode: 'rect' as Mode, unit: 'ft' as 'ft' | 'm', length: '60', wid
 export default function PlotArea() {
   const marla = useSettings((s) => s.marlaSqft);
   const [s, set, reset] = usePersisted('plot-area', INIT);
+  const phone = usePhone();
   const k = s.unit === 'm' ? 1 / 0.3048 : 1; // input length -> ft
 
   let areaFt2: number | null = null;
@@ -53,16 +56,25 @@ export default function PlotArea() {
 
   const setPt = (i: number, j: number, v: string) => set({ ...s, pts: s.pts.map((p, pi) => (pi === i ? p.map((c, ci) => (ci === j ? v : c)) : p)) });
   const L = s.unit;
+  // Corners for the drawing, in the unit the user typed.
+  let shape: Point[] = [];
+  if (!error && areaFt2 !== null) {
+    if (s.mode === 'rect') { const l = num(s.length), w = num(s.width); shape = [{ x: 0, y: 0 }, { x: l, y: 0 }, { x: l, y: w }, { x: 0, y: w }]; }
+    else if (s.mode === 'quad') shape = quadCorners(num(s.ab), num(s.bc), num(s.cd), num(s.da), num(s.ac));
+    else shape = s.pts.map(([x, y]) => ({ x: num(x), y: num(y) }));
+  }
+  const marlaText = areaFt2 === null ? undefined : `${fmt(fromSqft(areaFt2, 'marla', marla), 2)} marla`;
+  const short = s.mode === 'rect' ? 'A = L x W' : s.mode === 'quad' ? "Heron's formula, two triangles" : 'shoelace formula';
+  const unitToggle = <Segmented label="Input length unit" value={s.unit} onChange={(u) => set({ ...s, unit: u })} options={[{ value: 'ft', label: 'Feet' }, { value: 'm', label: 'Metres' }]} className="w-44" />;
   return (
     <ToolPage
       id="plot-area" onReset={reset}
       intro="Find the area of a rectangular or irregular plot from side lengths or corner coordinates, in every unit."
       inputs={<>
-        <SelectField label="Plot shape / method" value={s.mode} onChange={(m) => set({ ...s, mode: m })} options={[
-          { value: 'rect', label: 'Rectangle (length x width)' }, { value: 'quad', label: 'Four sides + one diagonal' }, { value: 'coords', label: 'Corner coordinates (any shape)' },
+        <Segmented label="Plot shape" value={s.mode} onChange={(m) => set({ ...s, mode: m })} options={[
+          { value: 'rect', label: 'Rectangle' }, { value: 'quad', label: '4 sides + 1' }, { value: 'coords', label: 'Corners' },
         ]} />
-        <SelectField label="Input length unit" value={s.unit} onChange={(u) => set({ ...s, unit: u })} options={[{ value: 'ft', label: 'Feet' }, { value: 'm', label: 'Metres' }]} />
-        {s.mode === 'rect' && <FieldGroup title="Dimensions"><NumberField label="Length" unit={L} value={s.length} onChange={(v) => set({ ...s, length: v })} /><NumberField label="Width" unit={L} value={s.width} onChange={(v) => set({ ...s, width: v })} /></FieldGroup>}
+        {s.mode === 'rect' && <div className="grid grid-cols-2 gap-3"><NumberField label="Length" unit={L} value={s.length} onChange={(v) => set({ ...s, length: v })} /><NumberField label="Width" unit={L} value={s.width} onChange={(v) => set({ ...s, width: v })} /></div>}
         {s.mode === 'quad' && <FieldGroup title="Sides in order A-B-C-D">
           <NumberField label="Side AB" unit={L} value={s.ab} onChange={(v) => set({ ...s, ab: v })} />
           <NumberField label="Side BC" unit={L} value={s.bc} onChange={(v) => set({ ...s, bc: v })} />
@@ -84,13 +96,16 @@ export default function PlotArea() {
             <button type="button" onClick={() => set({ ...s, pts: [...s.pts, ['', '']] })} className="inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add corner</button>
           </fieldset>
         )}
+        <div className="flex items-center justify-between gap-3"><span className="text-[13px] text-navy-900">Unit</span>{unitToggle}</div>
       </>}
+      summary={phone ? <ResultSummary results={results} unit={s.unit} error={error} /> : undefined}
       result={<ResultCard title="Plot area" fileName="fpro-plot-area" error={error}
+        phone={phone ? { unit: s.unit, onReset: reset, note: `Standard formula: ${short} · Marla = ${marla} sq ft` } : undefined}
         inputs={s.mode === 'rect' ? [{ label: 'Length', value: `${s.length} ${L}` }, { label: 'Width', value: `${s.width} ${L}` }] : s.mode === 'quad' ? [{ label: 'AB, BC, CD, DA', value: `${s.ab}, ${s.bc}, ${s.cd}, ${s.da} ${L}` }, { label: 'Diagonal AC', value: `${s.ac} ${L}` }] : s.pts.map((p, i) => ({ label: `Corner ${i + 1}`, value: `(${p[0]}, ${p[1]}) ${L}` }))}
         results={results} method={method} formula={formula}
         sources={[formulaSource(method)]}
         assumptions={['Plot is flat (horizontal area).', 'Corners entered in order around the boundary (clockwise or anticlockwise).', `Marla = ${marla} sq ft (your setting).`]}
-      />}
+      ><PlotShape points={shape} unit={L} center={marlaText} className="mx-auto h-auto w-full max-w-[380px]" /></ResultCard>}
     />
   );
 }

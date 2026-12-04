@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { STAGES, TOOLS, toolsByStage, toolById } from '../data/tools';
@@ -16,6 +17,41 @@ const PLOT = { marla: 10, sqft: 2250, width: 35, road: 30 };
 const ENV = buildingEnvelope(RULES, PLOT.sqft, PLOT.marla, PLOT.road, 'residential', 'approved_scheme');
 const V = ENV.values;
 const sideOneSide = V.side_note?.includes('one');
+const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen'];
+const STEP_COUNT = WORDS[STAGES.length] ?? String(STAGES.length);
+
+/** Phones: the workflow as folded steps, one open at a time. */
+function PhoneSteps() {
+  const [open, setOpen] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  return (
+    <div className="rounded-2xl border border-navy-950/[0.08] bg-white px-3 sm:hidden">
+      {STAGES.map((st, i) => {
+        const tools = toolsByStage(st.id);
+        const isOpen = open === st.id;
+        return (
+          <Accordion key={st.id} className={i === 0 ? 'border-t-0' : ''} title={st.title} open={isOpen}
+            onToggle={() => { setOpen(isOpen ? null : st.id); setAll(false); }}
+            lead={<span className="num w-[22px] shrink-0 font-mono text-xs text-slate-400">{String(st.step).padStart(2, '0')}</span>}
+            badge={<span className="num text-[13px] text-slate-500">{tools.length}</span>}>
+            <ul>
+              {(isOpen && all ? tools : tools.slice(0, 3)).map((t) => (
+                <li key={t.id}>
+                  <Link to={`/tools/${t.id}`} className="flex min-h-11 items-center gap-3 text-sm text-navy-950">
+                    <t.icon size={16} strokeWidth={1.5} className="shrink-0 text-slate-400" /> {t.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {tools.length > 3 && !(isOpen && all) && (
+              <button type="button" onClick={() => setAll(true)} className="h-10 text-[13px] font-medium text-gold-700">Show all {tools.length}</button>
+            )}
+          </Accordion>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Home({ onSearch }: { onSearch: () => void }) {
   const nav = useNavigate();
@@ -27,15 +63,16 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
     <Reveal className="mx-auto max-w-[1360px] space-y-16 lg:space-y-20">
       {/* Hero: what FPro does, one action, and a plot drawn from the rules */}
       <section className="overflow-hidden rounded-[20px] bg-navy-950 text-paper">
-        <div className="grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6 lg:py-14 xl:px-14">
+        <div className="grid items-center gap-5 px-5 py-6 sm:gap-10 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6 lg:py-14 xl:px-14">
           <div className="max-w-xl">
-            <h1 className="font-display text-[40px] font-medium leading-[1.04] tracking-[-0.03em] sm:text-[56px] xl:text-[64px]">
+            <h1 className="font-display text-[33px] font-medium leading-[1.1] sm:leading-[1.04] tracking-[-0.03em] sm:text-[56px] xl:text-[64px]">
               Planning numbers you can cite
             </h1>
-            <p className="mt-5 max-w-[34rem] text-[17px] leading-7 text-paper/70">
+            <p className="mt-3 text-[15px] leading-[22px] text-paper/70 sm:hidden">{TOOLS.length} calculators. Every bylaw value shows its clause and page.</p>
+            <p className="mt-5 hidden max-w-[34rem] text-[17px] leading-7 text-paper/70 sm:block">
               {TOOLS.length} calculators for planners and planning students in Pakistan. Every bylaw value comes from the LDA and Punjab rules in your library, with its clause and page. Every formula is named.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 hidden flex-wrap items-center gap-3 sm:flex">
               <CtaButton size="lg" label="Check a plot" icon={ArrowUpRight} onClick={() => nav('/tools/building-envelope')} />
               <button type="button" onClick={onSearch} className="inline-flex h-12 items-center gap-2.5 rounded-[10px] px-4 text-[15px] text-paper/80 ring-1 ring-paper/15 transition-colors duration-150 hover:bg-white/[0.05] hover:text-paper">
                 <Search size={16} strokeWidth={1.5} /> Search the rules
@@ -45,7 +82,7 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
           </div>
 
           <figure className="mx-auto w-full max-w-[460px]">
-            <PlotPlan theme="dark" className="h-auto w-full"
+            <PlotPlan theme="dark" animate className="mx-auto h-auto w-full max-w-[268px] sm:max-w-none"
               width={PLOT.width} depth={PLOT.sqft / PLOT.width} road={PLOT.road}
               front={V.building_line_ft ?? null} rear={V.rear_ft ?? null}
               sideLeft={sideOneSide ? 0 : V.side_ft ?? null} sideRight={V.side_ft ?? null}
@@ -67,6 +104,12 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
         </div>
       </section>
 
+      {/* Phones: the main action sits at thumb height, under the drawing */}
+      <div className="!mt-3 flex gap-2 sm:hidden">
+        <CtaButton size="lg" label="Check a plot" icon={ArrowUpRight} onClick={() => nav('/tools/building-envelope')} className="flex-1 justify-center" />
+        <button type="button" onClick={onSearch} aria-label="Search the rules" className="grid h-12 w-14 shrink-0 place-items-center rounded-[10px] bg-white text-navy-950 ring-1 ring-navy-950/[0.14] transition-transform duration-150 active:scale-[0.97]"><Search size={19} strokeWidth={1.5} /></button>
+      </div>
+
       {recent.length > 0 && (
         <section aria-labelledby="recent">
           <h2 id="recent" className="mb-3 text-sm text-slate-500">Continue</h2>
@@ -84,11 +127,13 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
 
       {/* Workflow index, in the order a project runs */}
       <section aria-labelledby="workflow">
-        <div className="mb-6 max-w-2xl">
-          <h2 id="workflow" className="font-display text-[28px] font-medium leading-tight tracking-[-0.02em] text-navy-950 sm:text-[32px]">Seven steps, in the order a project runs</h2>
-          <p className="mt-2 text-[15px] leading-6 text-slate-600">From reading the rules to paying for the scheme. Each tool shows its inputs, result, method, source and assumptions.</p>
+        <div className="mb-4 max-w-2xl sm:mb-6">
+          <h2 id="workflow" className="font-display text-[26px] font-medium leading-tight tracking-[-0.02em] text-navy-950 sm:text-[32px]">{STEP_COUNT} steps, in the order a project runs</h2>
+          <p className="mt-2 text-sm text-slate-600 sm:hidden">{TOOLS.length} tools. Open a step to see its tools.</p>
+          <p className="mt-2 hidden text-[15px] leading-6 text-slate-600 sm:block">From reading the rules to paying for the scheme. Each tool shows its inputs, result, method, source and assumptions.</p>
         </div>
-        <ol className="border-t border-navy-950/[0.1]">
+        <PhoneSteps />
+        <ol className="hidden border-t border-navy-950/[0.1] sm:block">
           {STAGES.map((st) => (
             <li key={st.id} className="grid gap-x-10 gap-y-3 border-b border-navy-950/[0.1] py-6 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
               <div className="flex gap-4">
