@@ -56,7 +56,7 @@ export default function FloodInundation() {
         <SeriesInput label="Ground levels (rows of the grid, north at top)" value={s.grid} onChange={(v) => set({ ...s, grid: v })} rows={9} help={`${g.length} x ${C} cells read. Sample levels are illustrative.`} />
         <NumberField label="Grid cell size" unit="m" value={s.cell} onChange={(v) => set({ ...s, cell: v })} />
         <NumberField label="Water level" unit="m" value={s.wl} onChange={(v) => set({ ...s, wl: v })} />
-        {!err && <input type="range" aria-label="Water level" min={lo} max={hi + 0.5} step={0.05} value={wl} onChange={(e) => set({ ...s, wl: e.target.value })} className="w-full accent-[#f2b92b]" />}
+        {!err && <input type="range" aria-label="Water level" min={lo} max={hi + 0.5} step={0.05} value={wl} onChange={(e) => set({ ...s, wl: e.target.value })} className="w-full accent-[#96969c]" />}
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.conn === 'yes'} onChange={(e) => set({ ...s, conn: e.target.checked ? 'yes' : 'no' })} /> Only cells connected to the lowest point flood</label>
       </>}
       result={<>
@@ -67,7 +67,7 @@ export default function FloodInundation() {
               const shade = 0.08 + ((z - lo) / Math.max(hi - lo, 0.01)) * 0.3;
               return (
                 <g key={`${i}-${j}`}>
-                  <rect x={20 + j * k} y={20 + i * k} width={k} height={k} fill={d > 0 ? `rgba(61,95,145,${0.25 + Math.min(1, d / Math.max(maxD, 0.01)) * 0.65})` : `rgba(11,11,12,${shade})`} stroke="#fff" strokeWidth={0.5} />
+                  <rect x={20 + j * k} y={20 + i * k} width={k} height={k} fill={d > 0 ? `rgba(61,95,145,${0.25 + Math.min(1, d / Math.max(maxD, 0.01)) * 0.65})` : `rgba(28,28,30,${shade})`} stroke="#fff" strokeWidth={0.5} />
                   {k > 34 && <text x={20 + (j + 0.5) * k} y={20 + (i + 0.5) * k + 4} textAnchor="middle" style={{ ...lbl, fontSize: 9, fill: d > 0 ? '#fff' : MUTED }}>{d > 0 ? fmt(d, 1) : fmt(z, 1)}</text>}
                 </g>
               );

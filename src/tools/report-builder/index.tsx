@@ -40,7 +40,7 @@ export default function ReportBuilder() {
 <h2>Contents</h2><ol>${st.secs.map((x) => `<li>${esc(x.h)}</li>`).join('')}</ol>
 ${st.secs.map((x, i) => `<h2>${i + 1}. ${esc(x.h)}</h2>${x.body.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}`).join('\n')}
 <p class="meta" style="margin-top:24pt">Advisory. Planning-level estimate. Confirm with the relevant authority.</p></body></html>`;
-  const btn = 'inline-flex h-9 items-center gap-1.5 rounded-lg border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100';
+  const btn = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100';
   return (
     <ToolPage id="report-builder" onReset={reset}
       intro="Write a planning report in a standard structure: pick a template (feasibility, master plan, thesis, LUC), fill each section, paste results copied from other FPro tools, reorder sections, then download a Word-compatible document or Markdown. The feasibility template follows the structure of the feasibility sample in your project files; the master plan template follows the deliverables in the Quetta RFP."
@@ -60,18 +60,18 @@ ${st.secs.map((x, i) => `<h2>${i + 1}. ${esc(x.h)}</h2>${x.body.split(/\n{2,}/).
       </>}
       result={<div className="space-y-3">
         {st.secs.map((x, i) => (
-          <section key={i} className="rounded-2xl border border-navy-950/[0.08] bg-white p-4">
+          <section key={i} className="rounded-2xl border border-white bg-white p-4">
             <div className="mb-2 flex items-center gap-2">
               <span className="w-6 font-mono text-xs text-slate-400">{i + 1}</span>
               <input aria-label="Section heading" value={x.h} onChange={(e) => upd(i, { h: e.target.value })} className="h-9 min-w-0 flex-1 rounded-md border border-transparent px-2 font-medium text-navy-950 hover:border-navy-950/[0.1] focus:border-navy-950/30" />
               <button type="button" aria-label="Move up" onClick={() => move(i, -1)} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-navy-950"><ChevronUp size={15} strokeWidth={1.5} /></button>
               <button type="button" aria-label="Move down" onClick={() => move(i, 1)} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-navy-950"><ChevronDown size={15} strokeWidth={1.5} /></button>
-              <button type="button" aria-label="Remove section" onClick={() => set({ ...st, secs: st.secs.filter((_, j) => j !== i) })} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove section" onClick={() => set({ ...st, secs: st.secs.filter((_, j) => j !== i) })} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
             <textarea aria-label={`${x.h} text`} value={x.body} onChange={(e) => upd(i, { body: e.target.value })} rows={4} className="w-full rounded-lg border border-navy-950/[0.12] px-3 py-2 text-sm leading-6" />
           </section>
         ))}
-        <button type="button" onClick={() => set({ ...st, secs: [...st.secs, { h: 'New section', body: '' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add section</button>
+        <button type="button" onClick={() => set({ ...st, secs: [...st.secs, { h: 'New section', body: '' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add section</button>
       </div>}
     />
   );

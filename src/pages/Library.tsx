@@ -50,7 +50,7 @@ export default function Library() {
         </div>
       </Reveal>
 
-      <section className="no-print rounded-2xl border border-navy-950/[0.08] bg-white p-4">
+      <section className="no-print rounded-2xl border border-white bg-white p-4">
         <div className="mb-3 flex items-center gap-2 text-sm font-medium text-navy-950"><Filter size={16} className="text-slate-400" /> Filters</div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <label className="relative lg:col-span-2"><span className="sr-only">Search</span>
@@ -76,12 +76,12 @@ export default function Library() {
 
       <ul className="space-y-3">
         {rows.map((r) => (
-          <li key={r.id} className="print-card group rounded-2xl border border-navy-950/[0.08] bg-white p-4 transition-colors duration-150 hover:border-navy-950/20">
+          <li key={r.id} className="print-card group rounded-2xl border border-white bg-white p-4 transition-colors duration-150 hover:border-navy-950/20">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[11px] text-slate-500">{KIND(r.id)}</span>
               <span className="text-sm font-medium text-navy-950"><span className="">{r.topic}</span></span>
               <span className="text-xs text-slate-400">{r.id}</span>
-              {r.conflict && <span className="inline-flex items-center gap-1 rounded-md bg-[#c8102e]/[0.05] px-2 py-0.5 text-[11px] font-medium text-[#a50e27]"><AlertTriangle size={12} /> Conflict</span>}
+              {r.conflict && <span className="inline-flex items-center gap-1 rounded-full bg-[#b3261e]/[0.05] px-2 py-0.5 text-[11px] font-medium text-[#b3261e]"><AlertTriangle size={12} /> Conflict</span>}
             </div>
             <p className="mt-1.5 text-sm text-slate-800">{r.plain_english}</p>
             <blockquote className="mt-2 border-l-2 border-gold-300 pl-3 text-xs italic text-slate-600">"{r.quote}"</blockquote>
@@ -89,7 +89,7 @@ export default function Library() {
               <SourceBadge source={citeRule(r)} />
               {r.unit && <span className="text-xs text-slate-500">Unit: {r.unit}</span>}
             </div>
-            {r.conflict && <p className="mt-2 rounded-lg bg-[#c8102e]/[0.05] px-3 py-1.5 text-xs text-[#a50e27]"><b>Conflict:</b> {r.conflict}</p>}
+            {r.conflict && <p className="mt-2 rounded-lg bg-[#b3261e]/[0.05] px-3 py-1.5 text-xs text-[#b3261e]"><b>Conflict:</b> {r.conflict}</p>}
             {r.note && <p className="mt-1 text-xs text-slate-500"><b>Note:</b> {r.note}</p>}
             <details className="mt-2 text-xs text-slate-600">
               <summary className="cursor-pointer font-medium text-navy-950">Values</summary>

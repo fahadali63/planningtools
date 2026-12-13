@@ -19,13 +19,13 @@ export default makeRegister({
     const t = Object.entries(rows.reduce<Record<string, number>>((a, r) => { a[r.theme] = (a[r.theme] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
     const max = Math.max(1, ...t.map((x) => x[1]));
     return (
-      <div className="rounded-2xl border border-navy-950/[0.08] bg-white p-5">
+      <div className="rounded-2xl border border-white bg-white p-5">
         <div className="mb-3 text-sm font-medium text-navy-950">Themes raised</div>
         <div className="space-y-2">
           {t.map(([k, n], i) => (
             <div key={k} className="grid grid-cols-[160px_1fr_40px] items-center gap-3 text-sm">
               <span className="text-slate-600">{k}</span>
-              <span className="h-2 rounded-sm" style={{ width: `${(n / max) * 100}%`, background: i === 0 ? '#f2b92b' : '#b0ada3' }} />
+              <span className="h-2 rounded-sm" style={{ width: `${(n / max) * 100}%`, background: i === 0 ? '#96969c' : '#b8b8bd' }} />
               <span className="num text-right text-navy-950">{n}</span>
             </div>
           ))}

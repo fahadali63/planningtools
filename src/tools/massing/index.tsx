@@ -70,7 +70,7 @@ export default function Massing() {
         {env && (
           <Figure title="Permitted massing" note={`${floorsShown} floors · ${limiting} controls`} w={VW} h={VH} label={`Axonometric massing: ${floorsShown} floors on a ${fmt(fpMax, 0)} sq ft footprint`}>
             {/* road */}
-            <polygon points={poly([P(-10, depth, 0), P(width + 10, depth, 0), P(width + 10, depth + roadD, 0), P(-10, depth + roadD, 0)])} fill="rgba(11,11,12,0.06)" />
+            <polygon points={poly([P(-10, depth, 0), P(width + 10, depth, 0), P(width + 10, depth + roadD, 0), P(-10, depth + roadD, 0)])} fill="rgba(28,28,30,0.06)" />
             {/* plot */}
             <polygon points={poly([P(0, 0, 0), P(width, 0, 0), P(width, depth, 0), P(0, depth, 0)])} fill="#fff" stroke={INK} strokeWidth={1.25} />
             {/* height cap */}
@@ -80,8 +80,8 @@ export default function Massing() {
               const top = i === floorsShown - 1;
               return (
                 <g key={i}>
-                  <polygon points={poly([P(fx0, fy0 + fd, z0), P(fx0 + fw, fy0 + fd, z0), P(fx0 + fw, fy0 + fd, z1), P(fx0, fy0 + fd, z1)])} fill={top ? 'rgba(242,185,43,0.30)' : 'rgba(242,185,43,0.18)'} stroke={INK} strokeWidth={0.75} />
-                  <polygon points={poly([P(fx0 + fw, fy0, z0), P(fx0 + fw, fy0 + fd, z0), P(fx0 + fw, fy0 + fd, z1), P(fx0 + fw, fy0, z1)])} fill={top ? 'rgba(242,185,43,0.45)' : 'rgba(242,185,43,0.32)'} stroke={INK} strokeWidth={0.75} />
+                  <polygon points={poly([P(fx0, fy0 + fd, z0), P(fx0 + fw, fy0 + fd, z0), P(fx0 + fw, fy0 + fd, z1), P(fx0, fy0 + fd, z1)])} fill={top ? 'rgba(110,110,118,0.30)' : 'rgba(110,110,118,0.18)'} stroke={INK} strokeWidth={0.75} />
+                  <polygon points={poly([P(fx0 + fw, fy0, z0), P(fx0 + fw, fy0 + fd, z0), P(fx0 + fw, fy0 + fd, z1), P(fx0 + fw, fy0, z1)])} fill={top ? 'rgba(110,110,118,0.45)' : 'rgba(110,110,118,0.32)'} stroke={INK} strokeWidth={0.75} />
                   {top && <polygon points={poly([P(fx0, fy0, z1), P(fx0 + fw, fy0, z1), P(fx0 + fw, fy0 + fd, z1), P(fx0, fy0 + fd, z1)])} fill="url(#fp-hatch)" stroke={INK} strokeWidth={0.75} />}
                 </g>
               );

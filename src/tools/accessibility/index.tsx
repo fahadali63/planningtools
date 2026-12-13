@@ -51,7 +51,7 @@ export default function Accessibility() {
       result={<>
         {!err && (
           <Figure title="Walking reach" note={`${mins}-minute reach ≈ ${fmt(reach, 0)} m straight line`} w={W} h={H} label="Map of facilities with walking reach circles and test places">
-            {fac.map((f, i) => { const [x, y] = S(f.p); return <circle key={`r${i}`} cx={x} cy={y} r={reach * k} fill="rgba(242,185,43,0.07)" stroke="rgba(242,185,43,0.5)" />; })}
+            {fac.map((f, i) => { const [x, y] = S(f.p); return <circle key={`r${i}`} cx={x} cy={y} r={reach * k} fill="rgba(110,110,118,0.07)" stroke="rgba(110,110,118,0.5)" />; })}
             {fac.map((f, i) => { const [x, y] = S(f.p); return <g key={`f${i}`}><rect x={x - 4} y={y - 4} width={8} height={8} fill={MUSTARD} stroke={INK} strokeWidth={0.75} /><text x={x + 7} y={y - 5} style={lbl}>{f.cat}</text></g>; })}
             {ori.map((o, i) => { const [x, y] = S(o.p); const full = score[i] === cats.length; return <g key={`o${i}`}><circle cx={x} cy={y} r={5} fill={full ? GOOD : BAD} stroke="#fff" /><text x={x + 8} y={y + 4} style={lblInk}>{o.name} {score[i]}/{cats.length}</text></g>; })}
             <North x={W - 24} y={36} /><ScaleBar x={pad} y={H - 22} px={500 * k} text="500 m" />

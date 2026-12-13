@@ -15,7 +15,7 @@ export default function About() {
           </div>
         </div>
       </Reveal>
-      <section className="space-y-3 rounded-2xl border border-navy-950/[0.08] bg-white p-5 text-sm text-slate-700">
+      <section className="space-y-3 rounded-2xl border border-white bg-white p-5 text-sm text-slate-700">
         <p className="flex items-start gap-2"><WifiOff size={16} className="mt-0.5 text-slate-400" /> Runs entirely in your browser. No internet, no server, no account. Inputs are saved only on this device.</p>
         <p className="flex items-start gap-2"><BookOpenCheck size={16} className="mt-0.5 text-slate-400" /> {RULES.length} rules and {STANDARDS.length} standards were extracted from the PDFs in the <code>library</code> folder. Each carries its document, clause, page and a short quote.</p>
         <p className="flex items-start gap-2 text-slate-500"><ShieldAlert size={16} className="mt-0.5" /> {ADVISORY}</p>

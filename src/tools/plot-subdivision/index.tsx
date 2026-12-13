@@ -73,13 +73,13 @@ export default function PlotSubdivision() {
             <rect x={ox} y={oy} width={W * k} height={D * k} fill={FAINT} stroke={INK} strokeWidth={1.5} />
             <rect x={ox + periph * k} y={oy + periph * k} width={(W - 2 * periph) * k} height={(D - 2 * periph) * k} fill="#fff" />
             {roadsY.map((y, i) => <rect key={i} x={ox + periph * k} y={oy + y * k} width={(W - 2 * periph) * k} height={road * k} fill={FAINT} />)}
-            {!tooMany && rects.map((q, i) => <rect key={i} x={ox + q.x * k} y={oy + q.y * k} width={q.w * k} height={q.h * k} fill="rgba(242,185,43,0.18)" stroke={INK} strokeWidth={0.5} />)}
+            {!tooMany && rects.map((q, i) => <rect key={i} x={ox + q.x * k} y={oy + q.y * k} width={q.w * k} height={q.h * k} fill="#fff" stroke={INK} strokeWidth={0.75} />)}
             {tooMany && <text x={VW / 2} y={VH / 2} textAnchor="middle" style={lblInk}>{r.plots} plots (too many to draw individually)</text>}
             {rects[0] && <rect x={ox + rects[0].x * k} y={oy + rects[0].y * k} width={rects[0].w * k} height={rects[0].h * k} fill={`url(#fp-hatch)`} stroke={MUSTARD} strokeWidth={1.25} />}
             <Dim x1={ox} y1={oy - 18} x2={ox + W * k} y2={oy - 18} text={`${fmt(W, 0)} ft`} />
             <Dim x1={ox - 18} y1={oy} x2={ox - 18} y2={oy + D * k} text={`${fmt(D, 0)} ft`} />
             <North x={VW - 26} y={oy + 26} />
-            <text x={ox} y={oy + D * k + 22} style={lbl}>grey = roads · mustard = plots · hatched = one plot of {fmt(plotMarla, 1)} marla</text>
+            <text x={ox} y={oy + D * k + 22} style={lbl}>grey = roads · white = plots · hatched = one plot of {fmt(plotMarla, 1)} marla</text>
           </Figure>
         )}
         <ResultCard title="Subdivision" fileName="fpro-plot-subdivision" error={err}

@@ -31,7 +31,7 @@ export function validateNumber(v: string | number, opts: { min?: number; max?: n
 }
 
 const LABEL = 'text-[13px] leading-5 text-navy-900';
-const FIELD = 'h-10 w-full rounded-[10px] border bg-white px-3 text-sm text-navy-950 outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-slate-400 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(242,185,43,0.35)]';
+const FIELD = 'h-10 w-full rounded-xl border bg-white px-3 text-sm text-navy-950 outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-slate-400 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(110,110,118,0.35)]';
 
 export function NumberField({ label, value, onChange, unit, min = 0, max, step = 'any', help, source, notInLibrary, allowEmpty, className = '' }: NumberFieldProps) {
   const id = useId();
@@ -52,11 +52,11 @@ export function NumberField({ label, value, onChange, unit, min = 0, max, step =
           aria-invalid={!!err}
           aria-describedby={describedBy}
           data-step={step}
-          className={`${FIELD} num ${unit ? 'pr-16' : ''} ${err ? 'border-[#c8102e]/50' : notInLibrary && empty ? 'border-dashed border-[#c8102e]/40 bg-[#c8102e]/[0.02]' : 'border-navy-950/[0.14]'}`}
+          className={`${FIELD} num ${unit ? 'pr-16' : ''} ${err ? 'border-[#b3261e]/50' : notInLibrary && empty ? 'border-dashed border-[#b3261e]/40 bg-[#b3261e]/[0.02]' : 'border-navy-950/[0.14]'}`}
         />
         {unit ? <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-[11px] text-slate-500">{unit}</span> : null}
       </div>
-      {err && !(notInLibrary && empty) ? <span id={`${id}-err`} className="text-xs text-[#a50e27]">{err}</span> : null}
+      {err && !(notInLibrary && empty) ? <span id={`${id}-err`} className="text-xs text-[#b3261e]">{err}</span> : null}
       {notInLibrary ? <SourceBadge source={{ kind: 'missing', text: 'enter the value' }} /> : source ? <SourceBadge source={source} /> : null}
       {help ? <span id={`${id}-help`} className="text-xs leading-5 text-slate-500">{help}</span> : null}
     </div>
@@ -76,12 +76,13 @@ export function SelectField<T extends string>({ label, value, onChange, options,
   );
 }
 
-export function TextField({ label, value, onChange, placeholder, className = '' }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; className?: string }) {
+export function TextField({ label, value, onChange, placeholder, list, className = '' }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; /** Suggestions shown while typing. */ list?: string[]; className?: string }) {
   const id = useId();
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       <label htmlFor={id} className={LABEL}>{label}</label>
-      <input id={id} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={`${FIELD} border-navy-950/[0.14]`} />
+      <input id={id} value={value} placeholder={placeholder} list={list ? `${id}-list` : undefined} onChange={(e) => onChange(e.target.value)} className={`${FIELD} border-navy-950/[0.14]`} />
+      {list && <datalist id={`${id}-list`}>{list.map((o) => <option key={o} value={o} />)}</datalist>}
     </div>
   );
 }
@@ -96,7 +97,7 @@ export function CellInput({ value, onChange, min = 0, className = '', ariaLabel 
       inputMode="decimal"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`num h-8 w-full min-w-16 rounded-lg border bg-white px-2 text-sm outline-none transition-[border-color,box-shadow] duration-150 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(242,185,43,0.35)] ${err ? 'border-[#c8102e]/50' : 'border-navy-950/[0.14]'} ${className}`}
+      className={`num h-8 w-full min-w-16 rounded-lg border bg-white px-2 text-sm outline-none transition-[border-color,box-shadow] duration-150 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(110,110,118,0.35)] ${err ? 'border-[#b3261e]/50' : 'border-navy-950/[0.14]'} ${className}`}
     />
   );
 }
@@ -112,7 +113,7 @@ export function Segmented<T extends string>({ label, value, onChange, options, c
     <div role="group" aria-label={label} className={`flex rounded-[12px] bg-slate-100 p-1 ${className}`}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-          className={`h-9 flex-1 whitespace-nowrap rounded-[9px] px-3 text-[13px] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${value === o.value ? 'bg-white font-medium text-navy-950 shadow-[0_1px_2px_rgba(11,11,12,0.1)]' : 'text-slate-600 hover:text-navy-950'}`}>
+          className={`h-9 flex-1 whitespace-nowrap rounded-[9px] px-3 text-[13px] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${value === o.value ? 'bg-white font-medium text-navy-950 shadow-[0_1px_2px_rgba(28,28,30,0.1)]' : 'text-slate-600 hover:text-navy-950'}`}>
           {o.label}
         </button>
       ))}

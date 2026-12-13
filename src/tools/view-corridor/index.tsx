@@ -34,17 +34,17 @@ export default function ViewCorridor() {
             <div key={i} className="grid grid-cols-[1fr_1fr_32px] gap-2">
               <CellInput ariaLabel="Distance" value={o.d} onChange={(v) => set({ ...s, obs: s.obs.map((x, j) => (j === i ? { ...x, d: v } : x)) })} />
               <CellInput ariaLabel="Height" value={o.h} onChange={(v) => set({ ...s, obs: s.obs.map((x, j) => (j === i ? { ...x, h: v } : x)) })} />
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, obs: s.obs.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, obs: s.obs.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
           ))}
-          <button type="button" onClick={() => set({ ...s, obs: [...s.obs, { d: '', h: '' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add building</button>
+          <button type="button" onClick={() => set({ ...s, obs: [...s.obs, { d: '', h: '' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add building</button>
         </div>
       </>}
       result={<>
         {!err && (
           <Figure title="Sight-line section" note={blocked.length ? `${blocked.length} building(s) block the view` : 'view clear'} w={W} h={H} label="Section showing the sight line from the viewer to the landmark and buildings in between">
             <line x1={0} y1={g} x2={W} y2={g} stroke={INK} />
-            <polygon points={`${x0},${g - e * kz} ${x0 + D * kx},${g - T * kz} ${x0 + D * kx},${g} ${x0},${g}`} fill="rgba(242,185,43,0.10)" />
+            <polygon points={`${x0},${g - e * kz} ${x0 + D * kx},${g - T * kz} ${x0 + D * kx},${g} ${x0},${g}`} fill="rgba(110,110,118,0.10)" />
             <line x1={x0} y1={g - e * kz} x2={x0 + D * kx} y2={g - T * kz} stroke={MUSTARD} strokeWidth={1.5} />
             <Person x={x0} y={g} h={Math.max(14, e * kz)} />
             <rect x={x0 + D * kx - 6} y={g - T * kz} width={12} height={T * kz} fill={INK} />

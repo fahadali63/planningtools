@@ -3,7 +3,7 @@ import { formulaSource, typicalSource } from '../../components/SourceBadge';
 import { Figure, lbl, lblInk } from '../../components/Drawing';
 import { fmt, fmtRs } from '../../lib/format';
 
-const C = ['#0b0b0c', '#f2b92b', '#6a675f', '#b0ada3'];
+const C = ['#1c1c1e', '#96969c', '#66666b', '#b8b8bd'];
 export default makeCalc({
   id: 'low-cost-housing', title: 'Low-cost housing cost model',
   intro: 'Cost one low-cost house and a whole programme: land, plot services, grey structure and finishing. Then test what monthly instalment a family would pay and what income it needs, so you can see where subsidy is required.',

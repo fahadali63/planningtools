@@ -40,11 +40,13 @@ FPro is an offline planning toolkit for urban, regional and rural planners and p
 - `npm run setup:ai` one-time, optional: downloads the 23 MB search model into `public/models` (internet needed once). Ask the owner before running it.
 - Privacy: never read or import files flagged in `docs/project-scan.md` (credentials, CNIC/phone lists, contracts, chats).
 
-## Design (Fahad Ali brand kit, unslop pass)
+## Design (monochrome dashboard)
 
-- Brand: logo is the F symbol in `public/brand/` (copied from the brand kit; `symbol-on-dark.svg` on ink, `symbol-color.svg` on light). Do not redraw it.
-- Colours: Night Ink #0b0b0c (sidebar, hero, text), paper #faf6ec, warm graphite neutrals for the work surface, Lahore Mustard #f2b92b as the one accent (primary button with ink text, selection, the plan footprint). Signal Red #c8102e only in the logo stroke and errors. In code: `navy-*` = ink ramp, `gold-*` = mustard, `slate-*` = graphite.
-- Type: Bricolage Grotesque for page titles and the hero (`font-display`), Instrument Sans for the interface, mono for units, refs and meta. Weights 400 to 500. Sentence case; no tracked uppercase labels.
-- Signature: the clause reference (`§ 2.2.3 · p 13`) next to library values. The moment: the dimensioned plot plan (`src/components/PlotPlan.tsx`) drawn from rule values.
-- No gradients, glows, emoji, pill badges, looping or hover-wiggle animations. Icons: lucide, 16 px, stroke 1.5, muted colour. Motion: one ease `cubic-bezier(0.22, 1, 0.36, 1)`, 150 ms hovers, one entrance per page. Respect `prefers-reduced-motion`.
-- Spacing on a 4 px grid; inputs 40 px, nav rows 32 px.
+- Look: one translucent window on soft grey forms (`public/bg-forms.svg`), a floating white sidebar, white cards (radius 24 to 28) and near-black cards for the figures that lead. Greys only; red is for errors and limits. Maps, simulations and standard legends keep the colours that carry meaning.
+- Brand: logo is the F symbol in `public/brand/`. Do not redraw it. It is the only brand colour on screen.
+- Colours in code: `navy-*` = ink ramp (#1c1c1e), `gold-*` = quiet grey marks (the old accent role), `slate-*` = neutral greys. All set in `src/index.css`.
+- Type: Instrument Sans everywhere, mono for units, refs and meta. Weights 400 to 500. Sentence case; no tracked uppercase labels.
+- Buttons are pills: ink fill with white text for the main action. Inputs 40 px with 14 px radius, nav rows 36 px, the active row is an ink fill.
+- Home (`src/pages/Home.tsx`) shows only real values: library counts, rule limits by plot size, and the planner's own recent tools and ticked steps. Never add sample data.
+- Signature: the clause reference (`§ 2.2.3 · p 13`) next to library values, and the dimensioned plot plan (`src/components/PlotPlan.tsx`).
+- Desktop scrolls inside `main`, phones scroll the page. Icons: lucide, 16 to 18 px, stroke 1.5. One ease `cubic-bezier(0.22, 1, 0.36, 1)`, 150 ms hovers, one entrance per page. Respect `prefers-reduced-motion`.

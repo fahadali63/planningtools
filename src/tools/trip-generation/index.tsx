@@ -34,9 +34,9 @@ export default function TripGeneration() {
               <input aria-label="Land use" value={u[0]} onChange={(e) => setU(i, 0, e.target.value)} className={cell} />
               <CellInput ariaLabel="Size" value={u[1]} onChange={(v) => setU(i, 1, v)} />
               <input aria-label="Size unit" value={u[2]} onChange={(e) => setU(i, 2, e.target.value)} className={cell} />
-              <input aria-label="Trip rate" inputMode="decimal" placeholder="Not in library" value={u[3]} onChange={(e) => setU(i, 3, e.target.value)} className={`${cell} ${u[3] === '' ? 'border-rose-300 bg-[#c8102e]/[0.05]/40' : ''}`} />
-              <input aria-label="Peak share" inputMode="decimal" placeholder="enter %" value={u[4]} onChange={(e) => setU(i, 4, e.target.value)} className={`${cell} ${u[4] === '' ? 'border-rose-300 bg-[#c8102e]/[0.05]/40' : ''}`} />
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, uses: s.uses.filter((_, ui) => ui !== i) })} className="text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} /></button>
+              <input aria-label="Trip rate" inputMode="decimal" placeholder="Not in library" value={u[3]} onChange={(e) => setU(i, 3, e.target.value)} className={`${cell} ${u[3] === '' ? 'border-rose-300 bg-[#b3261e]/[0.05]/40' : ''}`} />
+              <input aria-label="Peak share" inputMode="decimal" placeholder="enter %" value={u[4]} onChange={(e) => setU(i, 4, e.target.value)} className={`${cell} ${u[4] === '' ? 'border-rose-300 bg-[#b3261e]/[0.05]/40' : ''}`} />
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, uses: s.uses.filter((_, ui) => ui !== i) })} className="text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} /></button>
             </div>))}</div>
           <button type="button" onClick={() => set({ ...s, uses: [...s.uses, ['', '', '', '', '']] })} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add land use</button>
         </div>

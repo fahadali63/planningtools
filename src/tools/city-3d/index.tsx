@@ -43,8 +43,8 @@ export default function City3d() {
         <FileDrop accept=".geojson,.json,.kml,.kmz" onText={load} hint="Building footprints with a height or floors field" />
         <TextField label="Height attribute" value={s.field} onChange={(v) => set({ ...s, field: v })} />
         <NumberField label="Storey height (if the field is floors)" unit="m" value={s.floorH} onChange={(v) => set({ ...s, floorH: v })} />
-        <label className="block text-[13px] text-navy-900">View angle <input type="range" min={0} max={360} value={s.rot} onChange={(e) => set({ ...s, rot: e.target.value })} className="w-full accent-[#f2b92b]" aria-label="View angle" /></label>
-        <label className="block text-[13px] text-navy-900">Light from (degrees from north) <input type="range" min={0} max={360} value={s.sun} onChange={(e) => set({ ...s, sun: e.target.value })} className="w-full accent-[#f2b92b]" aria-label="Light direction" /></label>
+        <label className="block text-[13px] text-navy-900">View angle <input type="range" min={0} max={360} value={s.rot} onChange={(e) => set({ ...s, rot: e.target.value })} className="w-full accent-[#96969c]" aria-label="View angle" /></label>
+        <label className="block text-[13px] text-navy-900">Light from (degrees from north) <input type="range" min={0} max={360} value={s.sun} onChange={(e) => set({ ...s, sun: e.target.value })} className="w-full accent-[#96969c]" aria-label="Light direction" /></label>
       </>}
       result={<>
         <Figure title="3D view" note={`${blds.length} buildings · tallest ${fmt(Math.max(...blds.map((b) => b.h)), 0)} m`} w={W} h={H} label="Axonometric 3D view of buildings">
@@ -53,8 +53,8 @@ export default function City3d() {
             const walls = r.map((p, j) => { const q = r[(j + 1) % n]; return { d: `M${P(p[0], p[1], 0)} L${P(q[0], q[1], 0)} L${P(q[0], q[1], b.h)} L${P(p[0], p[1], b.h)} Z`, s: shade(p, q) }; });
             return (
               <g key={i}>
-                {walls.map((w, j) => <path key={j} d={w.d} fill={`rgba(242,185,43,${w.s})`} stroke={INK} strokeWidth={0.5} />)}
-                <path d={`M${r.map((p) => P(p[0], p[1], b.h)).join(' L')} Z`} fill="#fdf6e1" stroke={INK} strokeWidth={0.75} />
+                {walls.map((w, j) => <path key={j} d={w.d} fill={`rgba(110,110,118,${w.s})`} stroke={INK} strokeWidth={0.5} />)}
+                <path d={`M${r.map((p) => P(p[0], p[1], b.h)).join(' L')} Z`} fill="#f3f3f4" stroke={INK} strokeWidth={0.75} />
               </g>
             );
           })}

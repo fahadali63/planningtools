@@ -42,7 +42,7 @@ export default function HousingTypology() {
             const x = 20 + i * (colW + 10), st = Math.min(14, num(r.storeys)), fh = 11, bw = Math.min(colW - 30, 30 + Math.sqrt(num(r.plot)) * 8);
             return (
               <g key={r.id}>
-                {Array.from({ length: st }, (_, k) => <rect key={k} x={x + (colW - bw) / 2} y={200 - (k + 1) * fh} width={bw} height={fh} fill={k === st - 1 ? 'rgba(242,185,43,0.35)' : 'rgba(242,185,43,0.15)'} stroke={INK} strokeWidth={0.6} />)}
+                {Array.from({ length: st }, (_, k) => <rect key={k} x={x + (colW - bw) / 2} y={200 - (k + 1) * fh} width={bw} height={fh} fill={k === st - 1 ? 'rgba(110,110,118,0.35)' : 'rgba(110,110,118,0.15)'} stroke={INK} strokeWidth={0.6} />)}
                 <text x={x + colW / 2} y={218} textAnchor="middle" style={lblInk}>{r.name.split(' ')[0]}</text>
                 <rect x={x + 10} y={232} width={((colW - 20) * r.perAcreGross) / max} height={10} fill={MUSTARD} />
                 <text x={x + 10} y={258} style={lbl}>{fmt(r.perAcreGross, 0)} du/ac · FAR {fmt(r.far, 1)}</text>
@@ -50,7 +50,7 @@ export default function HousingTypology() {
             );
           })}
         </Figure>
-        <section className="overflow-x-auto rounded-2xl border border-navy-950/[0.08] bg-white">
+        <section className="overflow-x-auto rounded-2xl border border-white bg-white">
           <table className="w-full min-w-[760px] text-sm">
             <thead><tr className="text-left text-xs text-slate-500">{['Type', 'Plot (marla)', 'Units per plot', 'Storeys', 'Coverage %', 'Plots share of gross %', 'du/acre net', 'du/acre gross', 'persons/acre', 'FAR'].map((h) => <th key={h} className="px-3 py-2 font-normal">{h}</th>)}</tr></thead>
             <tbody>

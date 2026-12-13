@@ -22,7 +22,7 @@ export default function GisConverter() {
   const sqft = areaM2 * 10.7639104;
   const counts = { Polygon: 0, LineString: 0, Point: 0 };
   feats.forEach((f) => counts[f.type]++);
-  const btn = 'inline-flex h-9 items-center gap-1.5 rounded-lg border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100';
+  const btn = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100';
 
   return (
     <ToolPage id="gis-converter" wide

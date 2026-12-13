@@ -25,7 +25,7 @@ export default function LandChange() {
       inputs={<>
         <SeriesInput label={`Year, area (${s.unit})`} value={s.data} onChange={(v) => set({ ...s, data: v })} rows={8} help={`${rows.length} dates read`} />
         <label className="block text-[13px] text-navy-900">Unit
-          <select value={s.unit} onChange={(e) => set({ ...s, unit: e.target.value })} className="mt-1.5 h-10 w-full rounded-[10px] border border-navy-950/[0.14] bg-white px-3 text-sm"><option>acres</option><option>hectares</option><option>kanal</option><option>sq km</option></select>
+          <select value={s.unit} onChange={(e) => set({ ...s, unit: e.target.value })} className="mt-1.5 h-10 w-full rounded-xl border border-navy-950/[0.14] bg-white px-3 text-sm"><option>acres</option><option>hectares</option><option>kanal</option><option>sq km</option></select>
         </label>
       </>}
       result={<>

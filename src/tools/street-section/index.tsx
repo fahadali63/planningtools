@@ -61,10 +61,10 @@ export default function StreetSection() {
               <div className="w-16 shrink-0"><CellInput ariaLabel="Width ft" value={e.w} onChange={(v) => upd(i, { w: v })} /></div>
               <button type="button" aria-label="Move left" onClick={() => move(i, -1)} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-navy-950"><ArrowUp size={14} strokeWidth={1.5} /></button>
               <button type="button" aria-label="Move right" onClick={() => move(i, 1)} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-navy-950"><ArrowDown size={14} strokeWidth={1.5} /></button>
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, els: s.els.filter((_, j) => j !== i) })} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, els: s.els.filter((_, j) => j !== i) })} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
           ))}
-          <button type="button" onClick={() => set({ ...s, els: [...s.els, { kind: 'lane', w: '11' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add element</button>
+          <button type="button" onClick={() => set({ ...s, els: [...s.els, { kind: 'lane', w: '11' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add element</button>
         </div>
       </>}
       result={<>
@@ -79,7 +79,7 @@ export default function StreetSection() {
           <rect x={padX + row * k + 4} y={ground - 120} width={Math.max(0, W - padX - row * k - 8)} height={120} fill={FAINT} />
           {parts.map((p) => {
             const y = level(p.kind);
-            const fill = p.kind === 'lane' || p.kind === 'service' ? '#e7e4dc' : p.kind === 'parking' ? '#efede7' : p.kind === 'verge' || p.kind === 'median' ? 'rgba(47,125,79,0.12)' : p.kind === 'cycle' ? 'rgba(61,95,145,0.14)' : p.kind === 'drain' ? '#d9d6cd' : 'rgba(242,185,43,0.22)';
+            const fill = p.kind === 'lane' || p.kind === 'service' ? '#e4e4e6' : p.kind === 'parking' ? '#f3f3f4' : p.kind === 'verge' || p.kind === 'median' ? 'rgba(47,125,79,0.12)' : p.kind === 'cycle' ? 'rgba(61,95,145,0.14)' : p.kind === 'drain' ? '#dcdce0' : 'rgba(110,110,118,0.22)';
             return (
               <g key={p.i}>
                 <rect x={p.x} y={y} width={p.w} height={ground + 14 - y} fill={fill} stroke={INK} strokeWidth={0.75} />
@@ -95,7 +95,7 @@ export default function StreetSection() {
           })}
           <line x1={0} y1={ground + 14} x2={W} y2={ground + 14} stroke={INK} />
           <text x={W - padX} y={H - 8} textAnchor="end" style={lbl}>dimensions in ft · {lanes} traffic lanes · drawn to scale</text>
-          {!fpOk && <text x={padX} y={H - 8} style={{ ...lbl, fill: '#a50e27' }}>footpaths below library minimum</text>}
+          {!fpOk && <text x={padX} y={H - 8} style={{ ...lbl, fill: '#b3261e' }}>footpaths below library minimum</text>}
           {fpOk && row >= 60 && <text x={padX} y={H - 8} style={{ ...lbl, fill: GOOD }}>footpaths meet library minimum</text>}
         </Figure>
         <ResultCard title="Street section" fileName="fpro-street-section" error={err}

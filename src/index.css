@@ -1,69 +1,71 @@
 @import "tailwindcss";
 @import "@fontsource-variable/instrument-sans";
-@import "@fontsource-variable/bricolage-grotesque";
 
 /*
-  FPro on the Fahad Ali brand kit ("The Shortcut").
-  Night Ink #0b0b0c, paper #faf6ec, Lahore Mustard #f2b92b, Signal Red #c8102e (logo stroke only).
-  Fonts are bundled from npm, so the app stays offline.
-
+  FPro monochrome dashboard theme.
+  Floating white rail and cards on soft grey forms, near-black for emphasis.
   Class names keep their old roles so every tool re-skins at once:
-    navy-*  = the ink ramp (text, dark rail, primary surfaces)
-    gold-*  = Lahore Mustard (one accent: the primary action, the selection, the plan line)
-    slate-* = warm graphite neutrals for the work surface
+    navy-*  = the ink ramp (text, dark cards, primary actions)
+    gold-*  = quiet grey marks (the series or area that matters, typical values)
+    slate-* = neutral greys for the work surface
 */
 @theme {
   --font-sans: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
 
-  --color-navy-50: #f5f4f0;
-  --color-navy-100: #eceae4;
-  --color-navy-200: #d9d6cd;
-  --color-navy-300: #b0ada3;
-  --color-navy-400: #85827a;
-  --color-navy-500: #5c5a54;
-  --color-navy-600: #3d3c38;
-  --color-navy-700: #2a2a2e;
-  --color-navy-800: #1d1d20;
-  --color-navy-900: #141416;
-  --color-navy-950: #0b0b0c;
+  --color-navy-50: #f5f5f6;
+  --color-navy-100: #ebebed;
+  --color-navy-200: #d8d8db;
+  --color-navy-300: #b0b0b5;
+  --color-navy-400: #85858b;
+  --color-navy-500: #5c5c61;
+  --color-navy-600: #3f3f43;
+  --color-navy-700: #343437;
+  --color-navy-800: #2c2c2f;
+  --color-navy-900: #242426;
+  --color-navy-950: #1c1c1e;
 
-  --color-gold-50: #fdf7e4;
-  --color-gold-100: #fbe4a2;
-  --color-gold-200: #f8d676;
-  --color-gold-300: #f5c84f;
-  --color-gold-400: #f2b92b;
-  --color-gold-500: #e9a91c;
-  --color-gold-600: #c38e10;
-  --color-gold-700: #6e5208;
-  --color-gold-800: #4a3f2c;
+  --color-gold-50: #f3f3f4;
+  --color-gold-100: #e4e4e6;
+  --color-gold-200: #d4d4d7;
+  --color-gold-300: #c4c4c9;
+  --color-gold-400: #b4b4ba;
+  --color-gold-500: #8a8a90;
+  --color-gold-600: #6f6f75;
+  --color-gold-700: #58585d;
+  --color-gold-800: #3f3f43;
 
-  --color-slate-50: #f7f6f2;
-  --color-slate-100: #efede7;
-  --color-slate-200: #e4e1d9;
-  --color-slate-300: #ccc8be;
-  --color-slate-400: #9c988e;
-  --color-slate-500: #6a675f;
-  --color-slate-600: #4d4b45;
-  --color-slate-700: #36352f;
-  --color-slate-800: #232220;
-  --color-slate-900: #141413;
+  --color-slate-50: #f6f6f7;
+  --color-slate-100: #eeeeef;
+  --color-slate-200: #e2e2e4;
+  --color-slate-300: #c9c9cd;
+  --color-slate-400: #8e8e94;
+  --color-slate-500: #66666b;
+  --color-slate-600: #4c4c50;
+  --color-slate-700: #363639;
+  --color-slate-800: #242426;
+  --color-slate-900: #161617;
 
-  --color-paper: #faf6ec;
-  --color-signal: #c8102e;
+  --color-paper: #ffffff;
+  --color-signal: #b3261e;
+
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html, body, #root { height: 100%; }
 body {
-  @apply bg-slate-50 text-navy-950 antialiased;
+  @apply bg-slate-200 text-navy-950 antialiased;
   font-family: var(--font-sans);
   font-feature-settings: "ss01";
 }
 
-/* Display type: Bricolage for page titles and the hero only. */
+/* Display type: page titles and large figures. */
 .font-display { font-family: var(--font-display); font-optical-sizing: auto; }
 
 /* Figures always line up. */
@@ -78,11 +80,10 @@ body {
   white-space: nowrap;
 }
 
-/* Visible keyboard focus everywhere, in brand colours. */
+/* Visible keyboard focus everywhere, in ink. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-gold-400);
+  outline: 2px solid var(--color-navy-950);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 input, select, textarea { font: inherit; }
@@ -92,11 +93,22 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
+/* The app frame: grey forms behind one translucent window. */
+.app-bg { background: #cfcfd2 url('/bg-forms.svg') center / cover no-repeat; }
+.app-window { background: rgba(236, 236, 238, 0.8); }
+@media (min-width: 1024px) {
+  .app-window { border: 1px solid rgba(255, 255, 255, 0.9); outline: 8px solid rgba(255, 255, 255, 0.22); }
+}
+.scroll-quiet { scrollbar-width: thin; scrollbar-color: rgba(28, 28, 30, 0.22) transparent; }
+
 /* ---------------- print: only the tool content, clean white page ---------------- */
 @media print {
   @page { margin: 14mm; }
   body { background: #fff !important; color: #000 !important; }
   .no-print, aside, nav, header.app-header, .export-bar, button { display: none !important; }
+  .app-bg, .app-window, .app-pane, main { display: block !important; height: auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; border: 0 !important; outline: 0 !important; }
+  .result-lead { background: #fff !important; padding: 0 !important; }
+  .result-lead * { color: #000 !important; }
   main { padding: 0 !important; margin: 0 !important; }
   .print-card { box-shadow: none !important; border: 1px solid #999 !important; break-inside: avoid; }
   .print-only { display: block !important; }
@@ -112,3 +124,6 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 @keyframes setback-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes digits-in { from { opacity: 0.25; } }
 .digits { display: inline-block; }
+
+/* The search box is one field: its caret shows focus, not a second outline. */
+[cmdk-input]:focus-visible { outline: none; }

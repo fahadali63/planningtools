@@ -3,7 +3,7 @@ import { NumberField } from '../../components/InputField';
 import { ResultCard } from '../../components/ResultCard';
 import { formulaSource, typicalSource } from '../../components/SourceBadge';
 import { SeriesInput } from '../../components/SeriesInput';
-import { Figure, lbl, lblInk, INK, MUSTARD, BAD, GOOD, WATER } from '../../components/Drawing';
+import { Figure, lbl, lblInk, INK, WARN, BAD, WATER } from '../../components/Drawing';
 import { usePersisted } from '../../lib/storage';
 import { hazenWilliams } from '../../calc/stats2';
 import { fmt, num } from '../../lib/format';
@@ -44,9 +44,9 @@ export default function WaterNetwork() {
             <line x1={x0} y1={y0} x2={W - 20} y2={y0} stroke={INK} />
             <line x1={x0} y1={y0 - (pmin / maxP) * 170} x2={W - 20} y2={y0 - (pmin / maxP) * 170} stroke={BAD} strokeDasharray="4 4" />
             <text x={W - 22} y={y0 - (pmin / maxP) * 170 - 5} textAnchor="end" style={{ ...lbl, fill: BAD }}>min {pmin} m</text>
-            {(() => { let p0 = num(s.head); return res.map((r) => { const x1 = cx, x2 = cx + (r.L / totL) * 590; const el = <g key={r.id}><line x1={x1} y1={y0 - (p0 / maxP) * 170} x2={x2} y2={y0 - (r.end / maxP) * 170} stroke={r.end < pmin ? BAD : WATER} strokeWidth={2} /><line x1={x1} y1={y0} x2={x2} y2={y0} stroke={r.v < vmin || r.v > vmax ? MUSTARD : INK} strokeWidth={Math.max(2, r.D / 40)} /><text x={(x1 + x2) / 2} y={y0 + 16} textAnchor="middle" style={lbl}>{r.id} · {r.D}</text><text x={x2} y={y0 - (r.end / maxP) * 170 - 6} textAnchor="middle" style={r.end < pmin ? { ...lbl, fill: BAD } : lblInk}>{fmt(r.end, 1)}</text></g>; cx = x2; p0 = r.end; return el; }); })()}
+            {(() => { let p0 = num(s.head); return res.map((r) => { const x1 = cx, x2 = cx + (r.L / totL) * 590; const el = <g key={r.id}><line x1={x1} y1={y0 - (p0 / maxP) * 170} x2={x2} y2={y0 - (r.end / maxP) * 170} stroke={r.end < pmin ? BAD : WATER} strokeWidth={2} /><line x1={x1} y1={y0} x2={x2} y2={y0} stroke={r.v < vmin || r.v > vmax ? WARN : INK} strokeWidth={Math.max(2, r.D / 40)} /><text x={(x1 + x2) / 2} y={y0 + 16} textAnchor="middle" style={lbl}>{r.id} · {r.D}</text><text x={x2} y={y0 - (r.end / maxP) * 170 - 6} textAnchor="middle" style={r.end < pmin ? { ...lbl, fill: BAD } : lblInk}>{fmt(r.end, 1)}</text></g>; cx = x2; p0 = r.end; return el; }); })()}
             <text x={x0} y={y0 - 176} style={lbl}>{s.head} m at source</text>
-            <text x={x0} y={H - 8} style={{ ...lbl, fill: GOOD }}>mustard pipe = velocity outside {vmin}-{vmax} m/s</text>
+            <text x={x0} y={H - 8} style={{ ...lbl, fill: WARN }}>amber pipe = velocity outside {vmin}-{vmax} m/s</text>
           </Figure>
         )}
         <ResultCard title="Water main check" fileName="fpro-water-network" error={err}

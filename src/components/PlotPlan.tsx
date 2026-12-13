@@ -16,11 +16,11 @@ export interface PlotPlanProps {
 
 export function PlotPlan({ width, depth, front, rear, sideLeft, sideRight, road, setbackRef, coverageRef, coveragePct, theme = 'light', animate = false, className = '' }: PlotPlanProps) {
   const dark = theme === 'dark';
-  const ink = dark ? '#faf6ec' : '#0b0b0c';
-  const plan = dark ? '#f2b92b' : '#0b0b0c';
-  const fill = '#f2b92b';
-  const muted = dark ? 'rgba(250,246,236,0.55)' : '#6a675f';
-  const faint = dark ? 'rgba(250,246,236,0.14)' : 'rgba(11,11,12,0.12)';
+  const ink = dark ? '#ffffff' : '#1c1c1e';
+  const plan = dark ? '#96969c' : '#1c1c1e';
+  const fill = '#96969c';
+  const muted = dark ? 'rgba(255,255,255,0.55)' : '#66666b';
+  const faint = dark ? 'rgba(255,255,255,0.14)' : 'rgba(28,28,30,0.12)';
 
   // Fit the plot into a fixed drawing area.
   const VW = 420, VH = 520, padL = 64, padR = 56, padT = 56, padB = 104;
@@ -65,7 +65,7 @@ export function PlotPlan({ width, depth, front, rear, sideLeft, sideRight, road,
       {/* buildable footprint */}
       {bw > 0 && bh > 0 && (
         <g>
-          <rect x={bx} y={by} width={bw} height={bh} fill={dark ? 'rgba(242,185,43,0.08)' : 'rgba(242,185,43,0.16)'} />
+          <rect x={bx} y={by} width={bw} height={bh} fill={dark ? 'rgba(110,110,118,0.08)' : 'rgba(110,110,118,0.16)'} />
           <rect x={bx} y={by} width={bw} height={bh} fill={`url(#hatch-${theme})`} />
           <rect x={bx} y={by} width={bw} height={bh} fill="none" stroke={plan} strokeWidth={1.25} pathLength={1} className="setback" />
           <text x={bx + bw / 2} y={by + bh / 2 - 6} textAnchor="middle" style={{ ...strong, fontSize: 12 }}>{fmt(buildable, 0)} sq ft</text>

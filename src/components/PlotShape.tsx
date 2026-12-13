@@ -20,14 +20,14 @@ export function PlotShape({ points, unit, center, className = '' }: { points: Po
     const len = Math.hypot(mx - cx, my - cy) || 1;
     return { x: mx + ((mx - cx) / len) * 8, y: my + ((my - cy) / len) * 8, anchor: Math.abs(mx - cx) < 12 ? 'middle' : mx > cx ? 'start' : 'end', down: my > cy, text: `${fmt(Math.hypot(b.x - a.x, b.y - a.y), 1)} ${unit}` };
   });
-  const label = { fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace', fontSize: 11, fill: '#6a675f' } as const;
+  const label = { fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace', fontSize: 11, fill: '#66666b' } as const;
   // Label every side of a simple plot; with many corners keep the drawing readable.
   const shown = points.length > 6 ? [] : points.length === 4 && isRectangle(points) ? sides.slice(2) : sides;
   return (
     <svg viewBox={`0 0 ${VW} ${VH}`} className={className} role="img" aria-label={`Plot drawing, ${points.length} corners${center ? `, ${center}` : ''}`}>
-      <polygon points={P.map((p) => `${p.x},${p.y}`).join(' ')} fill="rgba(242,185,43,0.18)" stroke="#0b0b0c" strokeWidth={1.5} strokeLinejoin="round" />
+      <polygon points={P.map((p) => `${p.x},${p.y}`).join(' ')} fill="rgba(110,110,118,0.18)" stroke="#1c1c1e" strokeWidth={1.5} strokeLinejoin="round" />
       {shown.map((s, i) => <text key={i} x={s.x} y={s.y + (s.down ? 8 : 0)} textAnchor={s.anchor as 'start' | 'middle' | 'end'} style={label}>{s.text}</text>)}
-      {center ? <text x={cx} y={cy + 4} textAnchor="middle" style={{ ...label, fill: '#0b0b0c', fontSize: 12 }}>{center}</text> : null}
+      {center ? <text x={cx} y={cy + 4} textAnchor="middle" style={{ ...label, fill: '#1c1c1e', fontSize: 12 }}>{center}</text> : null}
     </svg>
   );
 }

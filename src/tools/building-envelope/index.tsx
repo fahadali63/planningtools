@@ -116,7 +116,7 @@ export default function BuildingEnvelope() {
             </Accordion>
           )}
           {[env?.envelopeRule, env?.setbackRule].some((r) => r?.conflict) && (
-            <p className="rounded-lg bg-[#c8102e]/[0.05] px-3 py-2 text-xs text-[#a50e27]"><b>Conflict flagged in library:</b> {[env?.envelopeRule?.conflict, env?.setbackRule?.conflict].filter(Boolean).join(' ')}</p>
+            <p className="rounded-lg bg-[#b3261e]/[0.05] px-3 py-2 text-xs text-[#b3261e]"><b>Conflict flagged in library:</b> {[env?.envelopeRule?.conflict, env?.setbackRule?.conflict].filter(Boolean).join(' ')}</p>
           )}
         </ResultCard>
       }

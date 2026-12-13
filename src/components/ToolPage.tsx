@@ -27,11 +27,11 @@ export function ToolPage({ id, intro, inputs, result, onReset, wide = false, bel
       </header>
       {summary && <div className="mb-3">{summary}</div>}
       <div className={`grid items-start ${summary ? 'gap-3' : 'gap-6'} ${wide || !inputs ? '' : 'lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] xl:gap-8'}`}>
-        {inputs && <section className="no-print rounded-2xl border border-navy-950/[0.08] bg-white p-5 lg:sticky lg:top-6">
+        {inputs && <section className="no-print rounded-2xl border border-white bg-white p-5 lg:sticky lg:top-0">
           {!summary && <div className="mb-5 flex h-6 items-center">
             <h2 className="text-sm font-medium text-navy-950">Inputs</h2>
             {onReset && (
-              <button type="button" onClick={onReset} className="ml-auto inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950">
+              <button type="button" onClick={onReset} className="ml-auto inline-flex h-7 items-center gap-1.5 rounded-full px-2 text-xs text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950">
                 <RotateCcw size={13} strokeWidth={1.5} /> Reset
               </button>
             )}

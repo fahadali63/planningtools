@@ -33,7 +33,7 @@ function DefaultInput({ id, unit, label }: { id: string; unit: string; label: st
       <div>
         <input value={text} onChange={(e) => commit(e.target.value)} inputMode="decimal" aria-label={label}
           className={`w-full rounded-lg border px-3 py-1.5 text-sm tabular-nums outline-none focus:ring-2 ${err ? 'border-rose-400 focus:ring-rose-200' : 'border-navy-950/[0.14] focus:ring-navy-100'}`} />
-        {err && <p className="text-xs text-[#a50e27]">{err}</p>}
+        {err && <p className="text-xs text-[#b3261e]">{err}</p>}
       </div>
     </div>
   );
@@ -53,7 +53,7 @@ export default function SettingsPage() {
         </div>
       </Reveal>
 
-      <section className="rounded-2xl border border-navy-950/[0.08] bg-white p-5">
+      <section className="rounded-2xl border border-white bg-white p-5">
         <h2 className="group mb-3 flex items-center gap-2 font-medium text-navy-950"><Ruler size={18} className="text-slate-400" /><span className="">Units</span></h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -80,7 +80,7 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2">
           <h2 className="group flex items-center gap-2 font-medium text-navy-950"><SlidersHorizontal size={18} className="text-slate-400" /><span className="">Default factors</span></h2>
           <button type="button" onClick={() => { if (window.confirm('Reset all default factors, marla size and units to factory values?')) { resetDefaults(); setKey((k) => k + 1); } }}
-            className="group ml-auto inline-flex items-center gap-1.5 rounded-lg border border-navy-950/[0.14] bg-white px-3 py-1.5 text-xs font-medium text-navy-950 hover:bg-navy-50">
+            className="group ml-auto inline-flex items-center gap-1.5 rounded-full border border-navy-950/[0.14] bg-white px-3 py-1.5 text-xs font-medium text-navy-950 hover:bg-navy-50">
             <RotateCcw size={14} className="" /> Reset to defaults
           </button>
         </div>

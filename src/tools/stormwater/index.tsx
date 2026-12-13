@@ -72,7 +72,7 @@ export default function Stormwater() {
         sources={[formulaSource('Rational method (Q = CiA)'), typicalSource('Runoff coefficients (Settings)'), missingSource('rainfall intensity (enter from IDF data)')]}
         assumptions={['Rational method suits small catchments (roughly under 80 ha).', 'Intensity is for a duration equal to the time of concentration.', 'Storage estimate is a first-cut; use a hydrograph method for design.']}
       >
-        {res && <div className="h-56"><Bar data={{ labels: ['Before', 'After'], datasets: [{ label: 'Peak flow (m³/s)', data: [+res.Qb.toFixed(4), +res.Qa.toFixed(4)], backgroundColor: ['#b0ada3', '#f2b92b'] }] }} options={{ plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'm³/s' } } } }} /></div>}
+        {res && <div className="h-56"><Bar data={{ labels: ['Before', 'After'], datasets: [{ label: 'Peak flow (m³/s)', data: [+res.Qb.toFixed(4), +res.Qa.toFixed(4)], backgroundColor: ['#b8b8bd', '#1c1c1e'] }] }} options={{ plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'm³/s' } } } }} /></div>}
         {res && <p className="text-xs text-slate-500">Areas: before {fmt(res.Ab)} ha, after {fmt(res.Aa)} ha.</p>}
       </ResultCard>}
     />

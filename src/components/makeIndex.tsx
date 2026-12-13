@@ -27,7 +27,7 @@ export interface IndexConfig {
   weightSource?: string;
 }
 
-const C = ['#0b0b0c', '#f2b92b', '#6a675f', '#b0ada3', '#3d3c38', '#d9d6cd', '#c38e10', '#85827a'];
+const C = ['#1c1c1e', '#96969c', '#66666b', '#b8b8bd', '#3f3f43', '#dcdce0', '#ababb0', '#7c7c82'];
 
 export function computeIndex(criteria: Criterion[], items: Item[], scale?: [number, number]) {
   const w = criteria.map((c) => Math.max(0, Number(c.weight) || 0));
@@ -63,7 +63,7 @@ export function makeIndex(cfg: IndexConfig) {
       <ToolPage id={cfg.id} onReset={reset} wide intro={cfg.intro} inputs={null}
         result={
           <div className="space-y-6">
-            <section className="rounded-2xl border border-navy-950/[0.08] bg-white">
+            <section className="rounded-2xl border border-white bg-white">
               <div className="border-b border-navy-950/[0.08] px-5 py-4 text-sm font-medium text-navy-950">Criteria, weights and values</div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-sm">
@@ -78,7 +78,7 @@ export function makeIndex(cfg: IndexConfig) {
                             <select aria-label="Better when" value={c.better} onChange={(e) => setC(j, { better: e.target.value as 'high' | 'low' })} className="h-9 rounded-md border border-navy-950/[0.1] bg-white px-1 text-xs">
                               <option value="high">high is better</option><option value="low">low is better</option>
                             </select>
-                            <button type="button" aria-label="Remove criterion" onClick={() => set({ criteria: criteria.filter((_, k) => k !== j), items: items.map((it) => ({ ...it, values: it.values.filter((_, k) => k !== j) })) })} className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} strokeWidth={1.5} /></button>
+                            <button type="button" aria-label="Remove criterion" onClick={() => set({ criteria: criteria.filter((_, k) => k !== j), items: items.map((it) => ({ ...it, values: it.values.filter((_, k) => k !== j) })) })} className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
                           </div>
                           <div className="mt-1 font-mono text-[11px]">weight {r.weightsPct[j]?.toFixed(0)}%</div>
                         </th>
@@ -93,15 +93,15 @@ export function makeIndex(cfg: IndexConfig) {
                         {criteria.map((_, j) => <td key={j} className="px-2 py-1.5"><CellInput ariaLabel={`${it.name} value ${j + 1}`} value={it.values[j] ?? ''} onChange={(v) => setV(i, j, v)} /></td>)}
                         <td className="num px-3 font-medium text-navy-950">{r.scores[i].toFixed(1)}</td>
                         <td className="num px-3 text-slate-600">{r.rank[i]}</td>
-                        <td><button type="button" aria-label="Remove row" onClick={() => set({ ...s, items: items.filter((_, k) => k !== i) })} className="grid h-9 w-9 place-items-center rounded-md text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} strokeWidth={1.5} /></button></td>
+                        <td><button type="button" aria-label="Remove row" onClick={() => set({ ...s, items: items.filter((_, k) => k !== i) })} className="grid h-9 w-9 place-items-center rounded-md text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <div className="flex gap-2 border-t border-navy-950/[0.08] px-5 py-3">
-                <button type="button" onClick={() => set({ ...s, items: [...items, { name: `${cfg.itemLabel} ${items.length + 1}`, values: criteria.map(() => '') }] })} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add {cfg.itemLabel.toLowerCase()}</button>
-                <button type="button" onClick={() => set({ criteria: [...criteria, { name: 'New criterion', weight: '1', better: 'high' }], items: items.map((it) => ({ ...it, values: [...it.values, ''] })) })} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add criterion</button>
+                <button type="button" onClick={() => set({ ...s, items: [...items, { name: `${cfg.itemLabel} ${items.length + 1}`, values: criteria.map(() => '') }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add {cfg.itemLabel.toLowerCase()}</button>
+                <button type="button" onClick={() => set({ criteria: [...criteria, { name: 'New criterion', weight: '1', better: 'high' }], items: items.map((it) => ({ ...it, values: [...it.values, ''] })) })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add criterion</button>
               </div>
             </section>
 

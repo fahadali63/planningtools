@@ -40,7 +40,7 @@ export default makeCalc({
       figure: (
         <Figure title="Storey forces" note="equal floor weights assumed" w={W} h={H} label="Building elevation with lateral forces at each floor">
           <line x1={40} y1={gy} x2={W - 40} y2={gy} stroke={INK} />
-          <rect x={gx} y={gy - n * fh} width={90} height={n * fh} fill="rgba(242,185,43,0.14)" stroke={INK} />
+          <rect x={gx} y={gy - n * fh} width={90} height={n * fh} fill="rgba(110,110,118,0.14)" stroke={INK} />
           {Fx.map((f, i) => { const y = gy - (i + 1) * fh; const len = (f / maxF) * 150; return <g key={i}><line x1={gx} y1={y} x2={gx + 90} y2={y} stroke={INK} strokeWidth={0.5} /><line x1={gx - len - 8} y1={y} x2={gx - 8} y2={y} stroke={MUSTARD} strokeWidth={3} /><path d={`M${gx - 8},${y} l-8,-5 l0,10 z`} fill={MUSTARD} /><text x={gx - len - 14} y={y + 4} textAnchor="end" style={lbl}>{fmt(f, 0)} kN</text></g>; })}
           <text x={gx + 100} y={gy - 4} style={lblInk}>V = {fmt(V, 0)} kN</text>
         </Figure>

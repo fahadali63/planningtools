@@ -43,7 +43,7 @@ export default function SiteSelection() {
         <div>
           <p className="mb-1 text-xs text-slate-500">1. Criteria</p>
           <div className="space-y-1.5">{s.criteria.map((c, i) => (
-            <div key={i} className="flex items-center gap-2"><input aria-label={`Criterion ${i + 1}`} value={c} onChange={(e) => setCrit(i, e.target.value)} className="flex-1 rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" /><button type="button" aria-label="Remove criterion" disabled={n <= 2} onClick={() => delCrit(i)} className="text-slate-400 hover:text-[#a50e27] disabled:opacity-30"><Trash2 size={14} /></button></div>))}</div>
+            <div key={i} className="flex items-center gap-2"><input aria-label={`Criterion ${i + 1}`} value={c} onChange={(e) => setCrit(i, e.target.value)} className="flex-1 rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" /><button type="button" aria-label="Remove criterion" disabled={n <= 2} onClick={() => delCrit(i)} className="text-slate-400 hover:text-[#b3261e] disabled:opacity-30"><Trash2 size={14} /></button></div>))}</div>
           <button type="button" disabled={n >= 8} onClick={addCrit} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add criterion</button>
           <p className="mb-1 mt-4 text-xs text-slate-500">2. Pairwise comparison (row vs column)</p>
           <div className="overflow-x-auto"><table className="text-xs">
@@ -65,7 +65,7 @@ export default function SiteSelection() {
             <tbody>{s.sites.map((r, i) => (
               <tr key={i}><td className="py-0.5 pr-1"><input aria-label="Site name" value={r[0]} onChange={(e) => setScore(i, 0, e.target.value)} className="w-24 rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" /></td>
                 {s.criteria.map((_, j) => <td key={j} className="px-0.5"><CellInput ariaLabel={`${r[0]} ${s.criteria[j]}`} value={r[j + 1] ?? ''} onChange={(v) => setScore(i, j + 1, v)} /></td>)}
-                <td><button type="button" aria-label="Remove site" onClick={() => set({ ...s, sites: s.sites.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} /></button></td></tr>))}</tbody>
+                <td><button type="button" aria-label="Remove site" onClick={() => set({ ...s, sites: s.sites.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} /></button></td></tr>))}</tbody>
           </table></div>
           <button type="button" disabled={s.sites.length >= 10} onClick={() => set({ ...s, sites: [...s.sites, [`Site ${String.fromCharCode(65 + s.sites.length)}`, ...s.criteria.map(() => '5')]] })} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950 disabled:opacity-40"><Plus size={14} /> Add site (max 10)</button>
         </div>
@@ -88,13 +88,13 @@ export default function SiteSelection() {
         {res && !error && (<>
           <ol className="space-y-1.5">{ranked.map((r, i) => (
             <li key={r.name + i} className="group flex items-center gap-3 rounded-lg border border-navy-950/[0.06] px-3 py-1.5">
-              <span className={`num grid h-6 w-6 place-items-center rounded-md font-mono text-xs ${i === 0 ? 'bg-gold-400 text-navy-950' : 'text-slate-500'}`}>{i + 1}</span>
+              <span className={`num grid h-6 w-6 place-items-center rounded-md font-mono text-xs ${i === 0 ? 'bg-navy-950 text-white' : 'text-slate-500'}`}>{i + 1}</span>
               <span className="flex-1 font-medium text-navy-950">{r.name}</span>
               <span className="w-40"><span className="block h-2 rounded bg-slate-100"><span className="block h-2 rounded bg-navy-600" style={{ width: `${r.score * 10}%` }} /></span></span>
               <span className="w-12 text-right font-medium tabular-nums">{fmt(r.score, 2)}</span>
             </li>))}</ol>
           <Accordion title="Criteria weights chart">
-            <div className="h-56"><Bar data={{ labels: s.criteria, datasets: [{ label: 'Weight %', data: res.weights.map((w) => +(w * 100).toFixed(2)), backgroundColor: '#f2b92b' }] }} options={{ plugins: { legend: { display: false } } }} /></div>
+            <div className="h-56"><Bar data={{ labels: s.criteria, datasets: [{ label: 'Weight %', data: res.weights.map((w) => +(w * 100).toFixed(2)), backgroundColor: '#96969c' }] }} options={{ plugins: { legend: { display: false } } }} /></div>
           </Accordion>
         </>)}
       </ResultCard>}

@@ -38,7 +38,7 @@ ${s.classes.map((c, i) => `   <symbol type="fill" name="${i}" alpha="1"><layer c
 </qgis>`;
   const scr = () => s.classes.map((c) => `-LAYER M "LU-${c.code}" C ${c.aci} "LU-${c.code}" \n`).join('') + '\n';
   const csv = () => ['code,name,hex,r,g,b,autocad_aci', ...s.classes.map((c) => [c.code, `"${c.name}"`, c.color, ...hexToRgb(c.color), c.aci].join(','))].join('\n');
-  const btn = 'inline-flex h-9 items-center gap-1.5 rounded-lg border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100';
+  const btn = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100';
 
   return (
     <ToolPage id="style-library" onReset={reset}
@@ -54,7 +54,7 @@ ${s.classes.map((c, i) => `   <symbol type="fill" name="${i}" alpha="1"><layer c
         <p className="text-xs leading-5 text-slate-500">In AutoCAD, run the script with the SCRIPT command. In QGIS, open the layer properties, Symbology, Style, Load style.</p>
       </>}
       result={
-        <section className="rounded-2xl border border-navy-950/[0.08] bg-white">
+        <section className="rounded-2xl border border-white bg-white">
           <div className="border-b border-navy-950/[0.08] px-5 py-4 text-sm font-medium text-navy-950">Land use classes</div>
           <div className="divide-y divide-navy-950/[0.06]">
             {s.classes.map((c, i) => (
@@ -66,11 +66,11 @@ ${s.classes.map((c, i) => `   <symbol type="fill" name="${i}" alpha="1"><layer c
                   <input type="color" aria-label="Colour" value={c.color} onChange={(e) => up(i, { color: e.target.value })} className="h-9 w-10 rounded border border-navy-950/[0.1]" />
                 </div>
                 <input aria-label="AutoCAD colour index" title="AutoCAD colour index (1-255)" value={c.aci} onChange={(e) => up(i, { aci: e.target.value })} className="h-9 rounded-md border border-navy-950/[0.1] px-2 font-mono text-sm" />
-                <button type="button" aria-label="Remove" onClick={() => set({ ...s, classes: s.classes.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} strokeWidth={1.5} /></button>
+                <button type="button" aria-label="Remove" onClick={() => set({ ...s, classes: s.classes.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
               </div>
             ))}
           </div>
-          <div className="border-t border-navy-950/[0.08] px-5 py-3"><button type="button" onClick={() => set({ ...s, classes: [...s.classes, { code: 'X', name: 'New class', color: '#b0ada3', aci: '252' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add class</button></div>
+          <div className="border-t border-navy-950/[0.08] px-5 py-3"><button type="button" onClick={() => set({ ...s, classes: [...s.classes, { code: 'X', name: 'New class', color: '#b0ada3', aci: '252' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add class</button></div>
         </section>
       }
     />

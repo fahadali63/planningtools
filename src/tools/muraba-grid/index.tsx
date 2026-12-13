@@ -52,7 +52,7 @@ export default function MurabaGrid() {
             return (
               <g key={n}>
                 <rect x={ox + col * kw * k} y={oy + row * kd * k} width={kw * k} height={kd * k} fill={on ? 'url(#fp-hatch)' : '#fff'} stroke={INK} strokeWidth={0.75} />
-                {on && <rect x={ox + col * kw * k} y={oy + row * kd * k} width={kw * k} height={kd * k} fill="rgba(242,185,43,0.18)" />}
+                {on && <rect x={ox + col * kw * k} y={oy + row * kd * k} width={kw * k} height={kd * k} fill="rgba(110,110,118,0.18)" />}
                 <text x={ox + (col + 0.5) * kw * k} y={oy + (row + 0.5) * kd * k + 4} textAnchor="middle" style={on ? lblInk : lbl}>{n}</text>
               </g>
             );

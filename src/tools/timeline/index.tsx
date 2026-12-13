@@ -46,7 +46,7 @@ export default function Timeline() {
           <TextField label="Project title" value={s.title} onChange={(v) => set({ ...s, title: v })} />
           <SelectField label="Template" value={s.template} onChange={(v) => set({ ...s, template: v })} options={Object.entries(TEMPLATES).map(([k, v]) => ({ value: k, label: v.label }))} />
           <div className="flex flex-col gap-1"><label className="text-sm font-medium text-slate-700" htmlFor="tl-start">Start date</label><input id="tl-start" type="date" value={s.start} onChange={(e) => set({ ...s, start: e.target.value })} className={cell} /></div>
-          <button type="button" onClick={() => { if (window.confirm('Replace your current tasks with this template?')) set({ ...s, tasks: fromTemplate(s.template, s.start) }); }} className="h-10 rounded-[10px] px-4 text-sm text-navy-950 ring-1 ring-navy-950/[0.14] transition-colors duration-150 hover:bg-slate-100">Load template</button>
+          <button type="button" onClick={() => { if (window.confirm('Replace your current tasks with this template?')) set({ ...s, tasks: fromTemplate(s.template, s.start) }); }} className="h-10 rounded-xl px-4 text-sm text-navy-950 ring-1 ring-navy-950/[0.14] transition-colors duration-150 hover:bg-slate-100">Load template</button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
@@ -61,7 +61,7 @@ export default function Timeline() {
                 <td className="whitespace-nowrap">
                   <button type="button" aria-label="Move up" onClick={() => move(i, -1)} className="p-0.5 text-slate-400 hover:text-navy-950"><ArrowUp size={14} /></button>
                   <button type="button" aria-label="Move down" onClick={() => move(i, 1)} className="p-0.5 text-slate-400 hover:text-navy-950"><ArrowDown size={14} /></button>
-                  <button type="button" aria-label="Remove" onClick={() => set({ ...s, tasks: s.tasks.filter((_, ti) => ti !== i) })} className="p-0.5 text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} /></button>
+                  <button type="button" aria-label="Remove" onClick={() => set({ ...s, tasks: s.tasks.filter((_, ti) => ti !== i) })} className="p-0.5 text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} /></button>
                 </td>
               </tr>))}
             </tbody>

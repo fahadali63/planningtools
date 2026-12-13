@@ -15,7 +15,7 @@ export function SpotlightCard({ children, className = '' }: { children: ReactNod
 }
 
 /**
- * Primary action: Lahore Mustard with ink text (11:1). Hover darkens one step, press scales to 0.98.
+ * Primary action: an ink pill with white text. Hover lightens one step, press scales to 0.98.
  * `hoverLabel` is accepted for compatibility and not shown; the label never swaps under the cursor.
  */
 export function CtaButton({
@@ -29,7 +29,7 @@ export function CtaButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center gap-2 rounded-[10px] bg-gold-400 font-medium text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-gold-300 active:scale-[0.98] disabled:opacity-50 ${pad} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full bg-navy-950 font-medium text-white transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-navy-700 active:scale-[0.98] disabled:opacity-50 ${pad} ${className}`}
     >
       {label}
       {Icon ? <Icon size={16} strokeWidth={1.75} /> : null}
@@ -47,7 +47,7 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
   );
 }
 
-/** The F mark from the brand kit. `onDark` uses the mustard version. */
+/** The F mark from the brand kit. `onDark` is the version for dark surfaces. */
 export function BrandMark({ onDark = false, className = 'h-7 w-auto' }: { onDark?: boolean; className?: string }) {
   return <img src={`/brand/${onDark ? 'symbol-on-dark' : 'symbol-color'}.svg`} alt="" width={24} height={29} className={className} />;
 }

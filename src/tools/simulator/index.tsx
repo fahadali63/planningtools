@@ -51,7 +51,7 @@ function draw(ctx: CanvasRenderingContext2D, sim: Simulation) {
   const stop = (APPROACH + BOX / 2 - APPROACH) * scale;
   for (const arm of ARMS) {
     const light = lightFor(arm, sim.t, sim.cfg);
-    const col = light === 'green' ? '#2f7d4f' : light === 'amber' ? '#f2b92b' : '#c8102e';
+    const col = light === 'green' ? '#2f7d4f' : light === 'amber' ? '#f2b92b' : '#b3261e';
     const w = half(arm);
     ctx.lineWidth = 2.5; ctx.strokeStyle = '#0b0b0c'; ctx.fillStyle = col;
     ctx.beginPath();
@@ -165,7 +165,7 @@ export default function Simulator() {
   const bands = ['A', 'B', 'C', 'D', 'E'].map((l, i) => ({ los: l, max: losBands[i] }));
   const enough = summary && summary.simMinutes >= 5 && summary.exited > 0;
   const los = summary ? losFromThresholds(summary.avgDelay, bands) : '-';
-  const btn = 'group inline-flex items-center gap-1.5 rounded-lg border border-navy-950/[0.14] bg-white px-3 py-1.5 text-xs font-medium text-navy-950 hover:bg-navy-50 disabled:opacity-40';
+  const btn = 'group inline-flex items-center gap-1.5 rounded-full border border-navy-950/[0.14] bg-white px-3 py-1.5 text-xs font-medium text-navy-950 hover:bg-navy-50 disabled:opacity-40';
 
   return (
     <ToolPage id="simulator" onReset={() => { reset(); setSaved([]); }} wide
@@ -193,7 +193,7 @@ export default function Simulator() {
       result={<div className="space-y-4">
         <p className="flex items-center gap-2.5 rounded-xl border border-gold-400/50 bg-gold-50 px-4 py-3 text-sm text-gold-800"><AlertTriangle size={16} strokeWidth={1.5} /> Planning-level estimate. Calibrate with local counts.</p>
         <div className="grid gap-4 xl:grid-cols-[minmax(0,560px)_1fr]">
-          <div className="rounded-2xl border border-navy-950/[0.08] bg-white p-3">
+          <div className="rounded-2xl border border-white bg-white p-3">
             <canvas ref={canvasRef} style={{ width: '100%', maxWidth: SIZE, aspectRatio: '1 / 1' }} className="mx-auto block rounded-xl" aria-label="Junction animation" />
             <div className="no-print mt-3 flex flex-wrap items-center gap-2">
               {running

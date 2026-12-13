@@ -13,7 +13,7 @@ export function FileDrop({ accept, onText, label = 'Choose a file or drop it her
       onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) read(f); }}
       className={`rounded-xl border border-dashed p-4 text-center transition-colors duration-150 ${over ? 'border-gold-500 bg-gold-500/10' : 'border-navy-950/[0.18] bg-slate-50'}`}>
-      <button type="button" onClick={() => ref.current?.click()} className="inline-flex h-9 items-center gap-2 rounded-lg bg-navy-950 px-3 text-sm text-paper hover:bg-navy-800"><Upload size={15} strokeWidth={1.5} /> {label}</button>
+      <button type="button" onClick={() => ref.current?.click()} className="inline-flex h-9 items-center gap-2 rounded-full bg-navy-950 px-3 text-sm text-paper hover:bg-navy-800"><Upload size={15} strokeWidth={1.5} /> {label}</button>
       {hint && <div className="mt-2 text-xs text-slate-500">{hint}</div>}
       <input ref={ref} type="file" accept={accept} className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) read(f); e.target.value = ''; }} />
     </div>

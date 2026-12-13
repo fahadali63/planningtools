@@ -36,7 +36,7 @@ export default makeCalc({
       ],
       figure: (
         <Figure title="NDVI scale" w={W} h={H} label={`NDVI ${ndvi.toFixed(2)}`}>
-          <defs><linearGradient id="ndvi" x1="0" x2="1"><stop offset="0" stopColor="#3d5f91" /><stop offset="0.5" stopColor="#d9d6cd" /><stop offset="0.6" stopColor="#e8e2b0" /><stop offset="1" stopColor={GOOD} /></linearGradient></defs>
+          <defs><linearGradient id="ndvi" x1="0" x2="1"><stop offset="0" stopColor="#3d5f91" /><stop offset="0.5" stopColor="#dcdce0" /><stop offset="0.6" stopColor="#e8e2b0" /><stop offset="1" stopColor={GOOD} /></linearGradient></defs>
           <rect x={20} y={30} width={600} height={16} fill="url(#ndvi)" />
           <line x1={x} y1={22} x2={x} y2={54} stroke={INK} strokeWidth={2} />
           <text x={x} y={16} textAnchor="middle" style={lblInk}>{fmt(ndvi, 2)}</text>

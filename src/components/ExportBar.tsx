@@ -4,7 +4,7 @@ import { copyText, downloadExcel, printPage, type Sheet } from '../lib/export';
 
 export function ExportBar({ fileName, getText, getSheets }: { fileName: string; getText: () => string; getSheets: () => Sheet[] }) {
   const [copied, setCopied] = useState(false);
-  const btn = 'inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950 [&_svg]:text-slate-400 hover:[&_svg]:text-navy-950';
+  const btn = 'inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950 [&_svg]:text-slate-400 hover:[&_svg]:text-navy-950';
   return (
     <div className="export-bar no-print flex items-center gap-0.5">
       <button type="button" className={btn} onClick={async () => { const ok = await copyText(getText()); setCopied(ok); setTimeout(() => setCopied(false), 1500); }}>

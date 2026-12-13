@@ -22,7 +22,7 @@ export function FeatureMap({ features, title, note, highlight, labels = true }: 
       {features.map((f, i) => {
         const hl = highlight?.(f, i);
         const stroke = hl === 'bad' ? BAD : INK;
-        const fill = hl === 'bad' ? 'rgba(165,14,39,0.14)' : hl === 'mark' ? 'rgba(242,185,43,0.30)' : 'rgba(242,185,43,0.10)';
+        const fill = hl === 'bad' ? 'rgba(165,14,39,0.14)' : hl === 'mark' ? 'rgba(110,110,118,0.30)' : 'rgba(110,110,118,0.10)';
         if (f.type === 'Polygon') {
           const d = (f.coords as LngLat[][]).map((r) => 'M' + r.map((p) => S(p).join(',')).join('L') + 'Z').join(' ');
           const c = S((f.coords as LngLat[][])[0].reduce((a, p) => [a[0] + p[0] / (f.coords as LngLat[][])[0].length, a[1] + p[1] / (f.coords as LngLat[][])[0].length], [0, 0]) as LngLat);

@@ -42,7 +42,7 @@ export default function Parking() {
                 {list.map((n, k) => <option key={k} value={k}>{n.use} — {n.sqft_per_space ? `1 per ${fmt(n.sqft_per_space, 0)} sq ft` : `1 per ${n.rooms_per_space} rooms`}</option>)}
               </select>
               <CellInput ariaLabel="Quantity" value={r[1]} onChange={(v) => setR(i, 1, v)} />
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, rows: s.rows.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-[#a50e27]"><Trash2 size={14} /></button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, rows: s.rows.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} /></button>
             </div>))}</div>
           <button type="button" onClick={() => set({ ...s, rows: [...s.rows, ['1', '']] })} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add use</button>
         </div>

@@ -35,7 +35,7 @@ export default makeCalc({
       ],
       figure: (
         <Figure title="Service coverage" note="bar = share of need met today" w={640} h={150} label="Coverage bars for each service">
-          {rows.map(([n, k], i) => { const c = Math.min(1, have[k] / need[k]); return <g key={k} transform={`translate(170,${20 + i * 30})`}><text x={-10} y={13} textAnchor="end" style={lbl}>{n.split(' (')[0]}</text><rect width={400} height={16} fill={FAINT} /><rect width={400 * c} height={16} fill={c >= 1 ? GOOD : c < 0.5 ? BAD : '#f2b92b'} /><text x={408} y={13} style={lblInk}>{fmt(c * 100, 0)}%</text></g>; })}
+          {rows.map(([n, k], i) => { const c = Math.min(1, have[k] / need[k]); return <g key={k} transform={`translate(170,${20 + i * 30})`}><text x={-10} y={13} textAnchor="end" style={lbl}>{n.split(' (')[0]}</text><rect width={400} height={16} fill={FAINT} /><rect width={400 * c} height={16} fill={c >= 1 ? GOOD : c < 0.5 ? BAD : '#b7791f'} /><text x={408} y={13} style={lblInk}>{fmt(c * 100, 0)}%</text></g>; })}
         </Figure>
       ),
       method: 'Service norms per household and per street length; unit-rate costing',

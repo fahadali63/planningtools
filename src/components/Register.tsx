@@ -32,10 +32,10 @@ export function RegisterTable({ columns, rows, setRows, fileName, title, statusK
   const sums = columns.filter((c) => c.sum).map((c) => ({ label: c.label, v: rows.reduce((s, r) => s + (Number(r[c.key]) || 0), 0) }));
   const sheet = () => [{ name: title.slice(0, 28), rows: [[...columns.map((c) => c.label), ...(derived ?? []).map((d) => d.label)], ...rows.map((r) => [...columns.map((c) => (c.type === 'number' ? Number(r[c.key]) || 0 : r[c.key] ?? '')), ...(derived ?? []).map((d) => d.value(r))])] }];
   const text = () => [title, ...rows.map((r) => columns.map((c) => `${c.label}: ${r[c.key] ?? ''}`).join(' | '))].join('\n');
-  const tone = (s: string) => (goodStatuses.includes(s) ? 'text-[#2f7d4f]' : badStatuses.includes(s) ? 'text-[#a50e27]' : 'text-slate-600');
+  const tone = (s: string) => (goodStatuses.includes(s) ? 'text-[#2f7d4f]' : badStatuses.includes(s) ? 'text-[#b3261e]' : 'text-slate-600');
 
   return (
-    <section className="rounded-2xl border border-navy-950/[0.08] bg-white">
+    <section className="rounded-2xl border border-white bg-white">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-navy-950/[0.08] px-5 py-4">
         <h2 className="text-sm font-medium text-navy-950">{title}</h2>
         <span className="font-mono text-xs text-slate-500">{rows.length} rows</span>
@@ -68,9 +68,9 @@ export function RegisterTable({ columns, rows, setRows, fileName, title, statusK
                     )}
                   </td>
                 ))}
-                {derived?.map((d) => { const t = d.tone?.(r); return <td key={d.label} className={`num whitespace-nowrap px-3 py-2.5 ${t === 'good' ? 'text-[#2f7d4f]' : t === 'bad' ? 'text-[#a50e27]' : 'text-navy-950'}`}>{d.value(r)}</td>; })}
+                {derived?.map((d) => { const t = d.tone?.(r); return <td key={d.label} className={`num whitespace-nowrap px-3 py-2.5 ${t === 'good' ? 'text-[#2f7d4f]' : t === 'bad' ? 'text-[#b3261e]' : 'text-navy-950'}`}>{d.value(r)}</td>; })}
                 <td className="px-1 py-1.5">
-                  <button type="button" aria-label="Remove row" onClick={() => setRows(rows.filter((_, j) => j !== i))} className="grid h-9 w-9 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-[#a50e27]"><Trash2 size={15} strokeWidth={1.5} /></button>
+                  <button type="button" aria-label="Remove row" onClick={() => setRows(rows.filter((_, j) => j !== i))} className="grid h-9 w-9 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-[#b3261e]"><Trash2 size={15} strokeWidth={1.5} /></button>
                 </td>
               </tr>
             ))}
@@ -78,7 +78,7 @@ export function RegisterTable({ columns, rows, setRows, fileName, title, statusK
         </table>
       </div>
       <div className="flex items-center gap-4 border-t border-navy-950/[0.08] px-5 py-3">
-        <button type="button" onClick={() => setRows([...rows, blank()])} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-navy-950 hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add row</button>
+        <button type="button" onClick={() => setRows([...rows, blank()])} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm text-navy-950 hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add row</button>
         <span className="ml-auto text-xs text-slate-500">Saved in this browser only. {ADVISORY}</span>
       </div>
     </section>

@@ -60,7 +60,9 @@ export function ResultSummary({ results, unit, error }: { results: ResultItem[];
   );
 }
 
-const TONE = { good: 'text-[#2f7d4f]', bad: 'text-[#a50e27]', neutral: 'text-slate-500' };
+const TONE = { good: 'text-[#2f7d4f]', bad: 'text-[#b3261e]', neutral: 'text-slate-500' };
+
+const TONE_DARK = { good: 'text-[#8fd3a8]', bad: 'text-[#ffb4ab]', neutral: 'text-white/65' };
 
 export function ResultCard({
   title = 'Result', results, inputs, method, formula, sources, assumptions, children, fileName, extraSheets, error, empty, phone,
@@ -106,7 +108,7 @@ export function ResultCard({
     const heading = 'mb-1.5 mt-4 text-xs text-slate-500 first:mt-0';
     return (
       <>
-        <section className="print-card rounded-2xl border border-navy-950/[0.08] bg-white px-4 pb-2 pt-3">
+        <section className="print-card rounded-2xl border border-white bg-white px-4 pb-2 pt-3">
           <h2 className="print-only text-sm font-medium">{title}</h2>
           {!error && !empty && children}
           {!error && !empty && (
@@ -131,7 +133,7 @@ export function ResultCard({
           <div className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-navy-950/[0.08] bg-slate-50 px-3 pt-2 pb-[max(12px,env(safe-area-inset-bottom))]">
             {exporting && !error && !empty && <div className="mb-2 flex justify-center rounded-xl bg-white p-1 ring-1 ring-navy-950/[0.08]"><ExportBar fileName={fileName} getText={text} getSheets={sheets} /></div>}
             <div className="flex gap-2">
-              <button type="button" disabled={!!error || !!empty} aria-expanded={exporting} onClick={() => setExporting((v) => !v)} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[11px] bg-gold-400 text-sm font-medium text-navy-950 transition-transform duration-150 active:scale-[0.97] disabled:opacity-50"><Download size={16} strokeWidth={1.75} /> Export result</button>
+              <button type="button" disabled={!!error || !!empty} aria-expanded={exporting} onClick={() => setExporting((v) => !v)} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[11px] bg-navy-950 text-sm font-medium text-white transition-transform duration-150 active:scale-[0.97] disabled:opacity-50"><Download size={16} strokeWidth={1.75} /> Export result</button>
               <button type="button" onClick={phone.onReset} aria-label="Reset inputs" className="grid h-12 w-14 place-items-center rounded-[11px] bg-white text-navy-950 ring-1 ring-navy-950/[0.14] transition-transform duration-150 active:scale-[0.97]"><RotateCcw size={18} strokeWidth={1.5} /></button>
             </div>
           </div>,
@@ -142,12 +144,12 @@ export function ResultCard({
   }
 
   return (
-    <section className="print-card rounded-2xl border border-navy-950/[0.08] bg-white">
+    <section className="print-card rounded-2xl border border-white bg-white">
       <header className="flex flex-wrap items-center gap-3 border-b border-navy-950/[0.08] px-6 py-3">
         <h2 className="text-sm font-medium text-navy-950">{title}</h2>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           {hasDims && !error && !empty && (
-            <div className="no-print inline-flex h-8 items-center rounded-lg bg-slate-100 p-0.5 text-xs" role="group" aria-label="Units">
+            <div className="no-print inline-flex h-8 items-center rounded-full bg-slate-100 p-0.5 text-xs" role="group" aria-label="Units">
               {(['ft', 'm'] as const).map((u) => (
                 <button key={u} type="button" aria-pressed={unit === u} onClick={() => setUnit(u)}
                   className={`h-7 rounded-md px-2.5 transition-colors duration-150 ${unit === u ? 'bg-white text-navy-950 shadow-[0_1px_2px_rgba(11,11,12,0.08)]' : 'text-slate-500 hover:text-navy-950'}`}>{u === 'ft' ? 'Feet' : 'Metres'}</button>
@@ -160,24 +162,24 @@ export function ResultCard({
 
       <div className="px-6 pb-5 pt-6">
         {error ? (
-          <p className="flex items-start gap-2.5 text-sm text-[#a50e27]"><AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />{error}</p>
+          <p className="flex items-start gap-2.5 text-sm text-[#b3261e]"><AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />{error}</p>
         ) : empty ? (
           <p className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"><Info size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-slate-400" />{empty}</p>
         ) : (
           <div className="space-y-8">
             {primary.length > 0 && (
-              <dl className="grid grid-cols-2 gap-x-8 gap-y-6 xl:grid-cols-3">
+              <dl className="result-lead grid grid-cols-2 gap-x-8 gap-y-6 rounded-[20px] bg-navy-950 p-6 text-white xl:grid-cols-3">
                 {primary.map((r, i) => {
                   const c = convert(r, unit);
                   const long = c.value.length > 14;
                   return (
                     <div key={`${r.label}-${i}`} className="min-w-0">
-                      <dt className="text-[13px] leading-5 text-slate-500">{r.label}</dt>
+                      <dt className="text-[13px] leading-5 text-white/65">{r.label}</dt>
                       <dd className="mt-1.5">
-                        <span className={`num font-medium tracking-[-0.01em] text-navy-950 ${long ? 'text-lg leading-6' : 'text-[26px] leading-none sm:text-[32px]'}`}>{c.value}</span>
-                        {c.unit ? <span className="ml-1.5 font-mono text-xs text-slate-500">{c.unit}</span> : null}
+                        <span className={`num font-medium tracking-[-0.01em] text-white ${long ? 'text-lg leading-6' : 'text-[26px] leading-none sm:text-[32px]'}`}>{c.value}</span>
+                        {c.unit ? <>{' '}<span className="inline-block font-mono text-xs text-white/65">{c.unit}</span></> : null}
                       </dd>
-                      {r.note ? <dd className={`mt-1.5 text-xs leading-5 ${r.tone ? TONE[r.tone] : 'text-slate-500'}`}>{r.note}</dd> : r.tone && r.tone !== 'neutral' ? <dd className={`mt-1.5 text-xs ${TONE[r.tone]}`}>{r.tone === 'good' ? 'Within limit' : 'Outside limit'}</dd> : null}
+                      {r.note ? <dd className={`mt-1.5 text-xs leading-5 ${r.tone ? TONE_DARK[r.tone] : 'text-white/65'}`}>{r.note}</dd> : r.tone && r.tone !== 'neutral' ? <dd className={`mt-1.5 text-xs ${TONE_DARK[r.tone]}`}>{r.tone === 'good' ? 'Within limit' : 'Outside limit'}</dd> : null}
                     </div>
                   );
                 })}
@@ -191,7 +193,7 @@ export function ResultCard({
                     <div key={`${r.label}-${i}`} className="flex min-h-10 items-baseline justify-between gap-4 border-b border-navy-950/[0.06] py-2.5">
                       <dt className="text-[13px] leading-5 text-slate-600">{r.label}</dt>
                       <dd className="text-right">
-                        <span className={`num text-sm ${r.tone === 'bad' ? 'text-[#a50e27]' : r.tone === 'good' ? 'text-[#2f7d4f]' : 'text-navy-950'}`}>{c.value}</span>
+                        <span className={`num text-sm ${r.tone === 'bad' ? 'text-[#b3261e]' : r.tone === 'good' ? 'text-[#2f7d4f]' : 'text-navy-950'}`}>{c.value}</span>
                         {c.unit ? <span className="ml-1 font-mono text-[11px] text-slate-500">{c.unit}</span> : null}
                         {r.note ? <span className="block text-[11px] leading-4 text-slate-500">{r.note}</span> : null}
                       </dd>

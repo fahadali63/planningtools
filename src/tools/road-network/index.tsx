@@ -2,7 +2,7 @@ import { ToolPage } from '../../components/ToolPage';
 import { NumberField, CellInput } from '../../components/InputField';
 import { ResultCard } from '../../components/ResultCard';
 import { formulaSource } from '../../components/SourceBadge';
-import { Figure, lbl, lblInk, INK, BAD, GOOD, MUSTARD } from '../../components/Drawing';
+import { Figure, lbl, lblInk, INK, BAD, GOOD, MUSTARD, WARN } from '../../components/Drawing';
 import { usePersisted } from '../../lib/storage';
 import { assign, type Link } from '../../sim/models';
 import { fmt, num } from '../../lib/format';
@@ -50,7 +50,7 @@ export default function RoadNetwork() {
         <Figure title="Equilibrium flows" note="line width = flow · colour = volume/capacity" w={W} h={H} label="Network diagram with link flows">
           {links.map((l, i) => {
             const [x1, y1] = NODES[l.from], [x2, y2] = NODES[l.to];
-            const vc = r.vc[i]; const col = vc > 1 ? BAD : vc > 0.8 ? MUSTARD : GOOD;
+            const vc = r.vc[i]; const col = vc > 1 ? BAD : vc > 0.8 ? WARN : GOOD;
             const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
             return (
               <g key={i}>

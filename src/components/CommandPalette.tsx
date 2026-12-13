@@ -1,7 +1,7 @@
 import { Command } from 'cmdk';
 import { AnimatePresence, motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
-import { CornerDownLeft, Home, LibraryBig, Printer, Ruler, Search, SlidersHorizontal, Info, Scale, BookOpenText, MessageSquarePlus } from 'lucide-react';
+import { CornerDownLeft, Home, LibraryBig, Printer, Ruler, Search, SlidersHorizontal, Info, Scale, BookOpenText, MessageSquarePlus, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { STAGES, TOOLS } from '../data/tools';
 import { useSettings } from '../store/settings';
@@ -48,7 +48,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               <div className="flex h-14 items-center gap-3 border-b border-navy-950/[0.08] px-4">
                 <Search size={18} strokeWidth={1.5} className="text-slate-400" />
                 <Command.Input autoFocus value={q} onValueChange={setQ} placeholder="Ask in your own words: how tall can I build on 10 marla?" className="h-full flex-1 bg-transparent text-[15px] outline-none placeholder:text-slate-400" />
-                <Keycap>Esc</Keycap>
+                <span className="hidden sm:block"><Keycap>Esc</Keycap></span>
+                <button type="button" onClick={onClose} aria-label="Close search" className="grid h-9 w-9 place-items-center rounded-full text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950"><X size={18} strokeWidth={1.5} /></button>
               </div>
               {understood.length > 0 && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-navy-950/[0.06] px-4 py-2 font-mono text-[11px] text-slate-500">

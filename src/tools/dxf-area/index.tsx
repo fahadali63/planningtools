@@ -10,7 +10,7 @@ import { useSettings } from '../../store/settings';
 import { usePersisted } from '../../lib/storage';
 import { fmt } from '../../lib/format';
 
-const PAL = ['#f2b92b', '#3d5f91', '#2f7d4f', '#a50e27', '#6a675f', '#c38e10', '#85827a', '#3d3c38'];
+const PAL = ['#96969c', '#3d5f91', '#2f7d4f', '#b3261e', '#66666b', '#ababb0', '#7c7c82', '#3f3f43'];
 
 export default function DxfArea() {
   const marla = useSettings((s) => s.marlaSqft);

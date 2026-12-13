@@ -101,7 +101,7 @@ export default function SchemeLandUse() {
                         <tr key={r.key} className="border-b border-navy-950/[0.06]">
                           <td className="py-1.5">{r.label}</td><td className="text-right tabular-nums">{fmt(r.area)}</td><td className="text-right tabular-nums">{pct(r.pct)}</td>
                           <td className="pl-3 text-xs">{c ? (
-                            <span className={`inline-flex items-center gap-1 font-medium ${c.res === 'pass' ? 'text-[#2f7d4f]' : c.res === 'fail' ? 'text-[#a50e27]' : 'text-slate-500'}`}>
+                            <span className={`inline-flex items-center gap-1 font-medium ${c.res === 'pass' ? 'text-[#2f7d4f]' : c.res === 'fail' ? 'text-[#b3261e]' : 'text-slate-500'}`}>
                               {c.res === 'pass' ? <CheckCircle2 size={14} /> : c.res === 'fail' ? <XCircle size={14} /> : <MinusCircle size={14} />}{c.res} <span className="font-normal text-slate-500">({reqText(c.req)})</span>
                             </span>) : <span className="text-slate-400">-</span>}</td>
                         </tr>
@@ -109,7 +109,7 @@ export default function SchemeLandUse() {
                     })}
                   </tbody>
                 </table>
-                {std.conflict && <p className="mt-2 rounded-lg bg-[#c8102e]/[0.05] px-3 py-1.5 text-xs text-[#a50e27]"><b>Conflict:</b> {std.conflict}</p>}
+                {std.conflict && <p className="mt-2 rounded-lg bg-[#b3261e]/[0.05] px-3 py-1.5 text-xs text-[#b3261e]"><b>Conflict:</b> {std.conflict}</p>}
               </div>
             </div>
           )}
