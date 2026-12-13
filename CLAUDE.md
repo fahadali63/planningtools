@@ -45,6 +45,7 @@ FPro is an offline planning toolkit for urban, regional and rural planners and p
 - Look: one translucent window on soft grey forms (`public/bg-forms.svg`), a floating white sidebar, white cards (radius 24 to 28) and near-black cards for the figures that lead. Greys only; red is for errors and limits. Maps, simulations and standard legends keep the colours that carry meaning.
 - Brand: logo is the F symbol in `public/brand/`. Do not redraw it. It is the only brand colour on screen.
 - Colours in code: `navy-*` = ink ramp (#1c1c1e), `gold-*` = quiet grey marks (the old accent role), `slate-*` = neutral greys. All set in `src/index.css`.
+- Dark mode: `src/lib/theme.ts` (light, dark, device, after sunset). The ramps flip in `src/index.css`, on screen only; prints stay white. Use `.lead` for cards that stay dark, `text-bad` / `text-good` for status, and give drawings `role="img"` (or `.ink-mark`) so they flip; `.paper` opts out.
 - Type: Instrument Sans everywhere, mono for units, refs and meta. Weights 400 to 500. Sentence case; no tracked uppercase labels.
 - Buttons are pills: ink fill with white text for the main action. Inputs 40 px with 14 px radius, nav rows 36 px, the active row is an ink fill.
 - Home (`src/pages/Home.tsx`) shows only real values: library counts, rule limits by plot size, and the planner's own recent tools and ticked steps. Never add sample data.

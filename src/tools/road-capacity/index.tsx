@@ -52,7 +52,7 @@ export default function RoadCapacity() {
               <tr key={c.key}><td className="py-1 pr-2">{c.name}</td>
                 <td className="pr-2"><CellInput ariaLabel={`${c.name} count`} value={s.counts[c.key] ?? ''} onChange={(v) => set({ ...s, counts: { ...s.counts, [c.key]: v } })} /></td>
                 <td><CellInput ariaLabel={`${c.name} PCU`} value={s.pcu[c.key] ?? ''} onChange={(v) => set({ ...s, pcu: { ...s.pcu, [c.key]: v } })} className="placeholder:text-slate-400" />
-                  <span className={`block text-[10px] ${c.key === 'rickshaw' ? 'text-gold-700' : 'text-[#2f7d4f]'}`}>{c.key === 'rickshaw' ? `typical ${rick} (not in NRM)` : `library ${lib[c.key]}`}</span></td></tr>))}
+                  <span className={`block text-[10px] ${c.key === 'rickshaw' ? 'text-gold-700' : 'text-good'}`}>{c.key === 'rickshaw' ? `typical ${rick} (not in NRM)` : `library ${lib[c.key]}`}</span></td></tr>))}
             </tbody>
           </table>
         </div>

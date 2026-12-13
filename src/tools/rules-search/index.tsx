@@ -58,13 +58,13 @@ export default function RulesSearch() {
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="num w-5 font-mono text-[11px] text-slate-400">{String(i + 1).padStart(2, '0')}</span>
                   <span className="font-medium text-navy-950"><span className="">{h.rule.topic}</span></span>
-                  {h.rule.conflict && <span className="inline-flex items-center gap-1 rounded bg-[#b3261e]/[0.05] px-1.5 text-[#b3261e]"><AlertTriangle size={11} /> conflict</span>}
+                  {h.rule.conflict && <span className="inline-flex items-center gap-1 rounded bg-bad/[0.05] px-1.5 text-bad"><AlertTriangle size={11} /> conflict</span>}
                   <span className="ml-auto text-slate-400">match {h.score}</span>
                 </div>
                 <p className="mt-1 text-sm text-slate-800">{h.rule.plain_english}</p>
                 <blockquote className="mt-1 border-l-2 border-gold-300 pl-2 text-xs italic text-slate-600">"{h.rule.quote}"</blockquote>
                 <div className="mt-1.5"><SourceBadge source={citeRule(h.rule)} /></div>
-                {h.rule.conflict && <p className="mt-1 text-xs text-[#b3261e]">{h.rule.conflict}</p>}
+                {h.rule.conflict && <p className="mt-1 text-xs text-bad">{h.rule.conflict}</p>}
               </li>
             ))}
           </ol>

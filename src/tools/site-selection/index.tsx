@@ -43,7 +43,7 @@ export default function SiteSelection() {
         <div>
           <p className="mb-1 text-xs text-slate-500">1. Criteria</p>
           <div className="space-y-1.5">{s.criteria.map((c, i) => (
-            <div key={i} className="flex items-center gap-2"><input aria-label={`Criterion ${i + 1}`} value={c} onChange={(e) => setCrit(i, e.target.value)} className="flex-1 rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" /><button type="button" aria-label="Remove criterion" disabled={n <= 2} onClick={() => delCrit(i)} className="text-slate-400 hover:text-[#b3261e] disabled:opacity-30"><Trash2 size={14} /></button></div>))}</div>
+            <div key={i} className="flex items-center gap-2"><input aria-label={`Criterion ${i + 1}`} value={c} onChange={(e) => setCrit(i, e.target.value)} className="flex-1 rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" /><button type="button" aria-label="Remove criterion" disabled={n <= 2} onClick={() => delCrit(i)} className="text-slate-400 hover:text-bad disabled:opacity-30"><Trash2 size={14} /></button></div>))}</div>
           <button type="button" disabled={n >= 8} onClick={addCrit} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add criterion</button>
           <p className="mb-1 mt-4 text-xs text-slate-500">2. Pairwise comparison (row vs column)</p>
           <div className="overflow-x-auto"><table className="text-xs">
@@ -65,7 +65,7 @@ export default function SiteSelection() {
             <tbody>{s.sites.map((r, i) => (
               <tr key={i}><td className="py-0.5 pr-1"><input aria-label="Site name" value={r[0]} onChange={(e) => setScore(i, 0, e.target.value)} className="w-24 rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" /></td>
                 {s.criteria.map((_, j) => <td key={j} className="px-0.5"><CellInput ariaLabel={`${r[0]} ${s.criteria[j]}`} value={r[j + 1] ?? ''} onChange={(v) => setScore(i, j + 1, v)} /></td>)}
-                <td><button type="button" aria-label="Remove site" onClick={() => set({ ...s, sites: s.sites.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} /></button></td></tr>))}</tbody>
+                <td><button type="button" aria-label="Remove site" onClick={() => set({ ...s, sites: s.sites.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-bad"><Trash2 size={14} /></button></td></tr>))}</tbody>
           </table></div>
           <button type="button" disabled={s.sites.length >= 10} onClick={() => set({ ...s, sites: [...s.sites, [`Site ${String.fromCharCode(65 + s.sites.length)}`, ...s.criteria.map(() => '5')]] })} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950 disabled:opacity-40"><Plus size={14} /> Add site (max 10)</button>
         </div>

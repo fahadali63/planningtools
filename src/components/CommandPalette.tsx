@@ -1,11 +1,12 @@
 import { Command } from 'cmdk';
 import { AnimatePresence, motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
-import { CornerDownLeft, Home, LibraryBig, Printer, Ruler, Search, SlidersHorizontal, Info, Scale, BookOpenText, MessageSquarePlus, X } from 'lucide-react';
+import { CornerDownLeft, Home, Moon, Sun, LibraryBig, Printer, Ruler, Search, SlidersHorizontal, Info, Scale, BookOpenText, MessageSquarePlus, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { STAGES, TOOLS } from '../data/tools';
 import { useSettings } from '../store/settings';
 import { Keycap } from './Sidebar';
+import { useTheme } from '../lib/theme';
 import { searchTools, semanticTools, blend, understand, type ToolHit } from '../lib/smartSearch';
 import { searchRules } from '../calc/search';
 import { RULES } from '../data/library';
@@ -21,6 +22,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const setUnit = useSettings((s) => s.setLengthUnit);
   const marla = useSettings((s) => s.marlaSqft);
   const setMarla = useSettings((s) => s.setMarla);
+  const { dark, setMode } = useTheme();
   const [q, setQ] = useState('');
   const go = (path: string) => { nav(path); onClose(); setQ(''); };
   const query = q.trim();
@@ -41,7 +43,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-start justify-center bg-navy-950/40 p-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }} onMouseDown={onClose}>
+        <motion.div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }} onMouseDown={onClose}>
           <motion.div initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -4, opacity: 0 }} transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-[600px] overflow-hidden rounded-2xl bg-white shadow-[0_24px_64px_-16px_rgba(11,11,12,0.35)] ring-1 ring-navy-950/10" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label="Quick actions">
             <Command label="Quick actions" loop shouldFilter={false}>
@@ -100,6 +102,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                   {[225, 250, 272.25].filter((m) => m !== marla).map((m) => (
                     <Command.Item key={m} value={`marla size ${m}`} onSelect={() => { setMarla(m); onClose(); }} className={ITEM}><BookOpenText size={16} strokeWidth={1.5} /> <span className="flex-1">Marla of {m} sq ft</span> <span className="ref">now {marla}</span></Command.Item>
                   ))}
+                  <Command.Item value="dark light mode theme" onSelect={() => { setMode(dark ? 'light' : 'dark'); onClose(); }} className={ITEM}>{dark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />} Switch to {dark ? 'light' : 'dark'} mode</Command.Item>
                   <Command.Item value="print pdf current page" onSelect={() => { onClose(); setTimeout(() => window.print(), 150); }} className={ITEM}><Printer size={16} strokeWidth={1.5} /> Print or save as PDF</Command.Item>
                   <Command.Item value="settings defaults" onSelect={() => go('/settings')} className={ITEM}><SlidersHorizontal size={16} strokeWidth={1.5} /> Settings and defaults</Command.Item>
                   <Command.Item value="about formulas method" onSelect={() => go('/about')} className={ITEM}><Info size={16} strokeWidth={1.5} /> About and method</Command.Item>

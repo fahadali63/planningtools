@@ -78,7 +78,7 @@ export function makeIndex(cfg: IndexConfig) {
                             <select aria-label="Better when" value={c.better} onChange={(e) => setC(j, { better: e.target.value as 'high' | 'low' })} className="h-9 rounded-md border border-navy-950/[0.1] bg-white px-1 text-xs">
                               <option value="high">high is better</option><option value="low">low is better</option>
                             </select>
-                            <button type="button" aria-label="Remove criterion" onClick={() => set({ criteria: criteria.filter((_, k) => k !== j), items: items.map((it) => ({ ...it, values: it.values.filter((_, k) => k !== j) })) })} className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+                            <button type="button" aria-label="Remove criterion" onClick={() => set({ criteria: criteria.filter((_, k) => k !== j), items: items.map((it) => ({ ...it, values: it.values.filter((_, k) => k !== j) })) })} className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
                           </div>
                           <div className="mt-1 font-mono text-[11px]">weight {r.weightsPct[j]?.toFixed(0)}%</div>
                         </th>
@@ -93,7 +93,7 @@ export function makeIndex(cfg: IndexConfig) {
                         {criteria.map((_, j) => <td key={j} className="px-2 py-1.5"><CellInput ariaLabel={`${it.name} value ${j + 1}`} value={it.values[j] ?? ''} onChange={(v) => setV(i, j, v)} /></td>)}
                         <td className="num px-3 font-medium text-navy-950">{r.scores[i].toFixed(1)}</td>
                         <td className="num px-3 text-slate-600">{r.rank[i]}</td>
-                        <td><button type="button" aria-label="Remove row" onClick={() => set({ ...s, items: items.filter((_, k) => k !== i) })} className="grid h-9 w-9 place-items-center rounded-md text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button></td>
+                        <td><button type="button" aria-label="Remove row" onClick={() => set({ ...s, items: items.filter((_, k) => k !== i) })} className="grid h-9 w-9 place-items-center rounded-md text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button></td>
                       </tr>
                     ))}
                   </tbody>

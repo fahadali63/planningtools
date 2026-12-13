@@ -41,7 +41,7 @@ export default function MapLayout() {
             <div key={i} className="flex items-center gap-2">
               <input type="color" aria-label="Colour" value={l.c} onChange={(e) => set({ ...s, legend: s.legend.map((x, j) => (j === i ? { ...x, c: e.target.value } : x)) })} className="h-9 w-10 rounded border border-navy-950/[0.1]" />
               <input aria-label="Legend text" value={l.t} onChange={(e) => set({ ...s, legend: s.legend.map((x, j) => (j === i ? { ...x, t: e.target.value } : x)) })} className="h-9 flex-1 rounded-md border border-navy-950/[0.1] px-2 text-sm" />
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, legend: s.legend.filter((_, j) => j !== i) })} className="grid h-9 w-8 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, legend: s.legend.filter((_, j) => j !== i) })} className="grid h-9 w-8 place-items-center text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
           ))}
           <button type="button" onClick={() => set({ ...s, legend: [...s.legend, { c: '#b8b8bd', t: 'New class' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add legend item</button>
@@ -50,7 +50,7 @@ export default function MapLayout() {
       result={<div>
         <div className="no-print mb-3 flex justify-end"><button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-full bg-navy-950 px-3 text-sm text-paper"><Printer size={15} strokeWidth={1.5} /> Print or save as PDF</button></div>
         <div className="rounded-2xl border border-white bg-white p-3">
-          <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Map sheet ${s.title}`}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="paper h-auto w-full" role="img" aria-label={`Map sheet ${s.title}`}>
             <rect x={m / 2} y={m / 2} width={W - m} height={H - m} fill="#fff" stroke={INK} strokeWidth={1.5} />
             <rect x={m} y={m} width={W - 2 * m - tb} height={H - 2 * m} fill="#f3f3f4" stroke={INK} strokeWidth={0.75} />
             {img ? <image href={img} x={m + 4} y={m + 4} width={W - 2 * m - tb - 8} height={H - 2 * m - 8} preserveAspectRatio="xMidYMid meet" />

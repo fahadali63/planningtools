@@ -1,6 +1,7 @@
 // Small presentation helpers. Motion here only explains something: a press, a menu, one entrance.
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
+import { useTheme } from '../lib/theme';
 import type { LucideIcon } from 'lucide-react';
 
 /** Page title in the display face. Static: headings do not animate. */
@@ -49,5 +50,6 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
 
 /** The F mark from the brand kit. `onDark` is the version for dark surfaces. */
 export function BrandMark({ onDark = false, className = 'h-7 w-auto' }: { onDark?: boolean; className?: string }) {
-  return <img src={`/brand/${onDark ? 'symbol-on-dark' : 'symbol-color'}.svg`} alt="" width={24} height={29} className={className} />;
+  const dark = useTheme((s) => s.dark);
+  return <img src={`/brand/${onDark || dark ? 'symbol-on-dark' : 'symbol-color'}.svg`} alt="" width={24} height={29} className={className} />;
 }

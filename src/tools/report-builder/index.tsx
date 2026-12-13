@@ -66,7 +66,7 @@ ${st.secs.map((x, i) => `<h2>${i + 1}. ${esc(x.h)}</h2>${x.body.split(/\n{2,}/).
               <input aria-label="Section heading" value={x.h} onChange={(e) => upd(i, { h: e.target.value })} className="h-9 min-w-0 flex-1 rounded-md border border-transparent px-2 font-medium text-navy-950 hover:border-navy-950/[0.1] focus:border-navy-950/30" />
               <button type="button" aria-label="Move up" onClick={() => move(i, -1)} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-navy-950"><ChevronUp size={15} strokeWidth={1.5} /></button>
               <button type="button" aria-label="Move down" onClick={() => move(i, 1)} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-navy-950"><ChevronDown size={15} strokeWidth={1.5} /></button>
-              <button type="button" aria-label="Remove section" onClick={() => set({ ...st, secs: st.secs.filter((_, j) => j !== i) })} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove section" onClick={() => set({ ...st, secs: st.secs.filter((_, j) => j !== i) })} className="grid h-8 w-8 place-items-center text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
             <textarea aria-label={`${x.h} text`} value={x.body} onChange={(e) => upd(i, { body: e.target.value })} rows={4} className="w-full rounded-lg border border-navy-950/[0.12] px-3 py-2 text-sm leading-6" />
           </section>

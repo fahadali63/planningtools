@@ -61,7 +61,7 @@ export default function StreetSection() {
               <div className="w-16 shrink-0"><CellInput ariaLabel="Width ft" value={e.w} onChange={(v) => upd(i, { w: v })} /></div>
               <button type="button" aria-label="Move left" onClick={() => move(i, -1)} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-navy-950"><ArrowUp size={14} strokeWidth={1.5} /></button>
               <button type="button" aria-label="Move right" onClick={() => move(i, 1)} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-navy-950"><ArrowDown size={14} strokeWidth={1.5} /></button>
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, els: s.els.filter((_, j) => j !== i) })} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, els: s.els.filter((_, j) => j !== i) })} className="grid h-8 w-7 place-items-center text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
           ))}
           <button type="button" onClick={() => set({ ...s, els: [...s.els, { kind: 'lane', w: '11' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add element</button>

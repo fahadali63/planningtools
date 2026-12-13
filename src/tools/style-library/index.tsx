@@ -66,7 +66,7 @@ ${s.classes.map((c, i) => `   <symbol type="fill" name="${i}" alpha="1"><layer c
                   <input type="color" aria-label="Colour" value={c.color} onChange={(e) => up(i, { color: e.target.value })} className="h-9 w-10 rounded border border-navy-950/[0.1]" />
                 </div>
                 <input aria-label="AutoCAD colour index" title="AutoCAD colour index (1-255)" value={c.aci} onChange={(e) => up(i, { aci: e.target.value })} className="h-9 rounded-md border border-navy-950/[0.1] px-2 font-mono text-sm" />
-                <button type="button" aria-label="Remove" onClick={() => set({ ...s, classes: s.classes.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+                <button type="button" aria-label="Remove" onClick={() => set({ ...s, classes: s.classes.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
               </div>
             ))}
           </div>

@@ -44,7 +44,7 @@ export default function SignalTiming() {
               <CellInput ariaLabel="Flow" value={p[1]} onChange={(v) => setP(i, 1, v)} />
               <CellInput ariaLabel="Lanes" value={p[2]} onChange={(v) => setP(i, 2, v)} />
               <CellInput ariaLabel="Saturation per lane" value={p[3]} onChange={(v) => setP(i, 3, v)} />
-              <button type="button" aria-label="Remove phase" disabled={s.phases.length <= 2} onClick={() => set({ ...s, phases: s.phases.filter((_, pi) => pi !== i) })} className="text-slate-400 hover:text-[#b3261e] disabled:opacity-30"><Trash2 size={14} /></button>
+              <button type="button" aria-label="Remove phase" disabled={s.phases.length <= 2} onClick={() => set({ ...s, phases: s.phases.filter((_, pi) => pi !== i) })} className="text-slate-400 hover:text-bad disabled:opacity-30"><Trash2 size={14} /></button>
             </div>))}</div>
           <button type="button" disabled={s.phases.length >= 6} onClick={() => set({ ...s, phases: [...s.phases, [`Phase ${s.phases.length + 1}`, '300', '1', String(sat)]] })} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add phase</button>
           <p className="mt-1 text-xs text-slate-500">Enter the critical (highest flow per lane) movement of each phase.</p>
@@ -78,7 +78,7 @@ export default function SignalTiming() {
         {plan && (<>
           <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead><tr className="border-b text-right text-xs text-slate-500"><th className="py-1 text-left">Phase</th><th>y</th><th>Eff. green (s)</th><th>Actual green (s)</th><th>x</th><th>Delay (s/veh)</th><th>LOS</th></tr></thead>
-            <tbody>{s.phases.map((p, i) => <tr key={i} className="border-b border-navy-950/[0.06] text-right tabular-nums"><td className="py-1 text-left">{p[0]}</td><td>{fmt(plan!.y[i], 3)}</td><td>{fmt(plan!.effectiveGreen[i], 1)}</td><td>{fmt(plan!.actualGreen[i], 1)}</td><td className={plan!.x[i] > 0.9 ? 'text-[#b3261e]' : ''}>{fmt(plan!.x[i], 3)}</td><td>{fmt(plan!.delay[i], 1)}</td><td className="font-medium">{losFromThresholds(plan!.delay[i], bandObjs)}</td></tr>)}</tbody>
+            <tbody>{s.phases.map((p, i) => <tr key={i} className="border-b border-navy-950/[0.06] text-right tabular-nums"><td className="py-1 text-left">{p[0]}</td><td>{fmt(plan!.y[i], 3)}</td><td>{fmt(plan!.effectiveGreen[i], 1)}</td><td>{fmt(plan!.actualGreen[i], 1)}</td><td className={plan!.x[i] > 0.9 ? 'text-bad' : ''}>{fmt(plan!.x[i], 3)}</td><td>{fmt(plan!.delay[i], 1)}</td><td className="font-medium">{losFromThresholds(plan!.delay[i], bandObjs)}</td></tr>)}</tbody>
           </table></div>
           <div>
             <p className="mb-1 text-xs text-slate-500">Phase diagram (one cycle)</p>
@@ -99,7 +99,7 @@ export default function SignalTiming() {
                   </div>
                 );
               })}
-              <div className="flex gap-3 pl-26 text-[10px] text-slate-500"><span className="inline-flex items-center gap-1"><i className="inline-block h-2 w-3 rounded" style={{ background: PALETTE[2] }} /> green</span><span className="inline-flex items-center gap-1"><i className="inline-block h-2 w-3 rounded bg-amber-400" /> amber</span><span className="inline-flex items-center gap-1"><i className="inline-block h-2 w-3 rounded bg-rose-200" /> red / all-red</span><span>0 → {fmt(plan.cycle, 0)} s</span></div>
+              <div className="flex gap-3 pl-26 text-[10px] text-slate-500"><span className="inline-flex items-center gap-1"><i className="ink-mark inline-block h-2 w-3 rounded" style={{ background: PALETTE[2] }} /> green</span><span className="inline-flex items-center gap-1"><i className="ink-mark inline-block h-2 w-3 rounded bg-amber-400" /> amber</span><span className="inline-flex items-center gap-1"><i className="ink-mark inline-block h-2 w-3 rounded bg-rose-200" /> red / all-red</span><span>0 → {fmt(plan.cycle, 0)} s</span></div>
             </div>
           </div>
         </>)}

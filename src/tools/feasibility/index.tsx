@@ -46,7 +46,7 @@ export default function Feasibility() {
               <input aria-label="Plot type" value={p[0]} onChange={(e) => setP(i, 0, e.target.value)} className="min-w-0 rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" />
               <CellInput ariaLabel="Count" value={p[1]} onChange={(v) => setP(i, 1, v)} />
               <CellInput ariaLabel="Price" value={p[2]} onChange={(v) => setP(i, 2, v)} />
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, plots: s.plots.filter((_, pi) => pi !== i) })} className="text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} /></button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, plots: s.plots.filter((_, pi) => pi !== i) })} className="text-slate-400 hover:text-bad"><Trash2 size={14} /></button>
             </div>))}</div>
           <button type="button" onClick={() => set({ ...s, plots: [...s.plots, ['', '', '']] })} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add plot type</button>
           <p className="mt-1 text-xs text-slate-500">Sample numbers only. Market prices are not in the library.</p>
@@ -84,7 +84,7 @@ export default function Feasibility() {
             <Accordion title="Sensitivity: NPV (Rs million) for price and cost changes" defaultOpen>
               <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead><tr className="text-right text-xs text-slate-500"><th className="py-1 text-left">Cost \ Price</th>{sens[0].cells.map((c) => <th key={c.pricePct}>{c.pricePct > 0 ? '+' : ''}{c.pricePct}%</th>)}</tr></thead>
-                <tbody>{sens.map((row) => <tr key={row.costPct} className="border-t border-navy-950/[0.06] text-right tabular-nums"><td className="py-1 text-left font-medium">{row.costPct > 0 ? '+' : ''}{row.costPct}%</td>{row.cells.map((c) => <td key={c.pricePct} className={c.npv >= 0 ? 'text-[#2f7d4f]' : 'text-[#b3261e]'}>{fmt(c.npv / M, 1)}</td>)}</tr>)}</tbody>
+                <tbody>{sens.map((row) => <tr key={row.costPct} className="border-t border-navy-950/[0.06] text-right tabular-nums"><td className="py-1 text-left font-medium">{row.costPct > 0 ? '+' : ''}{row.costPct}%</td>{row.cells.map((c) => <td key={c.pricePct} className={c.npv >= 0 ? 'text-good' : 'text-bad'}>{fmt(c.npv / M, 1)}</td>)}</tr>)}</tbody>
               </table></div>
             </Accordion>
           )}

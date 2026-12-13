@@ -52,11 +52,11 @@ export function NumberField({ label, value, onChange, unit, min = 0, max, step =
           aria-invalid={!!err}
           aria-describedby={describedBy}
           data-step={step}
-          className={`${FIELD} num ${unit ? 'pr-16' : ''} ${err ? 'border-[#b3261e]/50' : notInLibrary && empty ? 'border-dashed border-[#b3261e]/40 bg-[#b3261e]/[0.02]' : 'border-navy-950/[0.14]'}`}
+          className={`${FIELD} num ${unit ? 'pr-16' : ''} ${err ? 'border-bad/50' : notInLibrary && empty ? 'border-dashed border-bad/40 bg-bad/[0.02]' : 'border-navy-950/[0.14]'}`}
         />
         {unit ? <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-[11px] text-slate-500">{unit}</span> : null}
       </div>
-      {err && !(notInLibrary && empty) ? <span id={`${id}-err`} className="text-xs text-[#b3261e]">{err}</span> : null}
+      {err && !(notInLibrary && empty) ? <span id={`${id}-err`} className="text-xs text-bad">{err}</span> : null}
       {notInLibrary ? <SourceBadge source={{ kind: 'missing', text: 'enter the value' }} /> : source ? <SourceBadge source={source} /> : null}
       {help ? <span id={`${id}-help`} className="text-xs leading-5 text-slate-500">{help}</span> : null}
     </div>
@@ -97,7 +97,7 @@ export function CellInput({ value, onChange, min = 0, className = '', ariaLabel 
       inputMode="decimal"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`num h-8 w-full min-w-16 rounded-lg border bg-white px-2 text-sm outline-none transition-[border-color,box-shadow] duration-150 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(110,110,118,0.35)] ${err ? 'border-[#b3261e]/50' : 'border-navy-950/[0.14]'} ${className}`}
+      className={`num h-8 w-full min-w-16 rounded-lg border bg-white px-2 text-sm outline-none transition-[border-color,box-shadow] duration-150 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(110,110,118,0.35)] ${err ? 'border-bad/50' : 'border-navy-950/[0.14]'} ${className}`}
     />
   );
 }

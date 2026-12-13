@@ -34,7 +34,7 @@ export default function ViewCorridor() {
             <div key={i} className="grid grid-cols-[1fr_1fr_32px] gap-2">
               <CellInput ariaLabel="Distance" value={o.d} onChange={(v) => set({ ...s, obs: s.obs.map((x, j) => (j === i ? { ...x, d: v } : x)) })} />
               <CellInput ariaLabel="Height" value={o.h} onChange={(v) => set({ ...s, obs: s.obs.map((x, j) => (j === i ? { ...x, h: v } : x)) })} />
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, obs: s.obs.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, obs: s.obs.filter((_, j) => j !== i) })} className="grid h-9 place-items-center text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
           ))}
           <button type="button" onClick={() => set({ ...s, obs: [...s.obs, { d: '', h: '' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add building</button>

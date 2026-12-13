@@ -81,7 +81,7 @@ export default function Library() {
               <span className="font-mono text-[11px] text-slate-500">{KIND(r.id)}</span>
               <span className="text-sm font-medium text-navy-950"><span className="">{r.topic}</span></span>
               <span className="text-xs text-slate-400">{r.id}</span>
-              {r.conflict && <span className="inline-flex items-center gap-1 rounded-full bg-[#b3261e]/[0.05] px-2 py-0.5 text-[11px] font-medium text-[#b3261e]"><AlertTriangle size={12} /> Conflict</span>}
+              {r.conflict && <span className="inline-flex items-center gap-1 rounded-full bg-bad/[0.05] px-2 py-0.5 text-[11px] font-medium text-bad"><AlertTriangle size={12} /> Conflict</span>}
             </div>
             <p className="mt-1.5 text-sm text-slate-800">{r.plain_english}</p>
             <blockquote className="mt-2 border-l-2 border-gold-300 pl-3 text-xs italic text-slate-600">"{r.quote}"</blockquote>
@@ -89,7 +89,7 @@ export default function Library() {
               <SourceBadge source={citeRule(r)} />
               {r.unit && <span className="text-xs text-slate-500">Unit: {r.unit}</span>}
             </div>
-            {r.conflict && <p className="mt-2 rounded-lg bg-[#b3261e]/[0.05] px-3 py-1.5 text-xs text-[#b3261e]"><b>Conflict:</b> {r.conflict}</p>}
+            {r.conflict && <p className="mt-2 rounded-lg bg-bad/[0.05] px-3 py-1.5 text-xs text-bad"><b>Conflict:</b> {r.conflict}</p>}
             {r.note && <p className="mt-1 text-xs text-slate-500"><b>Note:</b> {r.note}</p>}
             <details className="mt-2 text-xs text-slate-600">
               <summary className="cursor-pointer font-medium text-navy-950">Values</summary>

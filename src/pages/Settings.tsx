@@ -3,6 +3,7 @@ import { DEFAULT_GROUPS, factoryDefault, useSettings } from '../store/settings';
 import { HoverHeading, Reveal } from '../components/motion';
 import { Accordion } from '../components/Accordion';
 import { num } from '../lib/format';
+import { THEME_MODES, useTheme } from '../lib/theme';
 import { useState } from 'react';
 
 function DefaultInput({ id, unit, label }: { id: string; unit: string; label: string }) {
@@ -33,7 +34,7 @@ function DefaultInput({ id, unit, label }: { id: string; unit: string; label: st
       <div>
         <input value={text} onChange={(e) => commit(e.target.value)} inputMode="decimal" aria-label={label}
           className={`w-full rounded-lg border px-3 py-1.5 text-sm tabular-nums outline-none focus:ring-2 ${err ? 'border-rose-400 focus:ring-rose-200' : 'border-navy-950/[0.14] focus:ring-navy-100'}`} />
-        {err && <p className="text-xs text-[#b3261e]">{err}</p>}
+        {err && <p className="text-xs text-bad">{err}</p>}
       </div>
     </div>
   );
@@ -41,6 +42,7 @@ function DefaultInput({ id, unit, label }: { id: string; unit: string; label: st
 
 export default function SettingsPage() {
   const { marlaSqft, setMarla, lengthUnit, setLengthUnit, resetDefaults } = useSettings();
+  const { mode, setMode } = useTheme();
   const [key, setKey] = useState(0);
   return (
     <div className="mx-auto max-w-4xl space-y-5" key={key}>
@@ -54,7 +56,16 @@ export default function SettingsPage() {
       </Reveal>
 
       <section className="rounded-2xl border border-white bg-white p-5">
-        <h2 className="group mb-3 flex items-center gap-2 font-medium text-navy-950"><Ruler size={18} className="text-slate-400" /><span className="">Units</span></h2>
+        <h2 className="group mb-3 flex items-center gap-2 font-medium text-navy-950"><Ruler size={18} className="text-slate-400" /><span className="">Display and units</span></h2>
+        <div className="mb-5">
+          <p className="mb-1 text-sm font-medium text-slate-700">Appearance</p>
+          <div className="flex flex-wrap gap-2">
+            {THEME_MODES.map((t) => (
+              <button key={t.id} type="button" aria-pressed={mode === t.id} onClick={() => setMode(t.id)} className={`rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${mode === t.id ? 'bg-navy-950 text-paper ring-navy-900' : 'bg-white text-navy-950 ring-slate-300 hover:bg-navy-50'}`}>{t.label}</button>
+            ))}
+          </div>
+          <p className="mt-1 text-xs text-slate-500">After sunset follows the sun in Lahore, worked out on this device with the same solar formula as Sun and Shadow. Printing always gives a white page.</p>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <p className="mb-1 text-sm font-medium text-slate-700">Marla size</p>

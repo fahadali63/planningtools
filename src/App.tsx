@@ -10,6 +10,7 @@ import About from './pages/About';
 import Suggestions from './pages/Suggestions';
 import { toolById } from './data/tools';
 import { BrandMark } from './components/motion';
+import { useThemeSync } from './lib/theme';
 
 const toolModules = import.meta.glob<{ default: ComponentType }>('./tools/*/index.tsx');
 
@@ -72,6 +73,7 @@ function NotFound() {
 }
 
 export default function App() {
+  useThemeSync();
   const [palette, setPalette] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const { pathname } = useLocation();

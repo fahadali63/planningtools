@@ -49,7 +49,7 @@ export default function Rainwater() {
         sources={[formulaSource('Rainwater harvesting yield'), typicalSource('Roof runoff coefficient (Settings)'), missingSource('annual rainfall (user entered)')]}
         assumptions={['First-flush losses are included only through C.', 'Tank sized for a dry spell, capped by the year’s total yield; a monthly water balance gives a better size.']}
       >
-        {RECHARGE && <div className="rounded-lg bg-[#2f7d4f]/[0.06] p-3 text-xs text-[#2f7d4f]"><p className="mb-1">Related library rule: {RECHARGE.plain_english}</p><SourceBadge source={citeRule(RECHARGE)} /></div>}
+        {RECHARGE && <div className="rounded-lg bg-good/[0.06] p-3 text-xs text-good"><p className="mb-1">Related library rule: {RECHARGE.plain_english}</p><SourceBadge source={citeRule(RECHARGE)} /></div>}
       </ResultCard>}
     />
   );

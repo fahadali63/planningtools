@@ -61,7 +61,7 @@ export default function Timeline() {
                 <td className="whitespace-nowrap">
                   <button type="button" aria-label="Move up" onClick={() => move(i, -1)} className="p-0.5 text-slate-400 hover:text-navy-950"><ArrowUp size={14} /></button>
                   <button type="button" aria-label="Move down" onClick={() => move(i, 1)} className="p-0.5 text-slate-400 hover:text-navy-950"><ArrowDown size={14} /></button>
-                  <button type="button" aria-label="Remove" onClick={() => set({ ...s, tasks: s.tasks.filter((_, ti) => ti !== i) })} className="p-0.5 text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} /></button>
+                  <button type="button" aria-label="Remove" onClick={() => set({ ...s, tasks: s.tasks.filter((_, ti) => ti !== i) })} className="p-0.5 text-slate-400 hover:text-bad"><Trash2 size={14} /></button>
                 </td>
               </tr>))}
             </tbody>
@@ -100,7 +100,7 @@ export default function Timeline() {
                   </div>
                 );
               })}
-              <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-slate-600">{groups.map((g, i) => <span key={g} className="inline-flex items-center gap-1"><i className="inline-block h-2.5 w-3 rounded" style={{ background: PALETTE[i % PALETTE.length] }} />{g}</span>)}</div>
+              <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-slate-600">{groups.map((g, i) => <span key={g} className="inline-flex items-center gap-1"><i className="ink-mark inline-block h-2.5 w-3 rounded" style={{ background: PALETTE[i % PALETTE.length] }} />{g}</span>)}</div>
             </div>
           </div>
         )}

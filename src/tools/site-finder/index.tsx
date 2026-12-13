@@ -35,7 +35,7 @@ export default function SiteFinder() {
               <select aria-label="Column" value={r.col} onChange={(e) => upd(i, { col: e.target.value })} className="h-9 min-w-0 rounded-md border border-navy-950/[0.14] bg-white px-2 text-sm">{numCols.map((c) => <option key={c}>{c}</option>)}</select>
               <input aria-label="Minimum" value={r.min} onChange={(e) => upd(i, { min: e.target.value })} className="num h-9 rounded-md border border-navy-950/[0.14] px-2 text-right text-sm" />
               <input aria-label="Maximum" value={r.max} onChange={(e) => upd(i, { max: e.target.value })} className="num h-9 rounded-md border border-navy-950/[0.14] px-2 text-right text-sm" />
-              <button type="button" aria-label="Remove" onClick={() => set({ ...s, rules: s.rules.filter((_, j) => j !== i) })} className="h-9 text-slate-400 hover:text-[#b3261e]">×</button>
+              <button type="button" aria-label="Remove" onClick={() => set({ ...s, rules: s.rules.filter((_, j) => j !== i) })} className="h-9 text-slate-400 hover:text-bad">×</button>
             </div>
           ))}
           <button type="button" onClick={() => set({ ...s, rules: [...s.rules, { col: numCols[0] ?? '', min: '', max: '' }] })} className="h-8 rounded-md px-2 text-sm hover:bg-slate-100">+ Add condition</button>

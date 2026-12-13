@@ -36,7 +36,7 @@ function convert(item: ResultItem, unit: LengthUnit): { value: string; unit: str
 export function ResultSummary({ results, unit, error }: { results: ResultItem[]; unit: LengthUnit; error?: string | null }) {
   const [first, ...rest] = results;
   return (
-    <section aria-live="polite" aria-label="Result" className="no-print rounded-[18px] bg-navy-950 p-5 text-paper">
+    <section aria-live="polite" aria-label="Result" className="lead no-print rounded-[18px] p-5 text-paper">
       {error || !first ? (
         <p className="flex items-start gap-2.5 text-sm leading-6"><AlertCircle size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-gold-400" />{error ?? 'Enter values to see the result.'}</p>
       ) : (
@@ -60,7 +60,7 @@ export function ResultSummary({ results, unit, error }: { results: ResultItem[];
   );
 }
 
-const TONE = { good: 'text-[#2f7d4f]', bad: 'text-[#b3261e]', neutral: 'text-slate-500' };
+const TONE = { good: 'text-good', bad: 'text-bad', neutral: 'text-slate-500' };
 
 const TONE_DARK = { good: 'text-[#8fd3a8]', bad: 'text-[#ffb4ab]', neutral: 'text-white/65' };
 
@@ -162,13 +162,13 @@ export function ResultCard({
 
       <div className="px-6 pb-5 pt-6">
         {error ? (
-          <p className="flex items-start gap-2.5 text-sm text-[#b3261e]"><AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />{error}</p>
+          <p className="flex items-start gap-2.5 text-sm text-bad"><AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />{error}</p>
         ) : empty ? (
           <p className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"><Info size={16} strokeWidth={1.5} className="mt-1 shrink-0 text-slate-400" />{empty}</p>
         ) : (
           <div className="space-y-8">
             {primary.length > 0 && (
-              <dl className="result-lead grid grid-cols-2 gap-x-8 gap-y-6 rounded-[20px] bg-navy-950 p-6 text-white xl:grid-cols-3">
+              <dl className="lead result-lead grid grid-cols-2 gap-x-8 gap-y-6 rounded-[20px] p-6 text-white xl:grid-cols-3">
                 {primary.map((r, i) => {
                   const c = convert(r, unit);
                   const long = c.value.length > 14;
@@ -193,7 +193,7 @@ export function ResultCard({
                     <div key={`${r.label}-${i}`} className="flex min-h-10 items-baseline justify-between gap-4 border-b border-navy-950/[0.06] py-2.5">
                       <dt className="text-[13px] leading-5 text-slate-600">{r.label}</dt>
                       <dd className="text-right">
-                        <span className={`num text-sm ${r.tone === 'bad' ? 'text-[#b3261e]' : r.tone === 'good' ? 'text-[#2f7d4f]' : 'text-navy-950'}`}>{c.value}</span>
+                        <span className={`num text-sm ${r.tone === 'bad' ? 'text-bad' : r.tone === 'good' ? 'text-good' : 'text-navy-950'}`}>{c.value}</span>
                         {c.unit ? <span className="ml-1 font-mono text-[11px] text-slate-500">{c.unit}</span> : null}
                         {r.note ? <span className="block text-[11px] leading-4 text-slate-500">{r.note}</span> : null}
                       </dd>

@@ -67,7 +67,7 @@ export default function HouseLayout() {
               <CellInput ariaLabel="Width" value={r.w} onChange={(x) => upd(i, { w: x })} />
               <CellInput ariaLabel="Depth" value={r.d} onChange={(x) => upd(i, { d: x })} />
               <CellInput ariaLabel="Floor" value={r.floor} onChange={(x) => upd(i, { floor: x })} />
-              <button type="button" aria-label="Remove room" onClick={() => set({ ...s, rooms: s.rooms.filter((_, j) => j !== i) })} className="grid h-8 place-items-center text-slate-400 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+              <button type="button" aria-label="Remove room" onClick={() => set({ ...s, rooms: s.rooms.filter((_, j) => j !== i) })} className="grid h-8 place-items-center text-slate-400 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
             </div>
           ))}
           <button type="button" onClick={() => set({ ...s, rooms: [...s.rooms, { name: 'Room', w: '12', d: '12', floor: '0' }] })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-sm hover:bg-slate-100"><Plus size={15} strokeWidth={1.5} /> Add room</button>

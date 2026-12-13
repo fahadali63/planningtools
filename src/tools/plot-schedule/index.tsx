@@ -35,7 +35,7 @@ export default function PlotScheduleTool() {
                 <input aria-label={`Name ${i + 1}`} value={r[0]} onChange={(e) => setCell(i, 0, e.target.value)} className="w-full rounded-md border border-navy-950/[0.14] px-2 py-1 text-sm" />
                 <CellInput ariaLabel={`Size ${i + 1}`} value={r[1]} onChange={(v) => setCell(i, 1, v)} />
                 <CellInput ariaLabel={`Count ${i + 1}`} value={r[2]} onChange={(v) => setCell(i, 2, v)} />
-                <button type="button" aria-label="Remove row" onClick={() => set({ ...s, rows: s.rows.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-[#b3261e]"><Trash2 size={15} /></button>
+                <button type="button" aria-label="Remove row" onClick={() => set({ ...s, rows: s.rows.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-bad"><Trash2 size={15} /></button>
               </div>
             ))}
           </div>

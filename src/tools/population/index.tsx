@@ -29,7 +29,7 @@ export default function Population() {
             <div key={i} className="grid grid-cols-[90px_1fr_28px] items-center gap-2">
               <CellInput ariaLabel={`Year ${i + 1}`} value={c[0]} onChange={(v) => setC(i, 0, v)} />
               <CellInput ariaLabel={`Population ${i + 1}`} value={c[1]} onChange={(v) => setC(i, 1, v)} />
-              <button type="button" aria-label="Remove census" disabled={s.census.length <= 2} onClick={() => set({ ...s, census: s.census.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-[#b3261e] disabled:opacity-30"><Trash2 size={15} /></button>
+              <button type="button" aria-label="Remove census" disabled={s.census.length <= 2} onClick={() => set({ ...s, census: s.census.filter((_, ri) => ri !== i) })} className="text-slate-400 hover:text-bad disabled:opacity-30"><Trash2 size={15} /></button>
             </div>))}
           </div>
           <button type="button" onClick={() => set({ ...s, census: [...s.census, ['', '']] })} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add census year</button>

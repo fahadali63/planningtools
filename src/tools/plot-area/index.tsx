@@ -90,7 +90,7 @@ export default function PlotArea() {
                 <span className="w-6 text-xs font-medium text-slate-500">{i + 1}</span>
                 <CellInput ariaLabel={`X ${i + 1}`} value={p[0]} min={-1e12} onChange={(v) => setPt(i, 0, v)} />
                 <CellInput ariaLabel={`Y ${i + 1}`} value={p[1]} min={-1e12} onChange={(v) => setPt(i, 1, v)} />
-                <button type="button" aria-label="Remove corner" disabled={s.pts.length <= 3} onClick={() => set({ ...s, pts: s.pts.filter((_, pi) => pi !== i) })} className="rounded p-1 text-slate-400 hover:text-[#b3261e] disabled:opacity-30"><Trash2 size={15} /></button>
+                <button type="button" aria-label="Remove corner" disabled={s.pts.length <= 3} onClick={() => set({ ...s, pts: s.pts.filter((_, pi) => pi !== i) })} className="rounded p-1 text-slate-400 hover:text-bad disabled:opacity-30"><Trash2 size={15} /></button>
               </div>
             ))}
             <button type="button" onClick={() => set({ ...s, pts: [...s.pts, ['', '']] })} className="inline-flex items-center gap-1 text-xs font-medium text-navy-950"><Plus size={14} /> Add corner</button>

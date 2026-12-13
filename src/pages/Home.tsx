@@ -6,6 +6,7 @@ import { useSettings } from '../store/settings';
 import { usePersisted } from '../lib/storage';
 import { copyText } from '../lib/export';
 import { CtaButton, Reveal } from '../components/motion';
+import { ClauseCard } from '../components/ClauseCard';
 import { Accordion } from '../components/Accordion';
 import { PlotPlan } from '../components/PlotPlan';
 import { Keycap } from '../components/Sidebar';
@@ -28,12 +29,12 @@ const START = ['building-envelope', 'land-converter'];
 const sizeName = (m: number) => (m >= 20 ? `${m / 20} kanal` : `${m} marla`);
 
 const CARD = 'rounded-3xl bg-white p-6';
-const DARK = 'rounded-3xl bg-navy-950 p-6 text-white';
+const DARK = 'lead rounded-3xl p-6 text-white';
 const H2 = 'text-[17px] font-medium text-navy-950';
 const ROUND = 'grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-navy-950 transition-colors duration-150 hover:bg-slate-100';
 
 /** Progress ring. `value` is 0 to 1. */
-function Ring({ value, size = 36, stroke = 3, track = 'rgba(28,28,30,0.12)', color = '#1c1c1e', children }: { value: number; size?: number; stroke?: number; track?: string; color?: string; children?: ReactNode }) {
+function Ring({ value, size = 36, stroke = 3, track = 'color-mix(in srgb, var(--color-navy-950) 12%, transparent)', color = 'var(--color-navy-950)', children }: { value: number; size?: number; stroke?: number; track?: string; color?: string; children?: ReactNode }) {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
   return (
     <span className="relative inline-grid shrink-0 place-items-center" style={{ width: size, height: size }}>
@@ -93,9 +94,9 @@ function LimitsCard({ sel }: { sel: number }) {
   const ref = r.env.envelopeRule ? `§ ${r.env.envelopeRule.clause} · p ${r.env.envelopeRule.page}` : '';
   // Coverage is a share of the plot; height and FAR are a share of the highest limit in the same table.
   const rings = [
-    { k: 'Coverage', v: `${r.coverage}%`, f: r.coverage / 100, c: '#1c1c1e' },
-    { k: 'Height', v: `${r.height} ft`, f: r.height / TOP.height, c: '#66666b' },
-    { k: 'FAR', v: `1 : ${r.far}`, f: r.far / TOP.far, c: '#a5a5ab' },
+    { k: 'Coverage', v: `${r.coverage}%`, f: r.coverage / 100, c: 'var(--color-navy-950)' },
+    { k: 'Height', v: `${r.height} ft`, f: r.height / TOP.height, c: 'var(--color-slate-500)' },
+    { k: 'FAR', v: `1 : ${r.far}`, f: r.far / TOP.far, c: 'var(--color-gold-400)' },
   ];
   const copy = async () => {
     setCopied(await copyText(`${sizeName(r.marla)} house, approved scheme, ${ROAD} ft road\n${rings.map((x) => `${x.k}: ${x.v}`).join('\n')}\nLDA Building and Zoning Regulations 2019 ${ref}\n${ADVISORY}`));
@@ -216,7 +217,7 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
             <p className="flex items-center gap-3 border-l border-white/15 pl-6"><span className="num text-[40px] font-medium leading-none">{CONFLICTS}</span><span className="text-[13px] leading-4 text-white/65">conflicts<br />flagged</span></p>
           </div>
           <dl className="mt-auto grid grid-cols-3 gap-3">
-            {([['Rules', RULES.length, 'bg-[#c9c9cc]'], ['Standards', STANDARDS.length, 'bg-[#e2e2e4]'], ['Documents', DOCUMENTS.length, 'bg-white']] as const).map(([k, v, bg]) => (
+            {([['Rules', RULES.length, 'lead-tile bg-[#c9c9cc]'], ['Standards', STANDARDS.length, 'lead-tile bg-[#e2e2e4]'], ['Documents', DOCUMENTS.length, 'lead-tile bg-white']] as const).map(([k, v, bg]) => (
               <div key={k} className={`flex flex-col-reverse items-center rounded-2xl px-2 py-5 text-navy-950 ${bg}`}>
                 <dt className="mt-1 text-[13px]">{k}</dt><dd className="num text-[28px] font-medium leading-none">{v}</dd>
               </div>
@@ -250,6 +251,8 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
           </div>
         </section>
       </div>
+
+      <ClauseCard />
 
       <section aria-labelledby="workflow" className="pt-3">
         <div className="mb-4 flex items-center justify-between">

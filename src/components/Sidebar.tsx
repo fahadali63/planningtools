@@ -1,10 +1,11 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronRight, Home, Info, Search, X, LibraryBig, SlidersHorizontal, MessageSquarePlus } from 'lucide-react';
+import { ChevronRight, Home, Info, Moon, Search, Sun, X, LibraryBig, SlidersHorizontal, MessageSquarePlus } from 'lucide-react';
 import { useEffect } from 'react';
 import { STAGES, toolsByStage } from '../data/tools';
 import { useSettings } from '../store/settings';
 import { BrandMark } from './motion';
+import { useTheme } from '../lib/theme';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -30,6 +31,7 @@ export function SearchWidget({ onOpen }: { onOpen: () => void }) {
 export function Sidebar({ onSearch, mobileOpen, onClose }: { onSearch: () => void; mobileOpen: boolean; onClose: () => void }) {
   const open = useSettings((s) => s.sidebarOpen);
   const toggle = useSettings((s) => s.toggleGroup);
+  const { dark, setMode } = useTheme();
   const loc = useLocation();
   const activeStage = STAGES.find((st) => toolsByStage(st.id).some((t) => loc.pathname === `/tools/${t.id}`))?.id;
 
@@ -41,7 +43,7 @@ export function Sidebar({ onSearch, mobileOpen, onClose }: { onSearch: () => voi
 
   return (
     <>
-      <AnimatePresence>{mobileOpen && <motion.div className="fixed inset-0 z-30 bg-navy-950/60 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={onClose} />}</AnimatePresence>
+      <AnimatePresence>{mobileOpen && <motion.div className="fixed inset-0 z-30 bg-black/60 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={onClose} />}</AnimatePresence>
       <aside
         className={`fixed inset-y-0 left-0 z-40 flex w-[272px] shrink-0 flex-col bg-white text-navy-950 transition-transform duration-300 ease-[var(--ease-out)] lg:static lg:my-6 lg:ml-6 lg:translate-x-0 lg:rounded-[28px] ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}
         aria-label="Main navigation"
@@ -102,7 +104,10 @@ export function Sidebar({ onSearch, mobileOpen, onClose }: { onSearch: () => voi
             <li><NavLink to="/about" className={row}><Info size={16} strokeWidth={1.5} className="text-slate-500" /> About and method</NavLink></li>
           </ul>
         </nav>
-        <p className="border-t border-navy-950/[0.08] px-5 py-3 font-mono text-[11px] text-slate-500">Offline · saved on this device</p>
+        <div className="flex items-center justify-between border-t border-navy-950/[0.08] py-2 pl-5 pr-3">
+          <p className="font-mono text-[11px] text-slate-500">Offline · saved on this device</p>
+          <button type="button" onClick={() => setMode(dark ? 'light' : 'dark')} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'} className="grid h-9 w-9 place-items-center rounded-full text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950">{dark ? <Sun size={18} strokeWidth={1.5} /> : <Moon size={18} strokeWidth={1.5} />}</button>
+        </div>
       </aside>
     </>
   );

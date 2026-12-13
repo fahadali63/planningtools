@@ -49,6 +49,8 @@
 
   --color-paper: #ffffff;
   --color-signal: #b3261e;
+  --color-bad: #b3261e;
+  --color-good: #2f7d4f;
 
   --radius-lg: 10px;
   --radius-xl: 14px;
@@ -99,7 +101,40 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 @media (min-width: 1024px) {
   .app-window { border: 1px solid rgba(255, 255, 255, 0.9); outline: 8px solid rgba(255, 255, 255, 0.22); }
 }
-.scroll-quiet { scrollbar-width: thin; scrollbar-color: rgba(28, 28, 30, 0.22) transparent; }
+.scroll-quiet { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-navy-950) 22%, transparent) transparent; }
+
+/* Near-black card for the figures that lead. It stays dark in both themes, so its own text colours never flip. */
+.lead {
+  background: #1c1c1e;
+  --color-white: #ffffff; --color-paper: #ffffff;
+  --color-navy-950: #1c1c1e; --color-gold-400: #b4b4ba;
+}
+
+/*
+  Dark theme. Only on screen, so printing always gives a white page.
+  The ramps flip: ink becomes off-white, white becomes the card colour, and higher surfaces are lighter.
+*/
+@media screen {
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --color-white: #1c1c1f; --color-paper: #1c1c1f;
+    --color-navy-50: #26262a; --color-navy-100: #2e2e33; --color-navy-200: #3d3d43; --color-navy-300: #5a5a61; --color-navy-400: #85858d;
+    --color-navy-500: #a0a0a7; --color-navy-600: #b8b8be; --color-navy-700: #c9c9ce; --color-navy-800: #d4d4d8; --color-navy-900: #e0e0e3; --color-navy-950: #ededef;
+    --color-gold-50: #26262a; --color-gold-100: #303035; --color-gold-200: #3d3d43; --color-gold-300: #55555c; --color-gold-400: #77777f;
+    --color-gold-500: #8f8f97; --color-gold-600: #a5a5ac; --color-gold-700: #b9b9bf; --color-gold-800: #d6d6da;
+    --color-slate-50: #232327; --color-slate-100: #29292d; --color-slate-200: #333338; --color-slate-300: #4a4a50; --color-slate-400: #8c8c94;
+    --color-slate-500: #a0a0a7; --color-slate-600: #b6b6bc; --color-slate-700: #cfcfd4; --color-slate-800: #e2e2e5; --color-slate-900: #f2f2f4;
+    --color-signal: #ff9d92; --color-bad: #ff9d92; --color-good: #7fcf9c;
+  }
+  [data-theme='dark'] body { background: #101012; }
+  [data-theme='dark'] .app-bg { background: linear-gradient(rgba(12, 12, 14, 0.86), rgba(12, 12, 14, 0.86)), #101012 url('/bg-forms.svg') center / cover no-repeat; }
+  [data-theme='dark'] .app-window { background: rgba(18, 18, 20, 0.82); border-color: rgba(255, 255, 255, 0.08); outline-color: rgba(255, 255, 255, 0.04); }
+  [data-theme='dark'] .lead { background: #2a2a2e; --color-navy-950: #ededef; }
+  [data-theme='dark'] .lead .lead-tile { background: #3a3a40; }
+
+  /* Drawings, charts and simulations are ink on paper. Flip lightness and keep the hue, so red stays red. */
+  [data-theme='dark'] :is(svg[role='img'], main canvas, .ink-mark):not(.paper) { filter: invert(0.89) hue-rotate(180deg); }
+}
 
 /* ---------------- print: only the tool content, clean white page ---------------- */
 @media print {

@@ -53,7 +53,7 @@ export default function Suggestions() {
               <textarea value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} rows={6} placeholder="What should it do? Which document, clause or page? An example helps." className="w-full rounded-xl border border-navy-950/[0.14] px-3 py-2 text-sm leading-6 outline-none focus:border-navy-950/40" />
             </label>
             <TextField label="Your name (optional)" value={f.name} onChange={(v) => setF({ ...f, name: v })} />
-            {error && <p role="alert" className="text-[13px] text-[#b3261e]">{error}</p>}
+            {error && <p role="alert" className="text-[13px] text-bad">{error}</p>}
             <button type="button" onClick={add} className="h-11 w-full rounded-full bg-navy-950 text-sm font-medium text-white transition-colors duration-150 hover:bg-navy-700">Save suggestion</button>
           </div>
         </section>
@@ -71,10 +71,10 @@ export default function Suggestions() {
                   <div className="flex items-start gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-medium text-navy-950">{s.title || '(no title)'}</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-slate-500">{s.date} · {s.type} · {toolName(s.tool)} · <span className={s.priority === PRI[2] ? 'text-[#b3261e]' : ''}>{s.priority}</span></div>
+                      <div className="mt-0.5 font-mono text-[11px] text-slate-500">{s.date} · {s.type} · {toolName(s.tool)} · <span className={s.priority === PRI[2] ? 'text-bad' : ''}>{s.priority}</span></div>
                       {s.text && <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{s.text}</p>}
                     </div>
-                    <button type="button" aria-label="Delete suggestion" onClick={() => { if (window.confirm('Delete this suggestion?')) setList(list.filter((x) => x.id !== s.id)); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-[#b3261e]"><Trash2 size={14} strokeWidth={1.5} /></button>
+                    <button type="button" aria-label="Delete suggestion" onClick={() => { if (window.confirm('Delete this suggestion?')) setList(list.filter((x) => x.id !== s.id)); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
                   </div>
                 </li>
               ))}

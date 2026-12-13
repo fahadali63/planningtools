@@ -65,7 +65,7 @@ export default function Facilities() {
                   <td className="text-right font-medium tabular-nums">{r.count}<div className="text-[10px] font-normal text-slate-400">{fmt(r.exact, 2)}</div></td>
                   <td className="text-right tabular-nums">{r.v.site_min_ha === r.v.site_max_ha ? fmt(r.v.site_min_ha, 3) : `${fmt(r.v.site_min_ha, 3)}-${fmt(r.v.site_max_ha, 3)}`}</td>
                   <td className="text-right tabular-nums">{fmt(r.landMin, 2)}-{fmt(r.landMax, 2)}</td>
-                  <td className="pl-3 text-[11px] text-[#2f7d4f]">{r.f.clause}, p. {r.f.page}</td>
+                  <td className="pl-3 text-[11px] text-good">{r.f.clause}, p. {r.f.page}</td>
                 </tr>
               ))}
             </tbody>

@@ -20,7 +20,7 @@ export default makeRegister({
   summary: (rows) => (
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-navy-950/[0.08] bg-navy-950/[0.08]">
       {['Keep satisfied', 'Manage closely', 'Monitor', 'Keep informed'].map((k) => (
-        <div key={k} className={`min-h-28 p-4 ${k === 'Manage closely' ? 'bg-[#fdf3d7]' : 'bg-white'}`}>
+        <div key={k} className={`min-h-28 p-4 ${k === 'Manage closely' ? 'bg-slate-200' : 'bg-white'}`}>
           <div className="text-sm font-medium text-navy-950">{k}</div>
           <div className="mt-0.5 font-mono text-[11px] text-slate-500">{HINT[k]}</div>
           <div className="mt-2 text-sm text-slate-600">{rows.filter((r) => quad(r.interest, r.power) === k).map((r) => r.name || '(unnamed)').join(', ') || '-'}</div>
