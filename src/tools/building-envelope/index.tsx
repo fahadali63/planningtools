@@ -11,6 +11,7 @@ import { toSqft, sqftToLdaMarla, type AreaUnit } from '../../calc/units';
 import { RULES } from '../../data/library';
 import { citeRule } from '../../data/types';
 import { fmt, num } from '../../lib/format';
+import { Chip } from '../../components/ui';
 import { PlotPlan } from '../../components/PlotPlan';
 
 const LAND_USES = [
@@ -69,6 +70,9 @@ export default function BuildingEnvelope() {
       id="building-envelope" onReset={reset}
       intro="Check how much you can build on a plot: height, FAR, ground coverage, setbacks and storeys. Values come only from the LDA Building and Zoning Regulations in your library; the rule that applied is shown."
       inputs={<>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Common plot sizes">
+          {[5, 7, 10, 20, 40].map((m) => <Chip key={m} active={s.unit === 'marla' && num(s.size) === m} onClick={() => set({ ...s, size: String(m), unit: 'marla' })}>{m >= 20 ? `${m / 20} kanal` : `${m} marla`}</Chip>)}
+        </div>
         <FieldGroup title="Plot">
           <NumberField label="Plot size" value={s.size} onChange={(x) => set({ ...s, size: x })} />
           <SelectField label="Unit" value={s.unit} onChange={(u) => set({ ...s, unit: u })} options={[{ value: 'marla', label: 'Marla' }, { value: 'kanal', label: 'Kanal' }, { value: 'sqft', label: 'Sq ft' }, { value: 'sqyd', label: 'Sq yd' }, { value: 'sqm', label: 'Sq m' }, { value: 'acre', label: 'Acre' }]} />
@@ -97,15 +101,15 @@ export default function BuildingEnvelope() {
           ]}
         >
           {env && found && num(s.frontage) > 0 && typeof v?.rear_ft !== 'undefined' && (
-            <figure className="rounded-xl bg-slate-50 px-4 pb-2 pt-4">
-              <PlotPlan theme="light" className="mx-auto h-auto w-full max-w-[420px]"
+            <figure className="rounded-[20px] bg-slate-100 px-3 pb-4 pt-5 sm:px-5">
+              <PlotPlan theme="light" className="h-auto w-full"
                 width={num(s.frontage)} depth={sqft / num(s.frontage)} road={num(s.road)}
                 front={typeof v?.building_line_ft === 'number' ? v.building_line_ft : 0} rear={v?.rear_ft ?? 0}
                 sideLeft={v?.side_note?.includes('both') ? v?.side_ft ?? 0 : 0} sideRight={v?.side_ft ?? 0}
                 coveragePct={typeof v?.max_coverage_pct === 'number' ? v.max_coverage_pct : null}
                 setbackRef={env.setbackRule ? `§ ${env.setbackRule.clause} · p ${env.setbackRule.page}` : undefined}
                 coverageRef={env.envelopeRule ? `§ ${env.envelopeRule.clause} · p ${env.envelopeRule.page}` : undefined} />
-              <figcaption className="mt-1 text-center text-xs text-slate-500">Setback footprint for a {fmt(num(s.frontage), 1)} ft frontage. Hatched area is where the building may stand on the ground floor.</figcaption>
+              <figcaption className="mt-1 text-center text-xs text-slate-500">Setback footprint for a {fmt(num(s.frontage), 1)} ft frontage. The coral area is where the building may stand on the ground floor.</figcaption>
             </figure>
           )}
           {env && env.related.length > 0 && (

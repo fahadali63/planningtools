@@ -1,9 +1,8 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { ToolPage, FieldGroup } from '../../components/ToolPage';
 import { CellInput, NumberField, Segmented, validateNumber } from '../../components/InputField';
-import { ResultCard, ResultSummary, type ResultItem } from '../../components/ResultCard';
+import { ResultCard, type ResultItem } from '../../components/ResultCard';
 import { PlotShape } from '../../components/PlotShape';
-import { usePhone } from '../../lib/usePhone';
 import { formulaSource } from '../../components/SourceBadge';
 import { usePersisted } from '../../lib/storage';
 import { useSettings } from '../../store/settings';
@@ -17,7 +16,6 @@ const INIT = { mode: 'rect' as Mode, unit: 'ft' as 'ft' | 'm', length: '60', wid
 export default function PlotArea() {
   const marla = useSettings((s) => s.marlaSqft);
   const [s, set, reset] = usePersisted('plot-area', INIT);
-  const phone = usePhone();
   const k = s.unit === 'm' ? 1 / 0.3048 : 1; // input length -> ft
 
   let areaFt2: number | null = null;
@@ -64,7 +62,6 @@ export default function PlotArea() {
     else shape = s.pts.map(([x, y]) => ({ x: num(x), y: num(y) }));
   }
   const marlaText = areaFt2 === null ? undefined : `${fmt(fromSqft(areaFt2, 'marla', marla), 2)} marla`;
-  const short = s.mode === 'rect' ? 'A = L x W' : s.mode === 'quad' ? "Heron's formula, two triangles" : 'shoelace formula';
   const unitToggle = <Segmented label="Input length unit" value={s.unit} onChange={(u) => set({ ...s, unit: u })} options={[{ value: 'ft', label: 'Feet' }, { value: 'm', label: 'Metres' }]} className="w-44" />;
   return (
     <ToolPage
@@ -98,9 +95,7 @@ export default function PlotArea() {
         )}
         <div className="flex items-center justify-between gap-3"><span className="text-[13px] text-navy-900">Unit</span>{unitToggle}</div>
       </>}
-      summary={phone ? <ResultSummary results={results} unit={s.unit} error={error} /> : undefined}
       result={<ResultCard title="Plot area" fileName="fpro-plot-area" error={error}
-        phone={phone ? { unit: s.unit, onReset: reset, note: `Standard formula: ${short} · Marla = ${marla} sq ft` } : undefined}
         inputs={s.mode === 'rect' ? [{ label: 'Length', value: `${s.length} ${L}` }, { label: 'Width', value: `${s.width} ${L}` }] : s.mode === 'quad' ? [{ label: 'AB, BC, CD, DA', value: `${s.ab}, ${s.bc}, ${s.cd}, ${s.da} ${L}` }, { label: 'Diagonal AC', value: `${s.ac} ${L}` }] : s.pts.map((p, i) => ({ label: `Corner ${i + 1}`, value: `(${p[0]}, ${p[1]}) ${L}` }))}
         results={results} method={method} formula={formula}
         sources={[formulaSource(method)]}

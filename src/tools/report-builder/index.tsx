@@ -3,6 +3,9 @@ import { ToolPage } from '../../components/ToolPage';
 import { SelectField, TextField } from '../../components/InputField';
 import { download } from '../../components/FileDrop';
 import { usePersisted } from '../../lib/storage';
+import { useState } from 'react';
+import { readClips, writeClips, type Clip } from '../../lib/report';
+import { Pill } from '../../components/ui';
 
 interface Sec { h: string; body: string }
 const s = (h: string, hint = '') => ({ h, body: hint });
@@ -40,6 +43,10 @@ export default function ReportBuilder() {
 <h2>Contents</h2><ol>${st.secs.map((x) => `<li>${esc(x.h)}</li>`).join('')}</ol>
 ${st.secs.map((x, i) => `<h2>${i + 1}. ${esc(x.h)}</h2>${x.body.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}`).join('\n')}
 <p class="meta" style="margin-top:24pt">Advisory. Planning-level estimate. Confirm with the relevant authority.</p></body></html>`;
+  const [clips, setClips] = useState<Clip[]>(readClips);
+  const [into, setInto] = useState<Record<string, string>>({});
+  const drop = (id: string) => { const c = clips.filter((x) => x.id !== id); setClips(c); writeClips(c); };
+  const insert = (c: Clip) => { const i = Number(into[c.id] ?? 0); const b = st.secs[i]?.body.trim(); upd(i, { body: b ? `${b}\n\n${c.text}` : c.text }); drop(c.id); };
   const btn = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100';
   return (
     <ToolPage id="report-builder" onReset={reset}
@@ -59,8 +66,20 @@ ${st.secs.map((x, i) => `<h2>${i + 1}. ${esc(x.h)}</h2>${x.body.split(/\n{2,}/).
         <p className="font-mono text-xs text-slate-500">{st.secs.length} sections · {words} words</p>
       </>}
       result={<div className="space-y-3">
+        {clips.length > 0 && (
+          <section className="no-print rounded-[28px] bg-slate-100 p-5 sm:p-6">
+            <p className="eyebrow text-coral-text">From your tools</p><h2 className="head-3 mb-4 mt-1.5">Results waiting to go in</h2>
+            <ul className="space-y-2">{clips.map((c) => (
+              <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-[18px] bg-white p-3">
+                <span className="mr-auto min-w-0"><span className="block text-[15px] font-semibold">{c.title}</span><span className="font-mono text-xs text-slate-600">{c.date}</span></span>
+                <select aria-label={`Section for ${c.title}`} value={into[c.id] ?? '0'} onChange={(e) => setInto({ ...into, [c.id]: e.target.value })} className="h-10 max-w-[220px] rounded-full bg-slate-100 px-3 text-sm">{st.secs.map((x, i) => <option key={i} value={i}>{i + 1}. {x.h}</option>)}</select>
+                <Pill small onClick={() => insert(c)} disabled={!st.secs.length}>Insert</Pill>
+                <button type="button" aria-label={`Remove ${c.title}`} onClick={() => drop(c.id)} className="grid h-10 w-10 place-items-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-bad"><Trash2 size={16} strokeWidth={1.75} /></button>
+              </li>))}</ul>
+          </section>
+        )}
         {st.secs.map((x, i) => (
-          <section key={i} className="rounded-2xl border border-white bg-white p-4">
+          <section key={i} className="rounded-2xl border border-slate-200 bg-white p-4">
             <div className="mb-2 flex items-center gap-2">
               <span className="w-6 font-mono text-xs text-slate-400">{i + 1}</span>
               <input aria-label="Section heading" value={x.h} onChange={(e) => upd(i, { h: e.target.value })} className="h-9 min-w-0 flex-1 rounded-md border border-transparent px-2 font-medium text-navy-950 hover:border-navy-950/[0.1] focus:border-navy-950/30" />

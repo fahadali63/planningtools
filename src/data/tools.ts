@@ -1,5 +1,5 @@
 ﻿import type { LucideIcon } from 'lucide-react';
-import {
+import { Satellite, DatabaseZap,
   Search, Calculator, Target, Ruler, Shapes, Building2, PieChart, LayoutGrid, TrendingUp, Home, Users, Wallet,
   School, Droplets, CloudRain, Umbrella, Waves, Container, TrafficCone, Gauge, ClipboardList, Footprints, Route,
   ParkingCircle, Car, Package, Banknote, Mountain, ArrowLeftRight, LineChart, CalendarClock, GanttChartSquare, Compass,
@@ -9,7 +9,7 @@ import {
   Recycle, GitCompare, FileInput, MapPinned, Crosshair, Layers, SearchCheck, Frame, Palette, TerminalSquare, Grid3x3,
   Box, Columns3, Sun, Eye, SquareParking, Expand, Trees, TreeDeciduous, Thermometer, Wind, SunMedium, Factory, Tent,
   Bus, Handshake, Filter, BarChart3, BookOpen, Languages, Lightbulb, History, Building, DoorOpen, Navigation, Droplet,
-  TriangleAlert, FileText,
+  TriangleAlert, FileText, MapPinHouse,
 } from 'lucide-react';
 
 export interface ToolDef {
@@ -20,6 +20,10 @@ export interface ToolDef {
   stage: string;
   icon: LucideIcon;
   keywords: string;
+  /** A tool with its own page outside the React app (maps). It has no folder in src/tools. */
+  href?: string;
+  /** Needs the internet for maps or satellite images. Every other tool works offline. */
+  online?: boolean;
 }
 
 export interface Stage {
@@ -169,9 +173,16 @@ export const TOOLS: ToolDef[] = [
   { id: 'stakeholders', n: 41, name: 'Stakeholders & Meetings', short: 'Power-interest grid and action log', stage: 'manage', icon: UsersRound, keywords: 'stakeholder meetings power interest mendelow minutes' },
   { id: 'doc-register', n: 42, name: 'Document & Drawing Register', short: 'Sheets, revisions, issues', stage: 'manage', icon: FileStack, keywords: 'drawing register document revision transmittal' },
   { id: 'notices', n: 22, name: 'Notifications Tracker', short: 'Gazettes and objection deadlines', stage: 'manage', icon: Bell, keywords: 'notification gazette notice objection deadline' },
+
+  { id: 'map-maker', n: 105, name: 'GeoTIFF Map Maker', short: 'Print-ready maps from GeoTIFF, shapefile, KML', stage: 'gis', icon: Layers, href: '/map-maker/', keywords: 'geotiff tif tiff raster shapefile shp zip kml geojson map sheet layout grid legend north arrow scale bar export pdf png' },
+  { id: 'housing-map', n: 106, name: 'Housing Map', short: 'Lahore societies on a map: price, plot size, nearby', stage: 'population', icon: MapPinHouse, href: '/housing-map/', online: true, keywords: 'housing map lahore society scheme buy rent plot house flat portion budget price school hospital nearby metro find home ghar' },
+  { id: 'lulc-generator', n: 107, name: 'LULC Generator', short: 'Automatic land use and land cover map from satellite images', stage: 'gis', icon: Satellite, online: true, keywords: 'lulc land use land cover classification satellite sentinel automatic map change detection ndvi built up urban growth worldcover random forest zameen istemal' },
+  { id: 'data-extractor', n: 108, name: 'Map Data Extractor', short: 'Roads, buildings, land use, contours and images for any area', stage: 'gis', icon: DatabaseZap, online: true, keywords: 'data extractor download osm openstreetmap roads buildings contours dem elevation slope hillshade ndvi satellite shapefile geojson kml geotiff base map study area' },
 ];
 
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);
+/** Address of a tool: its own page for the map tools, /tools/<id> for the rest. */
+export const toolPath = (t: ToolDef) => t.href ?? `/tools/${t.id}`;
 export const toolsByStage = (stage: string) => TOOLS.filter((t) => t.stage === stage);
 export const stageById = (id: string) => STAGES.find((s) => s.id === id)!;
 

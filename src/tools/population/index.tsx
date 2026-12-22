@@ -60,7 +60,7 @@ export default function Population() {
       >
         {res && (<>
           <div className="h-72"><Line data={{ datasets: [
-            { label: 'Census', data: pts, showLine: false, pointRadius: 5, backgroundColor: '#1c1c1e', borderColor: '#1c1c1e' },
+            { label: 'Census', data: pts, showLine: false, pointRadius: 5, backgroundColor: '#0f0f11', borderColor: '#0f0f11' },
             ...(['arithmetic', 'geometric', 'exponential', 'logistic'] as const).map((m, i) => ({ label: m[0].toUpperCase() + m.slice(1), data: res!.rows.filter((r) => r[m] !== null).map((r) => ({ x: r.year, y: r[m] as number })), borderColor: PALETTE[i + 1], backgroundColor: PALETTE[i + 1], borderDash: [[], [], [6, 4], [2, 3]][i], pointRadius: 2, tension: 0.2 })),
           ] }} options={{ parsing: false, scales: { x: { type: 'linear', title: { display: true, text: 'Year' }, ticks: { callback: (v) => String(v) } }, y: { title: { display: true, text: 'Population (people)' } } } }} /></div>
           <div className="overflow-x-auto"><table className="w-full text-sm">

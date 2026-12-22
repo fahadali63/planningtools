@@ -3,7 +3,7 @@ import { formulaSource } from '../../components/SourceBadge';
 import { Figure, lbl, lblInk } from '../../components/Drawing';
 import { fmt, fmtRs } from '../../lib/format';
 
-const C = ['#1c1c1e', '#96969c', '#66666b'];
+const C = ['#0f0f11', '#f25c54', '#5c5f66'];
 export default makeCalc({
   id: 'jv-split', title: 'Joint venture / SPV split',
   intro: 'Split a joint-venture project between the landowner, the planner/developer and the investor. Each party is credited with what it brings (land value, development work, cash); profit is shared in proportion, or by an agreed fixed share. Follows the SPV structure in your parking-plaza project brief.',

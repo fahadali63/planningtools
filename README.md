@@ -1,6 +1,6 @@
-# FPro Planning Toolkit
+# FPro Tools
 
-Offline calculators for urban, regional and rural planning in Pakistan. 32 tools, 190 cited rules and standards from the `library` folder.
+Planning tools for urban, regional and rural planners in Pakistan: 108 tools in 12 stages, with 190 cited rules and standards from the `library` folder.
 
 ## Run it
 
@@ -9,26 +9,43 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. After `npm install` no internet is needed.
+Then open http://localhost:5173.
 
+- `/` is the website that explains FPro. `/app` is the app.
 - `npm test` runs the unit tests.
 - `npm run build` checks types and builds a production copy in `dist/`.
 
-See `docs/library-report.md` for what was read from each PDF and `docs/formulas.md` for every formula.
+## What is inside
 
-Advisory. Planning-level estimate. Confirm with the relevant authority.
+- **105 tools** that work offline once the page has loaded.
+- **Housing Map**: every housing society in Lahore with rents, prices, approval status and what is nearby.
+- **LULC Generator**: pick an area and get a land use and land cover map from satellite images, with class areas and change between two years.
+- **Map Data Extractor**: roads, buildings, land use, heights, contours, satellite images and more for any area, as shapefile, GeoJSON, KML, CSV or GeoTIFF.
+- **GeoTIFF Map Maker**: turns GeoTIFFs and shapefiles into print-ready map sheets.
+- Search in English or Roman Urdu with Ctrl+K, for example "how tall can I build on 10 marla" or "kitne ghar chahiye".
 
-## New in this version
+Your files are read in your browser and never uploaded. The online tools ask public map services for the area you pick.
 
-- 104 tools covering the PlanKit 98-tool catalogue (see `docs/catalogue.md`), with drawings computed from each tool's values.
-- Suggestions page (sidebar > Suggestions).
-- Ask in your own words: press Ctrl+K and type a question in English or Roman Urdu, e.g. "how tall can I build on 10 marla", "kitne ghar chahiye", "barish ka pani khara hota hai".
+## Put it online
+
+The same repository works on Netlify and on Vercel. Both read their settings from `netlify.toml` and `vercel.json`. No keys or database are needed. Two small server functions come with it:
+
+| Address | What it does |
+|---|---|
+| `/api/land` | Reads the part of the ESA WorldCover map that the LULC Generator needs |
+| `/mcp` | Lets an AI assistant search the Housing Map data |
+
+The version before this redesign is kept on the `old` branch.
 
 ## Optional: meaning search (on-device AI)
 
-The phrase search works out of the box. For smarter matching by meaning, install a small language model once:
+The phrase search works out of the box. For matching by meaning, run `npm run setup:ai` once. It downloads about 23 MB from huggingface.co into `public/models` and copies the WebAssembly runtime into `public/ort`. The model then runs in the browser without internet. Delete `public/models` to turn it off.
 
-1. Run `npm run setup:ai`. This needs internet once and downloads about 23 MB from huggingface.co into `public/models`. It also copies the WebAssembly runtime into `public/ort`.
-2. Restart `npm run dev`. The search box shows "meaning search on".
+## Documents
 
-The model then runs inside the browser, with no internet, no API key and no server. Delete `public/models` to turn it off.
+- `docs/library-report.md`: what was read from each PDF
+- `docs/formulas.md`: every formula
+- `docs/catalogue.md`: how the PlanKit catalogue maps to FPro tools
+- `docs/data-sources.md`: online data, licences and credits
+
+Advisory. Planning-level estimate. Confirm with the relevant authority.

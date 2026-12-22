@@ -55,7 +55,7 @@ export default function StreetSection() {
           <div className="text-xs text-slate-500">Elements, left to right</div>
           {s.els.map((e, i) => (
             <div key={i} className="flex items-center gap-1.5">
-              <select aria-label="Element" value={e.kind} onChange={(ev) => upd(i, { kind: ev.target.value as Kind })} className="h-9 min-w-0 flex-1 rounded-md border border-navy-950/[0.1] bg-white px-2 text-sm">
+              <select aria-label="Element" value={e.kind} onChange={(ev) => upd(i, { kind: ev.target.value as Kind })} className="h-9 min-w-0 flex-1 rounded-[10px] border border-transparent bg-slate-100 px-2.5 focus:border-navy-950 focus:bg-white text-sm">
                 {KINDS.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
               </select>
               <div className="w-16 shrink-0"><CellInput ariaLabel="Width ft" value={e.w} onChange={(v) => upd(i, { w: v })} /></div>
@@ -79,7 +79,7 @@ export default function StreetSection() {
           <rect x={padX + row * k + 4} y={ground - 120} width={Math.max(0, W - padX - row * k - 8)} height={120} fill={FAINT} />
           {parts.map((p) => {
             const y = level(p.kind);
-            const fill = p.kind === 'lane' || p.kind === 'service' ? '#e4e4e6' : p.kind === 'parking' ? '#f3f3f4' : p.kind === 'verge' || p.kind === 'median' ? 'rgba(47,125,79,0.12)' : p.kind === 'cycle' ? 'rgba(61,95,145,0.14)' : p.kind === 'drain' ? '#dcdce0' : 'rgba(110,110,118,0.22)';
+            const fill = p.kind === 'lane' || p.kind === 'service' ? '#e4e4e6' : p.kind === 'parking' ? '#f3f3f4' : p.kind === 'verge' || p.kind === 'median' ? 'rgba(47,125,79,0.12)' : p.kind === 'cycle' ? 'rgba(61,95,145,0.14)' : p.kind === 'drain' ? '#dcdce0' : 'rgba(242,92,84,0.22)';
             return (
               <g key={p.i}>
                 <rect x={p.x} y={y} width={p.w} height={ground + 14 - y} fill={fill} stroke={INK} strokeWidth={0.75} />
@@ -95,7 +95,7 @@ export default function StreetSection() {
           })}
           <line x1={0} y1={ground + 14} x2={W} y2={ground + 14} stroke={INK} />
           <text x={W - padX} y={H - 8} textAnchor="end" style={lbl}>dimensions in ft · {lanes} traffic lanes · drawn to scale</text>
-          {!fpOk && <text x={padX} y={H - 8} style={{ ...lbl, fill: '#b3261e' }}>footpaths below library minimum</text>}
+          {!fpOk && <text x={padX} y={H - 8} style={{ ...lbl, fill: '#c8323a' }}>footpaths below library minimum</text>}
           {fpOk && row >= 60 && <text x={padX} y={H - 8} style={{ ...lbl, fill: GOOD }}>footpaths meet library minimum</text>}
         </Figure>
         <ResultCard title="Street section" fileName="fpro-street-section" error={err}

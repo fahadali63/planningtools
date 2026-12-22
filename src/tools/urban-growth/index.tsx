@@ -36,8 +36,8 @@ export default function UrbanGrowth() {
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const id = y * N + x;
       if (g.water[id]) { ctx.fillStyle = '#7fa6d6'; ctx.fillRect(x * k, y * k, k, k); }
-      else if (g.built[id]) { ctx.fillStyle = '#96969c'; ctx.fillRect(x * k, y * k, k, k); }
-      if (g.road[id]) { ctx.fillStyle = 'rgba(28,28,30,0.75)'; ctx.fillRect(x * k + k * 0.35, y * k + k * 0.35, k * 0.3, k * 0.3); }
+      else if (g.built[id]) { ctx.fillStyle = '#f25c54'; ctx.fillRect(x * k, y * k, k, k); }
+      if (g.road[id]) { ctx.fillStyle = 'rgba(15,15,17,0.75)'; ctx.fillRect(x * k + k * 0.35, y * k + k * 0.35, k * 0.3, k * 0.3); }
     }
   });
 
@@ -61,7 +61,7 @@ export default function UrbanGrowth() {
       result={<>
         <SimBar running={running && g.year < years} onToggle={() => setRunning(!running)} onReset={() => { sim.current = growthWorld(N, num(s.seed)); r.current = rng(11); rerender(); }} speed={speed} setSpeed={setSpeed} status={`year ${g.year} of ${years}`} />
         <div className="mb-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <figure className="rounded-2xl border border-white bg-white p-5">
+          <figure className="rounded-2xl border border-slate-200 bg-white p-5">
             <figcaption className="mb-3 text-sm font-medium text-navy-950">Built-up area <span className="ml-2 font-mono text-[11px] font-normal text-slate-500">grey = built · blue = river · dots = roads</span></figcaption>
             <canvas ref={ref} width={560} height={560} className="h-auto w-full" role="img" aria-label={`Urban growth map at year ${g.year}`} />
           </figure>

@@ -25,7 +25,7 @@ export default makeRegister({
     const secs = Object.entries(rows.reduce<Record<string, number>>((a, x) => { a[x.section] = (a[x.section] ?? 0) + n(x.qty) * n(x.rate); return a; }, {}));
     const total = secs.reduce((s, [, v]) => s + v, 0);
     return (
-      <div className="rounded-2xl border border-white bg-white p-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="flex items-baseline justify-between"><span className="text-sm font-medium text-navy-950">Abstract of cost</span><span className="num font-display text-2xl text-navy-950">{fmtRs(total)}</span></div>
         <div className="mt-3 grid gap-x-6 text-sm sm:grid-cols-2">
           {secs.map(([k, v]) => <div key={k} className="flex justify-between border-t border-navy-950/[0.06] py-1.5"><span className="text-slate-600">{k}</span><span className="num">{fmtRs(v)}</span></div>)}

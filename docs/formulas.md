@@ -127,3 +127,15 @@ Each tool page also shows its own formula, method and sources. Code: `src/calc/g
 ## Plot drawing (four sides + one diagonal)
 
 Standard formula: law of cosines. Corners B and D are placed from their distances to A and C along diagonal AC, only to draw the plot. The area still comes from Heron's formula. Code: `quadCorners` in `src/calc/plot.ts`.
+
+## Land cover and terrain (LULC Generator, Map Data Extractor)
+
+| Item | Method | Formula | Variables |
+|---|---|---|---|
+| NDVI | Rouse 1974 | `(B08 - B04) / (B08 + B04)` | near infrared, red |
+| NDBI | Zha 2003 | `(B11 - B08) / (B11 + B08)` | short-wave infrared, near infrared |
+| MNDWI | Xu 2006 | `(B03 - B11) / (B03 + B11)` | green, short-wave infrared |
+| Land cover | Random forest, Breiman 2001 | majority vote of 30 trees | 6 bands, 3 indices and neighbourhood means |
+| Kappa | Cohen 1960 | `(po - pe) / (1 - pe)` | observed and chance agreement |
+| Slope | Horn 1981 | `atan(sqrt((dz/dx)^2 + (dz/dy)^2))` | 3 x 3 window of heights |
+

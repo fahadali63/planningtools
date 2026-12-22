@@ -132,7 +132,7 @@ export default function GisScripts() {
       </>}
       result={<div className="space-y-4">
         {items.map((it) => (
-          <section key={it.f} className="rounded-2xl border border-white bg-white">
+          <section key={it.f} className="rounded-2xl border border-slate-200 bg-white">
             <div className="flex flex-wrap items-center gap-3 border-b border-navy-950/[0.08] px-5 py-4">
               <div><div className="text-sm font-medium text-navy-950">{it.n}</div><div className="mt-0.5 text-sm text-slate-600">{it.d}</div></div>
               <button type="button" onClick={() => download(it.f, it.body)} className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg bg-navy-950 px-3 text-sm text-paper"><Download size={15} strokeWidth={1.5} /> {it.f}</button>

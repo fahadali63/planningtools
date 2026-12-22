@@ -39,7 +39,7 @@ export default makeCalc({
       ],
       figure: (
         <Figure title="Built-up area and SDZ" note="circles drawn with equal-area scaling" w={W} h={H2} label="Concentric circles: existing built-up area and site development zone">
-          <circle cx={cx} cy={cy} r={R1} fill="rgba(110,110,118,0.18)" stroke={MUSTARD} strokeDasharray="5 4" />
+          <circle cx={cx} cy={cy} r={R1} fill="rgba(242,92,84,0.18)" stroke={MUSTARD} strokeDasharray="5 4" />
           <circle cx={cx} cy={cy} r={R0} fill="url(#fp-hatch-ink)" stroke={INK} />
           <text x={cx} y={cy + 4} textAnchor="middle" style={lblInk}>EBA {fmt(v.eba, 0)} ac</text>
           <text x={cx} y={cy - R1 - 8} textAnchor="middle" style={lbl}>SDZ {fmt(sdz, 0)} ac</text>

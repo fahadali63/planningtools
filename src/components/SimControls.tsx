@@ -28,7 +28,7 @@ export function SimBar({ running, onToggle, onReset, speed, setSpeed, status }: 
       </button>
       <button type="button" onClick={onReset} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100"><RotateCcw size={15} strokeWidth={1.5} /> Restart</button>
       <label className="ml-2 flex items-center gap-2 text-xs text-slate-500">Speed
-        <input type="range" min={1} max={10} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="accent-[#96969c]" aria-label="Simulation speed" />
+        <input type="range" min={1} max={10} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="accent-[#f25c54]" aria-label="Simulation speed" />
       </label>
       <span className="ml-auto font-mono text-xs text-slate-500">{status}</span>
     </div>

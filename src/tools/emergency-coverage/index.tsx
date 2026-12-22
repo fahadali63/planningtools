@@ -40,7 +40,7 @@ export default makeCalc({
       ],
       figure: (
         <Figure title="Station catchments" note="hexagons tile without gaps inside each reach circle" w={W} h={H} label="Hexagonal coverage of fire stations">
-          {centres.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={r * k} fill="none" stroke={FAINT} strokeDasharray="3 3" /><polygon points={hex(x, y)} fill="rgba(110,110,118,0.14)" stroke={INK} strokeWidth={0.75} /><rect x={x - 5} y={y - 5} width={10} height={10} fill={MUSTARD} stroke={INK} /></g>)}
+          {centres.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={r * k} fill="none" stroke={FAINT} strokeDasharray="3 3" /><polygon points={hex(x, y)} fill="rgba(242,92,84,0.14)" stroke={INK} strokeWidth={0.75} /><rect x={x - 5} y={y - 5} width={10} height={10} fill={MUSTARD} stroke={INK} /></g>)}
           <line x1={160} y1={130} x2={160 + r * k} y2={130} stroke={INK} /><text x={160 + (r * k) / 2} y={124} textAnchor="middle" style={lblInk}>{fmt(r, 1)} km</text>
           <g transform="translate(430,60)"><text style={lblInk}>{v.target} min target</text><text y={18} style={lbl}>{fmt(travel, 1)} min driving at {v.speed} km/h</text><text y={36} style={lbl}>{needArea} stations for {fmt(v.area, 0)} km²</text><text y={54} style={lbl}>{needPop} stations by population</text><text y={72} style={lbl}>existing {v.have}</text></g>
         </Figure>

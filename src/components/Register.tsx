@@ -35,13 +35,13 @@ export function RegisterTable({ columns, rows, setRows, fileName, title, statusK
   const tone = (s: string) => (goodStatuses.includes(s) ? 'text-good' : badStatuses.includes(s) ? 'text-bad' : 'text-slate-600');
 
   return (
-    <section className="rounded-2xl border border-white bg-white">
+    <section className="rounded-2xl border border-slate-200 bg-white">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-navy-950/[0.08] px-5 py-4">
-        <h2 className="text-sm font-medium text-navy-950">{title}</h2>
+        <h2 className="head-3">{title}</h2>
         <span className="font-mono text-xs text-slate-500">{rows.length} rows</span>
-        {counts.map(([k, n]) => <span key={k} className={`font-mono text-xs ${tone(k)}`}>{k} {n}</span>)}
+        {counts.map(([k, n]) => <span key={k} className={`inline-flex h-7 items-center gap-1.5 rounded-full bg-slate-100 px-3 text-xs font-semibold ${tone(k)}`}>{k} <span className="num font-mono font-normal">{n}</span></span>)}
         {sums.map((s) => <span key={s.label} className="font-mono text-xs text-navy-950">{s.label} {fmt(s.v, 0)}</span>)}
-        <div className="ml-auto"><ExportBar fileName={fileName} getText={text} getSheets={sheet} /></div>
+        <div className="ml-auto"><ExportBar title={title} fileName={fileName} getText={text} getSheets={sheet} /></div>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-sm">
@@ -58,13 +58,13 @@ export function RegisterTable({ columns, rows, setRows, fileName, title, statusK
                 {columns.map((c) => (
                   <td key={c.key} className="px-2 py-1.5">
                     {c.type === 'select' ? (
-                      <select aria-label={c.label} value={r[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} className={`h-9 w-full rounded-md border border-navy-950/[0.1] bg-white px-2 text-sm ${c.key === statusKey ? tone(r[c.key]) : ''}`}>
+                      <select aria-label={c.label} value={r[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} className={`h-9 w-full rounded-[10px] border border-transparent bg-slate-100 px-2.5 focus:border-navy-950 focus:bg-white text-sm ${c.key === statusKey ? tone(r[c.key]) : ''}`}>
                         {c.options?.map((o) => <option key={o}>{o}</option>)}
                       </select>
                     ) : c.type === 'long' ? (
-                      <textarea aria-label={c.label} value={r[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} rows={2} className="w-full rounded-md border border-navy-950/[0.1] px-2 py-1.5 text-sm" />
+                      <textarea aria-label={c.label} value={r[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} rows={2} className="w-full rounded-[10px] border border-transparent bg-slate-100 px-2.5 focus:border-navy-950 focus:bg-white py-1.5 text-sm" />
                     ) : (
-                      <input aria-label={c.label} type={c.type === 'number' ? 'number' : c.type === 'date' ? 'date' : 'text'} value={r[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} className={`h-9 w-full rounded-md border border-navy-950/[0.1] px-2 text-sm ${c.type === 'number' ? 'num text-right' : ''}`} />
+                      <input aria-label={c.label} type={c.type === 'number' ? 'number' : c.type === 'date' ? 'date' : 'text'} value={r[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} className={`h-9 w-full rounded-[10px] border border-transparent bg-slate-100 px-2.5 focus:border-navy-950 focus:bg-white text-sm ${c.type === 'number' ? 'num text-right' : ''}`} />
                     )}
                   </td>
                 ))}

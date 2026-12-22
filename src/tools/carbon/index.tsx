@@ -3,7 +3,7 @@ import { formulaSource, typicalSource } from '../../components/SourceBadge';
 import { Figure, lbl, lblInk } from '../../components/Drawing';
 import { fmt } from '../../lib/format';
 
-const C = ['#1c1c1e', '#96969c', '#66666b', '#b8b8bd', '#3f3f43', '#ababb0'];
+const C = ['#0f0f11', '#f25c54', '#5c5f66', '#b8b8bd', '#3f3f43', '#ababb0'];
 export default makeCalc({
   id: 'carbon', title: 'Embodied carbon',
   intro: 'Estimate the embodied carbon of a plan or building from its main materials. Take quantities from the Material Quantity Estimator or the BOQ; the result shows which material dominates and the carbon per square foot built.',

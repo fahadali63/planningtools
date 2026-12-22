@@ -69,7 +69,7 @@ export default function TrafficCount() {
       >
         {ph && (
           <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-            <div className="h-60"><Bar data={{ labels: rows.map((r) => r.time), datasets: [{ label: 'Vehicles per 15 min', data: rows.map((r) => r.counts.reduce((x, y) => x + y, 0)), backgroundColor: rows.map((_, i) => (i >= ph!.startIndex && i < ph!.startIndex + 4 ? '#1c1c1e' : '#b8b8bd')) }] }} options={{ plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'vehicles / 15 min' } } } }} /></div>
+            <div className="h-60"><Bar data={{ labels: rows.map((r) => r.time), datasets: [{ label: 'Vehicles per 15 min', data: rows.map((r) => r.counts.reduce((x, y) => x + y, 0)), backgroundColor: rows.map((_, i) => (i >= ph!.startIndex && i < ph!.startIndex + 4 ? '#0f0f11' : '#b8b8bd')) }] }} options={{ plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'vehicles / 15 min' } } } }} /></div>
             <div className="h-60"><Doughnut data={{ labels: CLASSES.slice(0, ncls).concat(Array(Math.max(0, ncls - CLASSES.length)).fill('Other')), datasets: [{ data: comp, backgroundColor: PALETTE }] }} options={{ plugins: { legend: { position: 'bottom' }, title: { display: true, text: `Peak hour mix (${fmt(ph.phv, 0)} veh)` } } }} /></div>
           </div>
         )}

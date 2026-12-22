@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --ignore-scripts",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/mcp.js": { "includeFiles": "public/housing-map/data/**" } },
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/((?!api/|assets/|housing-map/|map-maker/|brand/|models/|ort/).*)", "destination": "/index.html" }
+  ]
+}

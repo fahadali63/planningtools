@@ -12,7 +12,7 @@ export interface VehicleClass {
 
 /** Typical IDM parameters (m, m/s, m/s², s). Editable in the UI; not regulations. */
 export const DEFAULT_CLASSES: VehicleClass[] = [
-  { id: 'motorcycle', label: 'Motorcycle', length: 2.0, width: 0.8, v0: 13.9, a: 2.0, b: 3.0, T: 0.9, s0: 1.0, pcu: 0.75, color: '#2f7d4f' },
+  { id: 'motorcycle', label: 'Motorcycle', length: 2.0, width: 0.8, v0: 13.9, a: 2.0, b: 3.0, T: 0.9, s0: 1.0, pcu: 0.75, color: '#23a26d' },
   { id: 'car', label: 'Car', length: 4.5, width: 1.8, v0: 13.9, a: 1.5, b: 2.5, T: 1.4, s0: 2.0, pcu: 1.0, color: '#0b0b0c' },
   { id: 'rickshaw', label: 'Rickshaw', length: 3.0, width: 1.3, v0: 9.7, a: 1.0, b: 2.0, T: 1.4, s0: 1.5, pcu: 1.2, color: '#f2b92b' },
   { id: 'bus', label: 'Bus', length: 11.0, width: 2.5, v0: 11.1, a: 0.8, b: 2.0, T: 1.8, s0: 3.0, pcu: 3.0, color: '#a50e27' },

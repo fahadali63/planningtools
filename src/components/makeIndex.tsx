@@ -27,7 +27,7 @@ export interface IndexConfig {
   weightSource?: string;
 }
 
-const C = ['#1c1c1e', '#96969c', '#66666b', '#b8b8bd', '#3f3f43', '#dcdce0', '#ababb0', '#7c7c82'];
+const C = ['#0f0f11', '#f25c54', '#5c5f66', '#b8b8bd', '#3f3f43', '#dcdce0', '#ababb0', '#7c7c82'];
 
 export function computeIndex(criteria: Criterion[], items: Item[], scale?: [number, number]) {
   const w = criteria.map((c) => Math.max(0, Number(c.weight) || 0));
@@ -63,7 +63,7 @@ export function makeIndex(cfg: IndexConfig) {
       <ToolPage id={cfg.id} onReset={reset} wide intro={cfg.intro} inputs={null}
         result={
           <div className="space-y-6">
-            <section className="rounded-2xl border border-white bg-white">
+            <section className="rounded-2xl border border-slate-200 bg-white">
               <div className="border-b border-navy-950/[0.08] px-5 py-4 text-sm font-medium text-navy-950">Criteria, weights and values</div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-sm">
@@ -72,7 +72,7 @@ export function makeIndex(cfg: IndexConfig) {
                       <th className="px-3 py-2 font-normal">{cfg.itemLabel}</th>
                       {criteria.map((c, j) => (
                         <th key={j} className="min-w-[140px] px-2 py-2 font-normal">
-                          <input aria-label="Criterion name" value={c.name} onChange={(e) => setC(j, { name: e.target.value })} className="mb-1 h-8 w-full rounded-md border border-navy-950/[0.1] px-2 text-sm text-navy-950" />
+                          <input aria-label="Criterion name" value={c.name} onChange={(e) => setC(j, { name: e.target.value })} className="mb-1 h-8 w-full rounded-[10px] border border-transparent bg-slate-100 px-2.5 focus:border-navy-950 focus:bg-white text-sm text-navy-950" />
                           <div className="flex items-center gap-1">
                             <div className="w-14 shrink-0"><CellInput ariaLabel={`Weight of ${c.name}`} value={c.weight} onChange={(v) => setC(j, { weight: v })} /></div>
                             <select aria-label="Better when" value={c.better} onChange={(e) => setC(j, { better: e.target.value as 'high' | 'low' })} className="h-9 rounded-md border border-navy-950/[0.1] bg-white px-1 text-xs">
@@ -89,7 +89,7 @@ export function makeIndex(cfg: IndexConfig) {
                   <tbody>
                     {items.map((it, i) => (
                       <tr key={i} className="border-t border-navy-950/[0.06]">
-                        <td className="px-2 py-1.5"><input aria-label={cfg.itemLabel} value={it.name} onChange={(e) => set({ ...s, items: items.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)) })} className="h-9 w-full min-w-[140px] rounded-md border border-navy-950/[0.1] px-2" /></td>
+                        <td className="px-2 py-1.5"><input aria-label={cfg.itemLabel} value={it.name} onChange={(e) => set({ ...s, items: items.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)) })} className="h-9 w-full min-w-[140px] rounded-[10px] border border-transparent bg-slate-100 px-2.5 focus:border-navy-950 focus:bg-white" /></td>
                         {criteria.map((_, j) => <td key={j} className="px-2 py-1.5"><CellInput ariaLabel={`${it.name} value ${j + 1}`} value={it.values[j] ?? ''} onChange={(v) => setV(i, j, v)} /></td>)}
                         <td className="num px-3 font-medium text-navy-950">{r.scores[i].toFixed(1)}</td>
                         <td className="num px-3 text-slate-600">{r.rank[i]}</td>

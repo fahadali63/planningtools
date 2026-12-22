@@ -1,56 +1,90 @@
-import { useEffect, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { RotateCcw } from 'lucide-react';
-import { toolById, stageById } from '../data/tools';
+import { createContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ChevronRight, RotateCcw } from 'lucide-react';
+import { toolById, stageById, TOOLS } from '../data/tools';
 import { useSettings } from '../store/settings';
-import { HoverHeading, Reveal } from './motion';
+import { searchTools } from '../lib/smartSearch';
+import { PageHeader, WRAP } from './Shell';
+import { ToolLink } from './ToolLink';
+
+/** Where a ResultCard puts its parts: the figures go to the right column, the buttons go to the page header. */
+export interface ToolSlots { id: string; name: string; aside: HTMLElement | null; actions: HTMLElement | null; split: boolean; register: () => void }
+export const ToolContext = createContext<ToolSlots | null>(null);
+
+function related(id: string) {
+  const t = toolById(id)!;
+  const hits = searchTools(`${t.name} ${t.keywords}`, 8).map((h) => h.tool).filter((x) => x.id !== id);
+  const same = TOOLS.filter((x) => x.stage === t.stage && x.id !== id);
+  return [...new Set([...hits, ...same])].slice(0, 3);
+}
+
+function NextTry({ id }: { id: string }) {
+  const list = useMemo(() => related(id), [id]);
+  return (
+    <nav className="no-print" aria-label="Related tools">
+      <p className="eyebrow mb-3 text-slate-500">Next, try</p>
+      <ul className="space-y-3">
+        {list.map((t) => (
+          <li key={t.id}><ToolLink tool={t} className="flex min-h-[70px] items-center gap-3.5 rounded-[20px] bg-slate-100 px-3.5 py-3 transition-colors duration-150 hover:bg-slate-200">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white"><t.icon size={19} strokeWidth={1.75} /></span>
+            <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold leading-5">{t.name}</span><span className="block text-[13px] leading-5 text-slate-600">{t.short}</span></span><ChevronRight size={17} strokeWidth={1.75} className="text-slate-500" /></ToolLink></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 /**
- * Standard tool layout, top to bottom in working order: what it does, inputs, result.
- * Desktop: inputs in a sticky left column, the result takes the rest.
+ * Standard tool layout from the design. Left: inputs, drawing, formula and sources. Right: the result, which stays in view.
+ * `wide` tools use the full width in one column. Tools without a ResultCard keep the inputs in a side column.
  */
-export function ToolPage({ id, intro, inputs, result, onReset, wide = false, below, summary }: { id: string; intro: ReactNode; inputs: ReactNode; result: ReactNode; onReset?: () => void; wide?: boolean; below?: ReactNode; /** Phone only: the result headline, shown above the inputs. */ summary?: ReactNode }) {
+export function ToolPage({ id, intro, inputs, result, onReset, wide = false, below }: { id: string; intro: ReactNode; inputs: ReactNode; result: ReactNode; onReset?: () => void; wide?: boolean; below?: ReactNode }) {
   const tool = toolById(id)!;
   const stage = stageById(tool.stage);
   const pushRecent = useSettings((s) => s.pushRecent);
-  useEffect(() => { pushRecent(id); document.title = `${tool.name} · FPro`; }, [id, pushRecent, tool.name]);
+  useEffect(() => { pushRecent(id); document.title = `${tool.name} · FPro Tools`; }, [id, pushRecent, tool.name]);
+
+  const [aside, setAside] = useState<HTMLElement | null>(null);
+  const [actions, setActions] = useState<HTMLElement | null>(null);
+  const cards = useRef(0);
+  const [plain, setPlain] = useState(false);
+  useLayoutEffect(() => { if (!cards.current) setPlain(true); }, []); // child effects run first, so a ResultCard has registered by now
+  const split = !wide && !!inputs && !plain;
+  const slots = useMemo<ToolSlots>(() => ({ id, name: tool.name, aside, actions, split, register: () => { cards.current++; } }), [id, tool.name, aside, actions, split]);
+
+  const reset = onReset && <button type="button" onClick={onReset} className="no-print inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-[13px] font-semibold text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950"><RotateCcw size={14} strokeWidth={1.75} /> Reset</button>;
+  const inputCard = inputs && (
+    <section className={`no-print rounded-[28px] border border-slate-200 bg-white p-5 sm:p-7 ${split ? 'order-1' : ''}`} aria-labelledby="inputs">
+      <div className="mb-5 flex items-start justify-between gap-3"><div><p className="eyebrow text-coral-text">Step 1</p><h2 id="inputs" className="head-3 mt-1.5">Your figures</h2></div>{reset}</div>
+      <div className={split || wide ? 'space-y-6' : 'space-y-5'}>{inputs}</div>
+    </section>
+  );
   return (
-    <Reveal className="mx-auto max-w-[1360px]">
-      <header className={`max-w-3xl ${summary ? 'mb-4' : 'mb-6 sm:mb-8'}`}>
-        <nav className="no-print mb-3 flex items-center gap-2 text-xs text-slate-500" aria-label="Breadcrumb">
-          <Link to="/" className="hover:text-navy-950">Overview</Link>
-          <span aria-hidden className="text-slate-300">/</span>
-          <span><span className="font-mono">{stage.step}</span> {stage.title}</span>
-        </nav>
-        <HoverHeading text={tool.name} className="text-[26px] leading-[1.15] text-navy-950 sm:text-[40px] sm:leading-[1.1]" />
-        {!summary && <div className="mt-3 text-[15px] leading-6 text-slate-600">{intro}</div>}
-      </header>
-      {summary && <div className="mb-3">{summary}</div>}
-      <div className={`grid items-start ${summary ? 'gap-3' : 'gap-6'} ${wide || !inputs ? '' : 'lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] xl:gap-8'}`}>
-        {inputs && <section className="no-print rounded-2xl border border-white bg-white p-5 lg:sticky lg:top-0">
-          {!summary && <div className="mb-5 flex h-6 items-center">
-            <h2 className="text-sm font-medium text-navy-950">Inputs</h2>
-            {onReset && (
-              <button type="button" onClick={onReset} className="ml-auto inline-flex h-7 items-center gap-1.5 rounded-full px-2 text-xs text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-navy-950">
-                <RotateCcw size={13} strokeWidth={1.5} /> Reset
-              </button>
-            )}
-          </div>}
-          <div className={summary ? 'space-y-4' : 'space-y-5'}>{inputs}</div>
-        </section>}
-        <div className="min-w-0">{result}</div>
-      </div>
-      {below}
-    </Reveal>
+    <ToolContext.Provider value={slots}>
+      <PageHeader back={{ to: '/tools', label: 'All tools' }} crumb={<>{String(stage.step).padStart(2, '0')} · {stage.title}</>} title={tool.name} text={<>{tool.short}.</>} actions={<div ref={setActions} className="no-print" />} />
+      <main className={`${WRAP} pb-16 pt-8 min-[1180px]:pt-12`}>
+        <div className="mb-7 max-w-[860px] text-[15px] leading-6 text-slate-600">{intro}</div>
+        {split ? (
+          <div className="tool-grid grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)] xl:gap-6 min-[1300px]:grid-cols-[minmax(0,1fr)_440px]">
+            <div className="flex min-w-0 flex-col gap-5 max-lg:contents">{inputCard}<div className="order-3 min-w-0 space-y-5">{result}{below}</div></div>
+            <aside className="order-2 min-w-0 space-y-6 lg:sticky lg:top-6"><div ref={setAside} className="space-y-3" /><div className="max-lg:hidden"><NextTry id={id} /></div></aside>
+          </div>
+        ) : inputs && !wide ? (
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]"><div className="lg:sticky lg:top-6">{inputCard}</div><div className="min-w-0">{result}{below}</div></div>
+        ) : (
+          <div className="space-y-5">{inputCard}{!inputs && reset && <div className="flex justify-end">{reset}</div>}<div className="min-w-0">{result}{below}</div></div>
+        )}
+        <div className={`mt-12 ${split ? 'lg:hidden' : 'max-w-[640px]'}`}><NextTry id={id} /></div>
+      </main>
+    </ToolContext.Provider>
   );
 }
 
 /** Group of related inputs with a small label. */
 export function FieldGroup({ title, children, cols = 2 }: { title?: string; children: ReactNode; cols?: 1 | 2 | 3 }) {
   return (
-    <fieldset className="space-y-3">
-      {title && <legend className="mb-2 text-xs text-slate-500">{title}</legend>}
-      <div className={`grid gap-3 ${cols === 1 ? '' : cols === 3 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>{children}</div>
+    <fieldset className="@container">
+      {title && <legend className="mb-3 text-[15px] font-bold">{title}</legend>}
+      <div className={`grid gap-x-5 gap-y-5 ${cols === 1 ? '@xl:grid-cols-2' : cols === 3 ? 'grid-cols-2 @xl:grid-cols-3' : '@md:grid-cols-2'}`}>{children}</div>
     </fieldset>
   );
 }

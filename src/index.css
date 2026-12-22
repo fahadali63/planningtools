@@ -1,70 +1,87 @@
 @import "tailwindcss";
-@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
 
 /*
-  FPro monochrome dashboard theme.
-  Floating white rail and cards on soft grey forms, near-black for emphasis.
-  Class names keep their old roles so every tool re-skins at once:
-    navy-*  = the ink ramp (text, dark cards, primary actions)
-    gold-*  = quiet grey marks (the series or area that matters, typical values)
-    slate-* = neutral greys for the work surface
+  FPro Tools theme, from the 2026 rebrand in Figma ("FPro Tools Rebrand").
+  Black and white, with one coral accent. Class names keep their old roles, so every tool re-skins at once:
+    navy-*  = the ink ramp (text, main buttons)
+    gold-*  = amber, for "typical value, verify" and "check with the authority"
+    slate-* = neutral greys: mist surfaces, hairlines, second text
+    coral   = the accent: one main action per screen, eyebrows, and the area that matters in a drawing
+    panel   = dark panels and the figure that leads. They stay dark in both themes.
 */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 @theme {
-  --font-sans: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  --font-sans: "Plus Jakarta Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  --color-navy-50: #f5f5f6;
-  --color-navy-100: #ebebed;
-  --color-navy-200: #d8d8db;
-  --color-navy-300: #b0b0b5;
-  --color-navy-400: #85858b;
-  --color-navy-500: #5c5c61;
-  --color-navy-600: #3f3f43;
-  --color-navy-700: #343437;
-  --color-navy-800: #2c2c2f;
-  --color-navy-900: #242426;
-  --color-navy-950: #1c1c1e;
+  --color-ink: #0f0f11;
+  --color-panel: #1c1c20;
+  --color-raised: #2a2a30;
+  --color-coral: #f25c54;
+  --color-coral-press: #de4840;
+  --color-coral-text: #cf3f37;
+  --color-coral-soft: #fde8e6;
+  --color-good-soft: #e3f5ec;
+  --color-warn: #96590a;
+  --color-warn-soft: #fbf0dc;
+  --color-bad-soft: #fbe6e7;
 
-  --color-gold-50: #f3f3f4;
-  --color-gold-100: #e4e4e6;
-  --color-gold-200: #d4d4d7;
-  --color-gold-300: #c4c4c9;
-  --color-gold-400: #b4b4ba;
-  --color-gold-500: #8a8a90;
-  --color-gold-600: #6f6f75;
-  --color-gold-700: #58585d;
-  --color-gold-800: #3f3f43;
+  --color-navy-50: #f3f4f6;
+  --color-navy-100: #e9ebee;
+  --color-navy-200: #d6d9dd;
+  --color-navy-300: #b0b3b9;
+  --color-navy-400: #8e9198;
+  --color-navy-500: #5c5f66;
+  --color-navy-600: #3d3f45;
+  --color-navy-700: #2a2a30;
+  --color-navy-800: #232328;
+  --color-navy-900: #1c1c20;
+  --color-navy-950: #0f0f11;
 
-  --color-slate-50: #f6f6f7;
-  --color-slate-100: #eeeeef;
-  --color-slate-200: #e2e2e4;
-  --color-slate-300: #c9c9cd;
-  --color-slate-400: #8e8e94;
-  --color-slate-500: #66666b;
-  --color-slate-600: #4c4c50;
-  --color-slate-700: #363639;
-  --color-slate-800: #242426;
-  --color-slate-900: #161617;
+  --color-gold-50: #fbf0dc;
+  --color-gold-100: #f7e3bf;
+  --color-gold-200: #f0d093;
+  --color-gold-300: #e8b75c;
+  --color-gold-400: #e0a13a;
+  --color-gold-500: #d9891a;
+  --color-gold-600: #b36c0f;
+  --color-gold-700: #96590a;
+  --color-gold-800: #744507;
+
+  --color-slate-50: #f8f8fa;
+  --color-slate-100: #f3f4f6;
+  --color-slate-200: #e3e5e8;
+  --color-slate-300: #cdd0d5;
+  --color-slate-400: #8e9198;
+  --color-slate-500: #686b73;
+  --color-slate-600: #5c5f66;
+  --color-slate-700: #3d3f45;
+  --color-slate-800: #232328;
+  --color-slate-900: #0f0f11;
 
   --color-paper: #ffffff;
-  --color-signal: #b3261e;
-  --color-bad: #b3261e;
-  --color-good: #2f7d4f;
+  --color-signal: #c8323a;
+  --color-bad: #c8323a;
+  --color-good: #178054;
 
   --radius-lg: 10px;
   --radius-xl: 14px;
   --radius-2xl: 24px;
-  --radius-3xl: 28px;
+  --radius-3xl: 32px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html, body, #root { height: 100%; }
+html, body, #root { min-height: 100%; }
+@media (prefers-reduced-motion: no-preference) { html:not([data-motion="reduce"]) { scroll-behavior: smooth; } }
+[id] { scroll-margin-top: 24px; }
 body {
-  @apply bg-slate-200 text-navy-950 antialiased;
+  @apply bg-white text-navy-950 antialiased;
   font-family: var(--font-sans);
-  font-feature-settings: "ss01";
 }
 
 /* Display type: page titles and large figures. */
@@ -76,11 +93,24 @@ body {
 /* Signature: the clause reference tag. Every library value points to its clause. */
 .ref {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
-  color: var(--color-slate-500);
+  color: var(--color-slate-600);
   white-space: nowrap;
 }
+.ref-tag { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 22px; height: 22px; padding: 0 8px; border-radius: 7px; background: var(--color-slate-100); }
+.lead .ref-tag, .panel .ref-tag { background: #f3f4f6; color: #0f0f11; }
+[data-refs='off'] .ref-tag { display: none; }
+
+/* Small capital label above a heading. */
+.eyebrow { font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+/* Heading styles from the design. */
+.h-xl { font-weight: 800; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.05; letter-spacing: -0.033em; text-wrap: balance; }
+.h-l { font-weight: 800; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.head-1 { font-weight: 700; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+:where(.grid) > * { min-width: 0; }
+.head-3 { font-weight: 700; font-size: 20px; line-height: 26px; letter-spacing: -0.015em; }
 
 /* Visible keyboard focus everywhere, in ink. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -95,20 +125,27 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
-/* The app frame: grey forms behind one translucent window. */
-.app-bg { background: #cfcfd2 url('/bg-forms.svg') center / cover no-repeat; }
-.app-window { background: rgba(236, 236, 238, 0.8); }
-@media (min-width: 1024px) {
-  .app-window { border: 1px solid rgba(255, 255, 255, 0.9); outline: 8px solid rgba(255, 255, 255, 0.22); }
-}
+/*
+  The notched panel: a dark card whose top edge steps up into a tab that holds the navigation.
+  --nl and --nr are the white notches left (logo) and right (buttons), --nh is how deep they are.
+*/
+.notch { --nl: 146px; --nr: 76px; --nh: 60px; --r: 24px; --c: 20px; position: relative; margin: 12px; padding-top: var(--nh); color: #fff; }
+.notch-body { position: relative; border-radius: var(--r); background: var(--color-panel); overflow: hidden; }
+.notch-tab { position: absolute; top: 0; left: var(--nl); right: var(--nr); height: calc(var(--nh) + 1px); background: var(--color-panel); border-radius: var(--r) var(--r) 0 0; }
+.notch-tab::before, .notch-tab::after { content: ''; position: absolute; bottom: 1px; width: var(--c); height: var(--c); }
+.notch-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--c) - 0.5px), var(--color-panel) var(--c)); }
+.notch-tab::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--c) - 0.5px), var(--color-panel) var(--c)); }
+@media (min-width: 1180px) { .notch { --nl: 272px; --nr: 340px; --nh: 88px; --r: 32px; --c: 28px; margin: 16px; } }
+.on-dark { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); }
+
 .scroll-quiet { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-navy-950) 22%, transparent) transparent; }
 
-/* Near-black card for the figures that lead. It stays dark in both themes, so its own text colours never flip. */
-.lead {
-  background: #1c1c1e;
-  --color-white: #ffffff; --color-paper: #ffffff;
-  --color-navy-950: #1c1c1e; --color-gold-400: #b4b4ba;
+/* Dark card for the figure that leads. It stays dark in both themes, so its own text colours never flip. */
+.lead, .panel, .notch {
+  --color-white: #ffffff; --color-paper: #ffffff; --color-navy-950: #0f0f11; --color-slate-100: #f3f4f6;
+  --color-panel: #1c1c20; --color-raised: #2a2a30;
 }
+.lead, .panel { background: #1c1c20; }
 
 /*
   Dark theme. Only on screen, so printing always gives a white page.
@@ -117,20 +154,20 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 @media screen {
   [data-theme='dark'] {
     color-scheme: dark;
-    --color-white: #1c1c1f; --color-paper: #1c1c1f;
-    --color-navy-50: #26262a; --color-navy-100: #2e2e33; --color-navy-200: #3d3d43; --color-navy-300: #5a5a61; --color-navy-400: #85858d;
-    --color-navy-500: #a0a0a7; --color-navy-600: #b8b8be; --color-navy-700: #c9c9ce; --color-navy-800: #d4d4d8; --color-navy-900: #e0e0e3; --color-navy-950: #ededef;
-    --color-gold-50: #26262a; --color-gold-100: #303035; --color-gold-200: #3d3d43; --color-gold-300: #55555c; --color-gold-400: #77777f;
-    --color-gold-500: #8f8f97; --color-gold-600: #a5a5ac; --color-gold-700: #b9b9bf; --color-gold-800: #d6d6da;
-    --color-slate-50: #232327; --color-slate-100: #29292d; --color-slate-200: #333338; --color-slate-300: #4a4a50; --color-slate-400: #8c8c94;
-    --color-slate-500: #a0a0a7; --color-slate-600: #b6b6bc; --color-slate-700: #cfcfd4; --color-slate-800: #e2e2e5; --color-slate-900: #f2f2f4;
-    --color-signal: #ff9d92; --color-bad: #ff9d92; --color-good: #7fcf9c;
+    --color-white: #1a1a1e; --color-paper: #1a1a1e;
+    --color-navy-50: #26262b; --color-navy-100: #2e2e34; --color-navy-200: #3d3d44; --color-navy-300: #5a5a62; --color-navy-400: #85858e;
+    --color-navy-500: #a0a1a9; --color-navy-600: #b8b9c0; --color-navy-700: #d5d6da; --color-navy-800: #dfe0e3; --color-navy-900: #e7e8ea; --color-navy-950: #f3f4f6;
+    --color-gold-50: #35290f; --color-gold-100: #423314; --color-gold-200: #59451c; --color-gold-300: #8a6622; --color-gold-400: #b9831f;
+    --color-gold-500: #d9971f; --color-gold-600: #e3aa47; --color-gold-700: #edbf6e; --color-gold-800: #f5d79d;
+    --color-slate-50: #202025; --color-slate-100: #26262b; --color-slate-200: #34343b; --color-slate-300: #4b4b53; --color-slate-400: #8b8c95;
+    --color-slate-500: #a0a1a9; --color-slate-600: #b4b5bc; --color-slate-700: #cfd0d5; --color-slate-800: #e2e3e6; --color-slate-900: #f3f4f6;
+    --color-signal: #ff8f8a; --color-bad: #ff8f8a; --color-good: #6fd3a5;
+    --color-coral-text: #ff8a83; --color-coral-soft: #43211f; --color-good-soft: #143528; --color-warn: #edbf6e; --color-warn-soft: #35290f; --color-bad-soft: #421b1e;
+    --color-panel: #232328; --color-raised: #303037;
   }
   [data-theme='dark'] body { background: #101012; }
-  [data-theme='dark'] .app-bg { background: linear-gradient(rgba(12, 12, 14, 0.86), rgba(12, 12, 14, 0.86)), #101012 url('/bg-forms.svg') center / cover no-repeat; }
-  [data-theme='dark'] .app-window { background: rgba(18, 18, 20, 0.82); border-color: rgba(255, 255, 255, 0.08); outline-color: rgba(255, 255, 255, 0.04); }
-  [data-theme='dark'] .lead { background: #2a2a2e; --color-navy-950: #ededef; }
-  [data-theme='dark'] .lead .lead-tile { background: #3a3a40; }
+  [data-theme='dark'] .lead, [data-theme='dark'] .panel { background: #26262c; }
+  [data-theme='dark'] .notch { --color-panel: #1f1f24; }
 
   /* Drawings, charts and simulations are ink on paper. Flip lightness and keep the hue, so red stays red. */
   [data-theme='dark'] :is(svg[role='img'], main canvas, .ink-mark):not(.paper) { filter: invert(0.89) hue-rotate(180deg); }
@@ -140,16 +177,22 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 @media print {
   @page { margin: 14mm; }
   body { background: #fff !important; color: #000 !important; }
-  .no-print, aside, nav, header.app-header, .export-bar, button { display: none !important; }
-  .app-bg, .app-window, .app-pane, main { display: block !important; height: auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; border: 0 !important; outline: 0 !important; }
-  .result-lead { background: #fff !important; padding: 0 !important; }
-  .result-lead * { color: #000 !important; }
+  .no-print, nav, .export-bar, button { display: none !important; }
+  .notch { margin: 0 !important; padding: 0 !important; }
+  .notch-tab { display: none !important; }
+  .notch-body, .lead, .panel { background: #fff !important; overflow: visible !important; }
+  .notch-body *, .lead *, .panel * { color: #000 !important; }
   main { padding: 0 !important; margin: 0 !important; }
   .print-card { box-shadow: none !important; border: 1px solid #999 !important; break-inside: avoid; }
   .print-only { display: block !important; }
+  .tool-grid { display: block !important; }
+  .tool-grid > * { margin-bottom: 16px; }
   canvas { max-width: 100% !important; }
 }
 .print-only { display: none; }
+
+/* "Reduce motion" in Settings does the same as the device setting. */
+[data-motion='reduce'] *, [data-motion='reduce'] *::before, [data-motion='reduce'] *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 
 /* Motion that explains: setback lines draw in once; a changed result figure fades in. */
 @media (prefers-reduced-motion: no-preference) {

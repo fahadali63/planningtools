@@ -77,8 +77,8 @@ export default function Feasibility() {
       >
         {r && (<>
           <div className="h-72"><Bar data={{ labels: r.net.map((_, t) => String(t)), datasets: [
-            { type: 'bar' as const, label: 'Net cash flow (Rs m)', data: r.net.map((v) => +(v / M).toFixed(2)), backgroundColor: r.net.map((v) => (v >= 0 ? '#2f7d4f' : '#b3261e')) },
-            { type: 'line' as const, label: 'Cumulative (Rs m)', data: r.cumulative.map((v) => +(v / M).toFixed(2)), borderColor: '#96969c', backgroundColor: '#96969c', pointRadius: 0, tension: 0.2 } as never,
+            { type: 'bar' as const, label: 'Net cash flow (Rs m)', data: r.net.map((v) => +(v / M).toFixed(2)), backgroundColor: r.net.map((v) => (v >= 0 ? '#23a26d' : '#c8323a')) },
+            { type: 'line' as const, label: 'Cumulative (Rs m)', data: r.cumulative.map((v) => +(v / M).toFixed(2)), borderColor: '#f25c54', backgroundColor: '#f25c54', pointRadius: 0, tension: 0.2 } as never,
           ] }} options={{ scales: { x: { title: { display: true, text: 'Month' } }, y: { title: { display: true, text: 'Rs million' } } } }} /></div>
           {sens && (
             <Accordion title="Sensitivity: NPV (Rs million) for price and cost changes" defaultOpen>

@@ -88,7 +88,7 @@ export default function HouseLayout() {
                   <rect x={fx} y={fy} width={bw * k} height={bd * k} fill={FAINT} stroke={MUSTARD} strokeDasharray="4 3" />
                   {placed.map((p, i) => (
                     <g key={i}>
-                      <rect x={fx + p.x * k} y={fy + p.y * k} width={p.w * k} height={p.d * k} fill={p.y + p.d > bd ? 'rgba(165,14,39,0.15)' : 'rgba(110,110,118,0.22)'} stroke={INK} strokeWidth={0.75} />
+                      <rect x={fx + p.x * k} y={fy + p.y * k} width={p.w * k} height={p.d * k} fill={p.y + p.d > bd ? 'rgba(165,14,39,0.15)' : 'rgba(242,92,84,0.22)'} stroke={INK} strokeWidth={0.75} />
                       {p.w * k > 46 && <text x={fx + (p.x + p.w / 2) * k} y={fy + (p.y + p.d / 2) * k + 3} textAnchor="middle" style={{ ...lbl, fontSize: 9 }}>{fl.rs[i].name.slice(0, 12)}</text>}
                     </g>
                   ))}

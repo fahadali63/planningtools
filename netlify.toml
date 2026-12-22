@@ -1,7 +1,11 @@
-# Netlify build settings for FPro (static Vite site, no server functions).
+# Netlify build settings for FPro (Vite site plus two small functions: /mcp and /api/land).
 [build]
   command = "npm run build"
   publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
 
 [build.environment]
   NODE_VERSION = "20"

@@ -17,13 +17,16 @@ interface SettingsState {
   lengthUnit: LengthUnit;
   overrides: Record<string, DefaultValue>;
   recent: string[];
-  sidebarOpen: Record<string, boolean>;
+  rememberRecent: boolean;
+  showRefs: boolean;
+  reduceMotion: boolean;
+  searchLang: 'en' | 'ur';
+  setPref: (p: Partial<Pick<SettingsState, 'rememberRecent' | 'showRefs' | 'reduceMotion' | 'searchLang'>>) => void;
   setMarla: (v: number) => void;
   setLengthUnit: (u: LengthUnit) => void;
   setDefault: (id: string, v: DefaultValue) => void;
   resetDefaults: () => void;
   pushRecent: (toolId: string) => void;
-  toggleGroup: (id: string, open?: boolean) => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -33,13 +36,16 @@ export const useSettings = create<SettingsState>()(
       lengthUnit: 'ft',
       overrides: {},
       recent: [],
-      sidebarOpen: {},
+      rememberRecent: true,
+      showRefs: true,
+      reduceMotion: false,
+      searchLang: 'en',
+      setPref: (p) => set(p.rememberRecent === false ? { ...p, recent: [] } : p),
       setMarla: (v) => set({ marlaSqft: v }),
       setLengthUnit: (u) => set({ lengthUnit: u }),
       setDefault: (id, v) => set((s) => ({ overrides: { ...s.overrides, [id]: v } })),
       resetDefaults: () => set({ overrides: {}, marlaSqft: 225, lengthUnit: 'ft' }),
-      pushRecent: (toolId) => set((s) => ({ recent: [toolId, ...s.recent.filter((t) => t !== toolId)].slice(0, 6) })),
-      toggleGroup: (id, open) => set((s) => ({ sidebarOpen: { ...s.sidebarOpen, [id]: open ?? !s.sidebarOpen[id] } })),
+      pushRecent: (toolId) => set((s) => (!s.rememberRecent ? s : { recent: [toolId, ...s.recent.filter((t) => t !== toolId)].slice(0, 6) })),
     }),
     { name: 'fpro:settings', storage: createJSONStorage(() => safeStorage) },
   ),

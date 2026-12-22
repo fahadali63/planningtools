@@ -34,7 +34,7 @@ export interface Standard extends Rule {
   category: string;
 }
 
-export type SourceKind = 'library' | 'formula' | 'typical' | 'missing';
+export type SourceKind = 'library' | 'formula' | 'typical' | 'missing' | 'data';
 
 export interface SourceRef {
   kind: SourceKind;

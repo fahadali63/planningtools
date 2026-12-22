@@ -1,88 +1,68 @@
 import { useEffect, useState } from 'react';
-import { Copy, FileSpreadsheet, Mail, Trash2, Check } from 'lucide-react';
-import { HoverHeading, Reveal } from '../components/motion';
-import { SelectField, TextField } from '../components/InputField';
-import { TOOLS } from '../data/tools';
+import { useSearchParams } from 'react-router-dom';
+import { Check, Copy, FileSpreadsheet, Trash2 } from 'lucide-react';
+import { TextField } from '../components/InputField';
+import { STAGES, TOOLS } from '../data/tools';
 import { readJson, writeJson } from '../lib/storage';
 import { copyText, downloadExcel } from '../lib/export';
+import { BottomBar, Footer, PageHeader, WRAP } from '../components/Shell';
+import { Chip, Pill } from '../components/ui';
 
-interface Suggestion { id: string; date: string; type: string; tool: string; priority: string; title: string; text: string; name: string }
+/** `priority` and `name` are kept so suggestions saved by the first version still open. */
+interface Suggestion { id: string; date: string; type: string; tool: string; stage?: string; priority?: string; title: string; text: string; name?: string; email?: string }
 const KEY = 'fpro:suggestions';
-const TYPES = ['New tool', 'Improve a tool', 'Wrong or missing rule', 'Design or wording', 'Bug', 'Other'];
+const TYPES = ['New tool', 'Improve a tool', 'Wrong or missing rule', 'Bug', 'Other'];
 const TOOL_NAMES = TOOLS.map((t) => t.name).sort((a, b) => a.localeCompare(b));
-const PRI = ['Nice to have', 'Important', 'Blocking my work'];
+const EMPTY = { type: TYPES[0], tool: '', stage: '', title: '', text: '', email: '' };
+const about = (s: Suggestion) => TOOLS.find((t) => t.id === s.tool)?.name ?? STAGES.find((x) => x.id === s.stage)?.title ?? 'General';
+const asText = (items: Suggestion[]) => items.map((s) => `[${s.date}] ${s.type} · ${about(s)}\n${s.title}\n${s.text}${s.name ? `\nFrom: ${s.name}` : ''}${s.email ? `\nReply to: ${s.email}` : ''}`).join('\n\n---\n\n');
+const mail = (items: Suggestion[]) => { window.location.href = `mailto:?subject=${encodeURIComponent(items.length === 1 ? `FPro suggestion: ${items[0].title}` : 'FPro suggestions')}&body=${encodeURIComponent(asText(items).slice(0, 1800))}`; };
 
 export default function Suggestions() {
+  const [params] = useSearchParams();
   const [list, setList] = useState<Suggestion[]>(() => readJson<Suggestion[]>(KEY, []));
-  const [f, setF] = useState({ type: TYPES[0], tool: '', priority: PRI[0], title: '', text: '', name: '' });
+  const [f, setF] = useState({ ...EMPTY, title: params.get('title') ?? '' });
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => { document.title = 'Suggestions · FPro'; }, []);
+  useEffect(() => { document.title = 'Suggest a tool · FPro Tools'; }, []);
   useEffect(() => { writeJson(KEY, list); }, [list]);
-  const toolName = (id: string) => TOOLS.find((t) => t.id === id)?.name ?? (id ? id : 'General');
-  const asText = (items: Suggestion[]) => items.map((s) => `[${s.date}] ${s.type} · ${s.priority} · ${toolName(s.tool)}\n${s.title}\n${s.text}${s.name ? `\nFrom: ${s.name}` : ''}`).join('\n\n---\n\n');
-  const add = () => {
+  const send = () => {
     const tool = TOOLS.find((t) => t.name.toLowerCase() === f.tool.trim().toLowerCase());
-    if (!f.title.trim() && !f.text.trim()) { setError('Add a short title or some details first'); return; }
-    if (f.tool.trim() && !tool) { setError('Pick a tool from the list, or leave that field empty'); return; }
-    setError(null);
-    setList([{ id: String(Date.now()), date: new Date().toISOString().slice(0, 10), ...f, tool: tool?.id ?? '' }, ...list]);
-    setF({ ...f, title: '', text: '' });
+    if (!f.title.trim() && !f.text.trim()) { setError('Add a short name or some details first.'); return; }
+    if (f.type !== TYPES[0] && f.tool.trim() && !tool) { setError('Pick a tool from the list, or leave that field empty.'); return; }
+    const s = { id: String(Date.now()), date: new Date().toISOString().slice(0, 10), ...f, tool: f.type === TYPES[0] ? '' : tool?.id ?? '' };
+    setError(null); setList([s, ...list]); setF({ ...EMPTY, email: f.email }); mail([s]);
   };
-  const mail = () => {
-    const body = encodeURIComponent(asText(list).slice(0, 1800));
-    window.location.href = `mailto:?subject=${encodeURIComponent('FPro suggestions')}&body=${body}`;
-  };
-  const btn = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-navy-950/[0.1] bg-white px-3 text-sm hover:bg-slate-100 disabled:opacity-40';
+  const isNew = f.type === TYPES[0];
   return (
-    <Reveal className="mx-auto max-w-[1100px]">
-      <header className="mb-8 max-w-3xl">
-        <HoverHeading text="Suggestions" className="text-[32px] leading-[1.1] text-navy-950 sm:text-[40px]" />
-        <p className="mt-3 text-[15px] leading-6 text-slate-600">Tell us what FPro should do next: a tool you need, a rule that is missing or wrong, something that is hard to use. Suggestions are kept in this browser. Copy them, export them to Excel, or open an email to send them to whoever maintains your copy of FPro.</p>
-      </header>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
-        <section className="rounded-2xl border border-white bg-white p-5">
-          <h2 className="mb-4 text-sm font-medium text-navy-950">New suggestion</h2>
-          <div className="space-y-4">
-            <SelectField label="Kind" value={f.type} onChange={(v) => setF({ ...f, type: v })} options={TYPES.map((t) => ({ value: t, label: t }))} />
-            <TextField label="About which tool (optional)" value={f.tool} onChange={(v) => { setF({ ...f, tool: v }); setError(null); }} placeholder="Type to search" list={TOOL_NAMES} />
-            <SelectField label="How important" value={f.priority} onChange={(v) => setF({ ...f, priority: v })} options={PRI.map((t) => ({ value: t, label: t }))} />
-            <TextField label="Short title" value={f.title} onChange={(v) => setF({ ...f, title: v })} placeholder="e.g. Add Faisalabad building bylaws" />
-            <label className="block">
-              <span className="mb-1.5 block text-[13px] leading-5 text-navy-900">Details</span>
-              <textarea value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} rows={6} placeholder="What should it do? Which document, clause or page? An example helps." className="w-full rounded-xl border border-navy-950/[0.14] px-3 py-2 text-sm leading-6 outline-none focus:border-navy-950/40" />
-            </label>
-            <TextField label="Your name (optional)" value={f.name} onChange={(v) => setF({ ...f, name: v })} />
-            {error && <p role="alert" className="text-[13px] text-bad">{error}</p>}
-            <button type="button" onClick={add} className="h-11 w-full rounded-full bg-navy-950 text-sm font-medium text-white transition-colors duration-150 hover:bg-navy-700">Save suggestion</button>
-          </div>
-        </section>
-        <section className="rounded-2xl border border-white bg-white">
-          <div className="flex flex-wrap items-center gap-2 border-b border-navy-950/[0.08] px-5 py-4">
-            <h2 className="mr-auto text-sm font-medium text-navy-950">Saved <span className="ml-1 font-mono text-xs text-slate-500">{list.length}</span></h2>
-            <button type="button" className={btn} disabled={!list.length} onClick={async () => { setCopied(await copyText(asText(list))); setTimeout(() => setCopied(false), 1500); }}>{copied ? <Check size={15} strokeWidth={1.5} /> : <Copy size={15} strokeWidth={1.5} />} Copy all</button>
-            <button type="button" className={btn} disabled={!list.length} onClick={() => downloadExcel('fpro-suggestions', [{ name: 'Suggestions', rows: [['Date', 'Kind', 'Tool', 'Priority', 'Title', 'Details', 'From'], ...list.map((s) => [s.date, s.type, toolName(s.tool), s.priority, s.title, s.text, s.name])] }])}><FileSpreadsheet size={15} strokeWidth={1.5} /> Excel</button>
-            <button type="button" className={btn} disabled={!list.length} onClick={mail}><Mail size={15} strokeWidth={1.5} /> Email</button>
-          </div>
-          {list.length === 0 ? <p className="px-5 py-10 text-center text-sm text-slate-500">No suggestions yet.</p> : (
-            <ul className="divide-y divide-navy-950/[0.06]">
-              {list.map((s) => (
-                <li key={s.id} className="px-5 py-4">
-                  <div className="flex items-start gap-3">
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-medium text-navy-950">{s.title || '(no title)'}</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-slate-500">{s.date} · {s.type} · {toolName(s.tool)} · <span className={s.priority === PRI[2] ? 'text-bad' : ''}>{s.priority}</span></div>
-                      {s.text && <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{s.text}</p>}
-                    </div>
-                    <button type="button" aria-label="Delete suggestion" onClick={() => { if (window.confirm('Delete this suggestion?')) setList(list.filter((x) => x.id !== s.id)); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-bad"><Trash2 size={14} strokeWidth={1.5} /></button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="border-t border-navy-950/[0.08] px-5 py-3 text-xs text-slate-500">Email opens your own mail app with the suggestions filled in and no address set; you choose who receives it. Nothing is sent automatically.</p>
-        </section>
-      </div>
-    </Reveal>
+    <>
+      <PageHeader back={{ to: '/app', label: 'Overview' }} crumb="Your ideas" title="Suggest a tool" text="Tell us what you keep working out by hand." />
+      <main className={`${WRAP} grid items-start gap-8 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)] lg:gap-12 lg:pt-12`}>
+        <div className="space-y-7">
+          <div><p className="mb-2.5 text-sm font-semibold">What kind of suggestion is it?</p><div className="flex flex-wrap gap-2">{TYPES.map((t) => <Chip key={t} active={f.type === t} onClick={() => setF({ ...f, type: t })}>{t}</Chip>)}</div></div>
+          {!isNew && <TextField label="Which tool? (optional)" value={f.tool} onChange={(v) => { setF({ ...f, tool: v }); setError(null); }} placeholder="Type to search" list={TOOL_NAMES} />}
+          <TextField label={isNew ? 'What should the tool be called?' : 'Short title'} value={f.title} onChange={(v) => setF({ ...f, title: v })} placeholder={isNew ? 'e.g. Metro fare model' : 'e.g. Add the Faisalabad building bylaws'} />
+          <label className="block"><span className="mb-1.5 block text-sm font-semibold">{isNew ? 'What should it work out?' : 'What should change?'}</span>
+            <textarea value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} rows={4} placeholder="Which document, clause or page? An example helps." className="w-full rounded-2xl border border-transparent bg-slate-100 px-4 py-3 text-[15px] font-medium leading-6 outline-none placeholder:font-normal placeholder:text-slate-500 focus:border-navy-950 focus:bg-white" /></label>
+          <div><p className="mb-2.5 text-sm font-semibold">Which stage does it belong to?</p><div className="flex flex-wrap gap-2">{STAGES.map((s) => <Chip key={s.id} active={f.stage === s.id} onClick={() => setF({ ...f, stage: f.stage === s.id ? '' : s.id })}>{s.title}</Chip>)}</div></div>
+          <TextField label="Your email, if you want a reply (optional)" value={f.email} onChange={(v) => setF({ ...f, email: v })} placeholder="name@example.com" />
+          {error && <p role="alert" className="text-sm text-bad">{error}</p>}
+          <div className="flex flex-wrap gap-2"><Pill arrow onClick={send}>Write the email</Pill><Pill kind="secondary" onClick={() => { setF(EMPTY); setError(null); }}>Clear</Pill></div>
+        </div>
+        <aside className="space-y-5">
+          <section className="panel rounded-[28px] p-6 text-[#fff] sm:p-7"><h2 className="head-3">How suggestions work</h2>
+            <ol className="mt-4 space-y-4">{['Your idea is saved on this device, in the list below.', 'Your email app opens with the text filled in. You choose who it goes to, and nothing is sent until you press Send.', 'You can also copy the list or save it to Excel and share it yourself.'].map((x, i) => <li key={x} className="flex gap-3.5 text-[15px] leading-6 text-white/70"><span className="font-mono text-xs leading-6 text-coral">0{i + 1}</span>{x}</li>)}</ol></section>
+          <section className="rounded-[28px] border border-slate-200 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center gap-2"><h2 className="head-3 mr-auto">Saved <span className="num font-mono text-sm font-normal text-slate-500">{list.length}</span></h2>
+              {list.length > 0 && <><Pill small kind="secondary" icon={copied ? Check : Copy} onClick={async () => { setCopied(await copyText(asText(list))); setTimeout(() => setCopied(false), 1500); }}>{copied ? 'Copied' : 'Copy'}</Pill><Pill small kind="secondary" icon={FileSpreadsheet} onClick={() => downloadExcel('fpro-suggestions', [{ name: 'Suggestions', rows: [['Date', 'Kind', 'About', 'Title', 'Details', 'From', 'Email'], ...list.map((s) => [s.date, s.type, about(s), s.title, s.text, s.name ?? '', s.email ?? ''])] }])}>Excel</Pill></>}</div>
+            {list.length === 0 ? <p className="mt-3 text-[15px] text-slate-600">No suggestions yet.</p> : (
+              <ul className="mt-3 divide-y divide-slate-200">{list.map((s) => (
+                <li key={s.id} className="flex items-start gap-2 py-3"><div className="min-w-0 flex-1"><p className="text-[15px] font-semibold">{s.title || '(no title)'}</p><p className="mt-0.5 text-xs text-slate-600">{s.date} · {s.type} · {about(s)}</p>{s.text && <p className="mt-1.5 whitespace-pre-wrap text-sm leading-5 text-slate-600">{s.text}</p>}<button type="button" onClick={() => mail([s])} className="mt-1.5 text-[13px] font-semibold underline underline-offset-4">Email this one</button></div>
+                  <button type="button" aria-label="Delete suggestion" onClick={() => { if (window.confirm('Delete this suggestion?')) setList(list.filter((x) => x.id !== s.id)); }} className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-bad"><Trash2 size={16} strokeWidth={1.75} /></button></li>))}</ul>)}
+          </section>
+        </aside>
+      </main>
+      <Footer /><BottomBar />
+    </>
   );
 }

@@ -1,10 +1,11 @@
-import { RotateCcw, Ruler, Settings as Cog, SlidersHorizontal, AlertTriangle } from 'lucide-react';
+import { AlertTriangle, RotateCcw } from 'lucide-react';
 import { DEFAULT_GROUPS, factoryDefault, useSettings } from '../store/settings';
-import { HoverHeading, Reveal } from '../components/motion';
 import { Accordion } from '../components/Accordion';
 import { num } from '../lib/format';
 import { THEME_MODES, useTheme } from '../lib/theme';
-import { useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { BottomBar, Footer, PageHeader, WRAP } from '../components/Shell';
+import { Pill, Toggle } from '../components/ui';
 
 function DefaultInput({ id, unit, label }: { id: string; unit: string; label: string }) {
   const override = useSettings((s) => s.overrides[id]);
@@ -29,79 +30,67 @@ function DefaultInput({ id, unit, label }: { id: string; unit: string; label: st
   };
   const changed = override !== undefined && JSON.stringify(override) !== JSON.stringify(factory);
   return (
-    <div className="grid grid-cols-1 items-center gap-1 border-b border-dashed border-navy-950/[0.06] py-2 sm:grid-cols-[1fr_200px]">
+    <div className="grid grid-cols-1 items-center gap-1 border-b border-slate-200 py-2 sm:grid-cols-[1fr_200px]">
       <div className="text-sm text-slate-700">{label} <span className="text-xs text-slate-400">({unit || 'no unit'})</span>{changed && <span className="ml-2 font-mono text-[11px] text-gold-700">edited</span>}</div>
       <div>
         <input value={text} onChange={(e) => commit(e.target.value)} inputMode="decimal" aria-label={label}
-          className={`w-full rounded-lg border px-3 py-1.5 text-sm tabular-nums outline-none focus:ring-2 ${err ? 'border-rose-400 focus:ring-rose-200' : 'border-navy-950/[0.14] focus:ring-navy-100'}`} />
+          className={`h-10 w-full rounded-[12px] border bg-slate-100 px-3 text-sm font-medium tabular-nums outline-none focus:border-navy-950 focus:bg-white ${err ? 'border-bad' : 'border-transparent'}`} />
         {err && <p className="text-xs text-bad">{err}</p>}
       </div>
     </div>
   );
 }
 
+function Choice<T extends string | number>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap rounded-[22px] bg-slate-100 p-1">
+      {options.map(([v, l]) => <button key={String(v)} type="button" aria-pressed={v === value} onClick={() => onChange(v)} className={`h-9 whitespace-nowrap rounded-full px-3.5 text-[13px] font-semibold transition-colors duration-150 ${v === value ? 'bg-navy-950 text-white' : 'text-slate-600 hover:text-navy-950'}`}>{l}</button>)}
+    </div>
+  );
+}
+function Row({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+  return <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-slate-200 py-4"><div className="min-w-0 flex-1 basis-[220px]"><p className="text-[15px] font-semibold leading-5">{title}</p><p className="mt-1 text-[13px] leading-[18px] text-slate-600">{text}</p></div>{children}</div>;
+}
+const CARD = 'rounded-[28px] border border-slate-200 bg-white px-5 pb-3 pt-6 sm:px-7';
+
+/** Saved tool inputs, report clips and suggestions. Settings and theme are not counted. */
+const savedKeys = () => { try { return Object.keys(localStorage).filter((k) => k.startsWith('fpro:inputs:') || k === 'fpro:report-clips' || k === 'fpro:suggestions'); } catch { return []; } };
+
 export default function SettingsPage() {
-  const { marlaSqft, setMarla, lengthUnit, setLengthUnit, resetDefaults } = useSettings();
+  const s = useSettings();
   const { mode, setMode } = useTheme();
   const [key, setKey] = useState(0);
+  const [saved, setSaved] = useState(() => savedKeys().length);
+  useEffect(() => { document.title = 'Settings · FPro Tools'; }, []);
+  const clear = () => {
+    if (!window.confirm(`Clear saved work from ${saved} ${saved === 1 ? 'place' : 'places'} on this device? This removes tool inputs, registers, reports and suggestions. It cannot be undone.`)) return;
+    savedKeys().forEach((k) => localStorage.removeItem(k)); setSaved(0);
+  };
   return (
-    <div className="mx-auto max-w-4xl space-y-5" key={key}>
-      <Reveal>
-        <div className="max-w-3xl">
-          <div>
-            <HoverHeading text="Settings & default factors" className="text-[32px] leading-[1.1] text-navy-950 sm:text-[40px]" />
-            <p className="mt-3 text-[15px] leading-6 text-slate-600">Saved on this device. Default factors are typical values, not regulations.</p>
-          </div>
+    <>
+      <PageHeader back={{ to: '/app', label: 'Overview' }} crumb="Preferences" title="Settings" text="Units, language and what this device keeps." />
+      <main className={`${WRAP} pt-8 lg:pt-12`}>
+        <div className="grid items-start gap-5 lg:grid-cols-2">
+          <section className={CARD}><h2 className="head-3 mb-4">Units and language</h2>
+            <Row title="Length" text="Used in every result."><Choice label="Length" value={s.lengthUnit} onChange={s.setLengthUnit} options={[['ft', 'Feet'], ['m', 'Metres']]} /></Row>
+            <Row title="Marla size" text="The LDA rules define 225 sq ft in Lahore and 272 sq ft in other Punjab districts (BZR 2019, § 1.1). Building rules always use 225."><Choice label="Marla size" value={s.marlaSqft} onChange={s.setMarla} options={[[225, '225 sq ft'], [250, '250'], [272.25, '272.25']]} /></Row>
+            <Row title="Search language" text="Search understands both. This sets its labels."><Choice label="Search language" value={s.searchLang} onChange={(v) => s.setPref({ searchLang: v })} options={[['en', 'English'], ['ur', 'Roman Urdu']]} /></Row>
+            <Row title="Appearance" text="After sunset follows the sun in Lahore, worked out on this device. Printing is always white."><Choice label="Appearance" value={mode} onChange={setMode} options={THEME_MODES.map((t) => [t.id, t.label])} /></Row>
+          </section>
+          <section className={CARD}><h2 className="head-3 mb-4">This device</h2>
+            <Row title="Remember recent tools" text="Shows them under Continue on the overview."><Toggle label="Remember recent tools" checked={s.rememberRecent} onChange={(v) => s.setPref({ rememberRecent: v })} /></Row>
+            <Row title="Show clause references" text="Adds the clause and page tag next to results. Sources stay listed under every result."><Toggle label="Show clause references" checked={s.showRefs} onChange={(v) => s.setPref({ showRefs: v })} /></Row>
+            <Row title="Reduce motion" text="Turns off sliding and scaling."><Toggle label="Reduce motion" checked={s.reduceMotion} onChange={(v) => s.setPref({ reduceMotion: v })} /></Row>
+            <Row title="Saved work" text={saved ? `Work from ${saved} ${saved === 1 ? 'place' : 'places'} is stored in this browser only.` : 'Nothing is saved yet.'}><Pill kind="secondary" small onClick={clear} disabled={!saved}>Clear saved work</Pill></Row>
+          </section>
         </div>
-      </Reveal>
-
-      <section className="rounded-2xl border border-white bg-white p-5">
-        <h2 className="group mb-3 flex items-center gap-2 font-medium text-navy-950"><Ruler size={18} className="text-slate-400" /><span className="">Display and units</span></h2>
-        <div className="mb-5">
-          <p className="mb-1 text-sm font-medium text-slate-700">Appearance</p>
-          <div className="flex flex-wrap gap-2">
-            {THEME_MODES.map((t) => (
-              <button key={t.id} type="button" aria-pressed={mode === t.id} onClick={() => setMode(t.id)} className={`rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${mode === t.id ? 'bg-navy-950 text-paper ring-navy-900' : 'bg-white text-navy-950 ring-slate-300 hover:bg-navy-50'}`}>{t.label}</button>
-            ))}
-          </div>
-          <p className="mt-1 text-xs text-slate-500">After sunset follows the sun in Lahore, worked out on this device with the same solar formula as Sun and Shadow. Printing always gives a white page.</p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <p className="mb-1 text-sm font-medium text-slate-700">Marla size</p>
-            <div className="flex flex-wrap gap-2">
-              {[225, 250, 272.25].map((m) => (
-                <button key={m} type="button" onClick={() => setMarla(m)} className={`rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${marlaSqft === m ? 'bg-navy-950 text-paper ring-navy-900' : 'bg-white text-navy-950 ring-slate-300 hover:bg-navy-50'}`}>{m} sq ft</button>
-              ))}
-            </div>
-            <p className="mt-1 text-xs text-slate-500">LDA regulations define 225 sq ft in Lahore and 272 sq ft in other Punjab districts (BZR 2019, clause 1.1). Building rules always use 225.</p>
-          </div>
-          <div>
-            <p className="mb-1 text-sm font-medium text-slate-700">Length units for results</p>
-            <div className="flex gap-2">
-              {(['ft', 'm'] as const).map((u) => (
-                <button key={u} type="button" onClick={() => setLengthUnit(u)} className={`rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${lengthUnit === u ? 'bg-navy-950 text-paper ring-navy-900' : 'bg-white text-navy-950 ring-slate-300 hover:bg-navy-50'}`}>{u === 'ft' ? 'Feet' : 'Metres'}</button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="space-y-2">
-        <div className="flex items-center gap-2">
-          <h2 className="group flex items-center gap-2 font-medium text-navy-950"><SlidersHorizontal size={18} className="text-slate-400" /><span className="">Default factors</span></h2>
-          <button type="button" onClick={() => { if (window.confirm('Reset all default factors, marla size and units to factory values?')) { resetDefaults(); setKey((k) => k + 1); } }}
-            className="group ml-auto inline-flex items-center gap-1.5 rounded-full border border-navy-950/[0.14] bg-white px-3 py-1.5 text-xs font-medium text-navy-950 hover:bg-navy-50">
-            <RotateCcw size={14} className="" /> Reset to defaults
-          </button>
-        </div>
-        <p className="flex items-center gap-2.5 rounded-xl border border-gold-400/50 bg-gold-50 px-4 py-3 text-sm text-gold-800"><AlertTriangle size={16} strokeWidth={1.5} /> Typical value, verify for your project. These are not from the rules library.</p>
-        {DEFAULT_GROUPS.map((g, i) => (
-          <Accordion key={g.id} title={g.title} defaultOpen={i === 0} badge={<span className="font-mono text-[11px] text-slate-400">{g.items.length}</span>}>
-            {g.items.map((it) => <DefaultInput key={it.id} id={it.id} unit={it.unit} label={it.label} />)}
-          </Accordion>
-        ))}
-      </section>
-    </div>
+        <section className={`${CARD} mt-5 !pb-6`} key={key}>
+          <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="head-3">Default factors</h2><Pill kind="secondary" small icon={RotateCcw} onClick={() => { if (window.confirm('Reset all default factors, marla size and units to factory values?')) { s.resetDefaults(); setKey((k) => k + 1); } }}>Reset to defaults</Pill></div>
+          <p className="my-4 flex items-start gap-2.5 rounded-[14px] bg-warn-soft px-4 py-3 text-sm leading-5 text-warn"><AlertTriangle size={16} strokeWidth={1.75} className="mt-0.5 shrink-0" /> Typical value, verify for your project. These are not from the rules library.</p>
+          {DEFAULT_GROUPS.map((g) => <Accordion key={g.id} title={g.title} badge={<span className="font-mono text-xs font-normal text-slate-500">{g.items.length}</span>}>{g.items.map((it) => <DefaultInput key={it.id} id={it.id} unit={it.unit} label={it.label} />)}</Accordion>)}
+        </section>
+      </main>
+      <Footer /><BottomBar />
+    </>
   );
 }

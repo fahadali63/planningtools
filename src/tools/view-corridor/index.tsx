@@ -44,7 +44,7 @@ export default function ViewCorridor() {
         {!err && (
           <Figure title="Sight-line section" note={blocked.length ? `${blocked.length} building(s) block the view` : 'view clear'} w={W} h={H} label="Section showing the sight line from the viewer to the landmark and buildings in between">
             <line x1={0} y1={g} x2={W} y2={g} stroke={INK} />
-            <polygon points={`${x0},${g - e * kz} ${x0 + D * kx},${g - T * kz} ${x0 + D * kx},${g} ${x0},${g}`} fill="rgba(110,110,118,0.10)" />
+            <polygon points={`${x0},${g - e * kz} ${x0 + D * kx},${g - T * kz} ${x0 + D * kx},${g} ${x0},${g}`} fill="rgba(242,92,84,0.10)" />
             <line x1={x0} y1={g - e * kz} x2={x0 + D * kx} y2={g - T * kz} stroke={MUSTARD} strokeWidth={1.5} />
             <Person x={x0} y={g} h={Math.max(14, e * kz)} />
             <rect x={x0 + D * kx - 6} y={g - T * kz} width={12} height={T * kz} fill={INK} />

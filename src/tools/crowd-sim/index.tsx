@@ -58,9 +58,9 @@ export default function CrowdSim() {
     const maxD = Math.max(1, ...Array.from(c.dist));
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const id = y * W + x;
-      if (c.wall[id]) { ctx.fillStyle = '#1c1c1e'; ctx.fillRect(x * k, y * k, k, k); }
-      else if (c.dist[id] === 0) { ctx.fillStyle = '#2f7d4f'; ctx.fillRect(x * k, y * k, k, k); }
-      else if (c.dist[id] > 0) { ctx.fillStyle = `rgba(110,110,118,${0.04 + 0.12 * (1 - c.dist[id] / maxD)})`; ctx.fillRect(x * k, y * k, k, k); }
+      if (c.wall[id]) { ctx.fillStyle = '#0f0f11'; ctx.fillRect(x * k, y * k, k, k); }
+      else if (c.dist[id] === 0) { ctx.fillStyle = '#23a26d'; ctx.fillRect(x * k, y * k, k, k); }
+      else if (c.dist[id] > 0) { ctx.fillStyle = `rgba(242,92,84,${0.04 + 0.12 * (1 - c.dist[id] / maxD)})`; ctx.fillRect(x * k, y * k, k, k); }
     }
     ctx.fillStyle = '#3d5f91';
     c.agents.forEach((a) => { if (!a.out) { ctx.beginPath(); ctx.arc((a.x + 0.5) * k, (a.y + 0.5) * k, k * 0.42, 0, Math.PI * 2); ctx.fill(); } });
@@ -84,7 +84,7 @@ export default function CrowdSim() {
       </>}
       result={<>
         <SimBar running={running && !done} onToggle={() => setRunning(!running)} onReset={() => { sim.current = make(); r.current = rng(9); rerender(); }} speed={speed} setSpeed={setSpeed} status={`${fmt(tSec, 0)} s · ${out} of ${total} out`} />
-        <figure className="mb-6 rounded-2xl border border-white bg-white p-5">
+        <figure className="mb-6 rounded-2xl border border-slate-200 bg-white p-5">
           <figcaption className="mb-3 text-sm font-medium text-navy-950">Evacuation <span className="ml-2 font-mono text-[11px] font-normal text-slate-500">blue = people · green = exits · shading = distance to exit</span></figcaption>
           <canvas ref={ref} width={760} height={Math.round((760 * H) / W)} className="h-auto w-full" role="img" aria-label={`Crowd evacuation: ${out} of ${total} people out`} />
           <div className="mt-3 h-2 w-full overflow-hidden rounded-sm bg-slate-100"><div className="h-full bg-gold-500" style={{ width: `${(out / Math.max(total, 1)) * 100}%` }} /></div>

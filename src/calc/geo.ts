@@ -294,11 +294,12 @@ export function toKML(feats: Feature[], docName = 'FPro export'): string {
 }
 
 export function toCSV(feats: Feature[]): string {
+  const cell = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
   const keys = [...new Set(feats.flatMap((f) => Object.keys(f.props)))];
   const rows = feats.map((f) => {
     const c = f.type === 'Point' ? (f.coords as LngLat[])[0] : null;
     const wkt = f.type === 'Point' ? `POINT (${c![0]} ${c![1]})` : f.type === 'LineString' ? `LINESTRING (${(f.coords as LngLat[]).map((p) => `${p[0]} ${p[1]}`).join(', ')})` : `POLYGON (${(f.coords as LngLat[][]).map((r) => `(${[...r, r[0]].map((p) => `${p[0]} ${p[1]}`).join(', ')})`).join(', ')})`;
-    return [f.name, f.type, c ? c[1] : '', c ? c[0] : '', `"${wkt}"`, ...keys.map((k) => String(f.props[k] ?? ''))].join(',');
+    return [cell(f.name), f.type, c ? c[1] : '', c ? c[0] : '', `"${wkt}"`, ...keys.map((k) => cell(String(f.props[k] ?? '')))].join(',');
   });
-  return [['name', 'type', 'lat', 'lon', 'wkt', ...keys].join(','), ...rows].join('\n');
+  return [['name', 'type', 'lat', 'lon', 'wkt', ...keys.map(cell)].join(','), ...rows].join('\n');
 }

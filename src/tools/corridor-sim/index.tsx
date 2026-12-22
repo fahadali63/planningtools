@@ -19,11 +19,11 @@ function SpaceTime({ hist, cells, signals }: { hist: number[][]; cells: number; 
     const ctx = cv.getContext('2d'); if (!ctx) return;
     const w = cv.width, h = cv.height, k = w / cells;
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(110,110,118,0.6)'; signals.forEach((a) => ctx.fillRect(a * k, 0, 1, h));
-    ctx.fillStyle = 'rgba(28,28,30,0.7)';
+    ctx.fillStyle = 'rgba(242,92,84,0.6)'; signals.forEach((a) => ctx.fillRect(a * k, 0, 1, h));
+    ctx.fillStyle = 'rgba(15,15,17,0.7)';
     hist.forEach((row, t) => row.forEach((i) => ctx.fillRect(i * k, t, Math.max(1, k * 0.6), 1)));
   });
-  return <canvas ref={ref} width={720} height={240} style={{ width: '100%', height: '100%', border: '1px solid rgba(28,28,30,0.12)' }} />;
+  return <canvas ref={ref} width={720} height={240} style={{ width: '100%', height: '100%', border: '1px solid rgba(15,15,17,0.12)' }} />;
 }
 
 export default function CorridorSim() {

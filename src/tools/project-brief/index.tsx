@@ -30,7 +30,7 @@ export default function ProjectBrief() {
         <TextField label="Duration" value={s.time} onChange={(v) => set({ ...s, time: v })} />
         <TextField label="For (course, client)" value={s.who} onChange={(v) => set({ ...s, who: v })} />
       </>}
-      result={<section className="rounded-2xl border border-white bg-white">
+      result={<section className="rounded-2xl border border-slate-200 bg-white">
         <div className="flex items-center border-b border-navy-950/[0.08] px-5 py-4"><h2 className="font-display text-xl text-navy-950">{title}</h2><div className="ml-auto"><ExportBar fileName="fpro-brief" getText={text} getSheets={() => [{ name: 'Brief', rows: text().split('\n').map((l) => [l]) }]} /></div></div>
         <div className="px-5 py-4 text-sm leading-6 text-slate-600">
           <div className="font-mono text-xs text-slate-500">{s.scale} · {s.time}{s.who ? ` · ${s.who}` : ''}</div>

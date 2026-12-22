@@ -1,13 +1,12 @@
 // Small presentation helpers. Motion here only explains something: a press, a menu, one entrance.
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
-import { useTheme } from '../lib/theme';
 import type { LucideIcon } from 'lucide-react';
 
 /** Page title in the display face. Static: headings do not animate. */
 export function HoverHeading({ text, as = 'h1', className = '' }: { text: string; as?: 'h1' | 'h2' | 'h3'; className?: string }) {
   const Tag = as;
-  return <Tag className={`font-display font-medium tracking-[-0.02em] ${className}`}>{text}</Tag>;
+  return <Tag className={`font-display font-bold tracking-[-0.03em] ${className}`}>{text}</Tag>;
 }
 
 /** Plain surface. Kept as a name so older imports still work. */
@@ -30,7 +29,7 @@ export function CtaButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center gap-2 rounded-full bg-navy-950 font-medium text-white transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-navy-700 active:scale-[0.98] disabled:opacity-50 ${pad} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full bg-navy-950 font-semibold text-white transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-navy-700 active:scale-[0.98] disabled:opacity-50 ${pad} ${className}`}
     >
       {label}
       {Icon ? <Icon size={16} strokeWidth={1.75} /> : null}
@@ -48,8 +47,3 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
   );
 }
 
-/** The F mark from the brand kit. `onDark` is the version for dark surfaces. */
-export function BrandMark({ onDark = false, className = 'h-7 w-auto' }: { onDark?: boolean; className?: string }) {
-  const dark = useTheme((s) => s.dark);
-  return <img src={`/brand/${onDark || dark ? 'symbol-on-dark' : 'symbol-color'}.svg`} alt="" width={24} height={29} className={className} />;
-}

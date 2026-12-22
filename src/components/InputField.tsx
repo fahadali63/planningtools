@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
+import { Info } from 'lucide-react';
 import type { SourceRef } from '../data/types';
-import { SourceBadge } from './SourceBadge';
+import { SourceBadge, sourceRef } from './SourceBadge';
 import { num } from '../lib/format';
 
 export interface NumberFieldProps {
@@ -30,17 +31,19 @@ export function validateNumber(v: string | number, opts: { min?: number; max?: n
   return null;
 }
 
-const LABEL = 'text-[13px] leading-5 text-navy-900';
-const FIELD = 'h-10 w-full rounded-xl border bg-white px-3 text-sm text-navy-950 outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-slate-400 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(110,110,118,0.35)]';
+const LABEL = 'text-sm font-semibold leading-5 text-navy-950';
+const Help = ({ id, children }: { id?: string; children: ReactNode }) => <span id={id} className="flex items-start gap-2 text-[13px] leading-5 text-slate-600"><Info size={14} strokeWidth={1.75} className="mt-[3px] shrink-0" /><span>{children}</span></span>;
+const FIELD = 'h-12 w-full rounded-2xl border bg-slate-100 px-4 text-[15px] font-medium text-navy-950 outline-none transition-[border-color,background-color] duration-150 placeholder:font-normal placeholder:text-slate-500 focus:border-navy-950 focus:bg-white';
 
 export function NumberField({ label, value, onChange, unit, min = 0, max, step = 'any', help, source, notInLibrary, allowEmpty, className = '' }: NumberFieldProps) {
   const id = useId();
   const err = validateNumber(value, { min, max, allowEmpty: allowEmpty || notInLibrary });
   const empty = String(value ?? '').trim() === '';
+  const lib = source?.kind === 'library' ? sourceRef(source) : null;
   const describedBy = [err ? `${id}-err` : '', help ? `${id}-help` : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={id} className={LABEL}>{label}</label>
+      <div className="flex items-start justify-between gap-2"><label htmlFor={id} className={LABEL}>{label}</label>{lib?.ref && <span className="ref ref-tag -my-px" title={lib.doc}>{lib.ref}</span>}</div>
       <div className="relative">
         <input
           id={id}
@@ -52,13 +55,13 @@ export function NumberField({ label, value, onChange, unit, min = 0, max, step =
           aria-invalid={!!err}
           aria-describedby={describedBy}
           data-step={step}
-          className={`${FIELD} num ${unit ? 'pr-16' : ''} ${err ? 'border-bad/50' : notInLibrary && empty ? 'border-dashed border-bad/40 bg-bad/[0.02]' : 'border-navy-950/[0.14]'}`}
+          className={`${FIELD} num ${unit ? 'pr-20' : ''} ${err ? 'border-bad/50' : notInLibrary && empty ? 'border-dashed border-bad/40 bg-bad/[0.02]' : 'border-transparent'}`}
         />
-        {unit ? <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-[11px] text-slate-500">{unit}</span> : null}
+        {unit ? <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500">{unit}</span> : null}
       </div>
       {err && !(notInLibrary && empty) ? <span id={`${id}-err`} className="text-xs text-bad">{err}</span> : null}
       {notInLibrary ? <SourceBadge source={{ kind: 'missing', text: 'enter the value' }} /> : source ? <SourceBadge source={source} /> : null}
-      {help ? <span id={`${id}-help`} className="text-xs leading-5 text-slate-500">{help}</span> : null}
+      {help ? <Help id={`${id}-help`}>{help}</Help> : null}
     </div>
   );
 }
@@ -68,10 +71,10 @@ export function SelectField<T extends string>({ label, value, onChange, options,
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       <label htmlFor={id} className={LABEL}>{label}</label>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value as T)} className={`${FIELD} border-navy-950/[0.14] pr-8`}>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value as T)} className={`${FIELD} border-transparent pr-8`}>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
-      {help ? <span className="text-xs leading-5 text-slate-500">{help}</span> : null}
+      {help ? <Help>{help}</Help> : null}
     </div>
   );
 }
@@ -81,7 +84,7 @@ export function TextField({ label, value, onChange, placeholder, list, className
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       <label htmlFor={id} className={LABEL}>{label}</label>
-      <input id={id} value={value} placeholder={placeholder} list={list ? `${id}-list` : undefined} onChange={(e) => onChange(e.target.value)} className={`${FIELD} border-navy-950/[0.14]`} />
+      <input id={id} value={value} placeholder={placeholder} list={list ? `${id}-list` : undefined} onChange={(e) => onChange(e.target.value)} className={`${FIELD} border-transparent`} />
       {list && <datalist id={`${id}-list`}>{list.map((o) => <option key={o} value={o} />)}</datalist>}
     </div>
   );
@@ -97,7 +100,7 @@ export function CellInput({ value, onChange, min = 0, className = '', ariaLabel 
       inputMode="decimal"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`num h-8 w-full min-w-16 rounded-lg border bg-white px-2 text-sm outline-none transition-[border-color,box-shadow] duration-150 focus:border-navy-950/40 focus:shadow-[0_0_0_3px_rgba(110,110,118,0.35)] ${err ? 'border-bad/50' : 'border-navy-950/[0.14]'} ${className}`}
+      className={`num h-9 w-full min-w-16 rounded-[10px] border bg-slate-100 px-2.5 text-sm font-medium outline-none transition-[border-color,background-color] duration-150 focus:border-navy-950 focus:bg-white ${err ? 'border-bad/50' : 'border-transparent'} ${className}`}
     />
   );
 }
@@ -110,10 +113,10 @@ export function allValid(...checks: (string | null)[]): boolean {
 /** Two or three short choices side by side. */
 export function Segmented<T extends string>({ label, value, onChange, options, className = '' }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; className?: string }) {
   return (
-    <div role="group" aria-label={label} className={`flex rounded-[12px] bg-slate-100 p-1 ${className}`}>
+    <div role="group" aria-label={label} className={`flex rounded-full bg-slate-100 p-1 ${className}`}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-          className={`h-9 flex-1 whitespace-nowrap rounded-[9px] px-3 text-[13px] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${value === o.value ? 'bg-white font-medium text-navy-950 shadow-[0_1px_2px_rgba(28,28,30,0.1)]' : 'text-slate-600 hover:text-navy-950'}`}>
+          className={`h-9 flex-1 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${value === o.value ? 'bg-navy-950 text-white' : 'text-slate-600 hover:text-navy-950'}`}>
           {o.label}
         </button>
       ))}

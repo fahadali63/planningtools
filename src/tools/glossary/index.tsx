@@ -12,7 +12,7 @@ export default function Glossary() {
   return (
     <ToolPage id="glossary" inputs={null}
       intro="Urdu, Roman Urdu and English terms used in planning, land revenue records and property transactions, with plain explanations. Search in any of the three. Explanations are general, not legal definitions."
-      result={<section className="rounded-2xl border border-white bg-white">
+      result={<section className="rounded-2xl border border-slate-200 bg-white">
         <div className="flex flex-wrap items-center gap-3 border-b border-navy-950/[0.08] px-5 py-4">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: khasra, انتقال, mutation" aria-label="Search the glossary" className="h-10 min-w-0 flex-1 rounded-xl border border-navy-950/[0.14] px-3 text-sm" />
           <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category" className="h-10 rounded-xl border border-navy-950/[0.14] bg-white px-3 text-sm">{cats.map((c) => <option key={c}>{c}</option>)}</select>

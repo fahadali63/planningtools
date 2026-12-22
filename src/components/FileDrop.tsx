@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { unzipSync, strFromU8 } from 'fflate';
+import { takeFile } from '../lib/handoff';
 import { parseKML, parseGeoJSON, parseCSVPoints, type Feature } from '../calc/geo';
 
 /** Reads a file the user picks. Everything stays in the browser; nothing is uploaded anywhere. */
@@ -8,13 +9,16 @@ export function FileDrop({ accept, onText, label = 'Choose a file or drop it her
   const ref = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const read = async (f: File) => { const buf = new Uint8Array(await f.arrayBuffer()); onText(new TextDecoder().decode(buf), f.name, buf); };
+  // A file dropped on the search opens here, already loaded.
+  const first = useRef(onText); first.current = onText;
+  useEffect(() => { const f = takeFile(accept); if (f) first.current(new TextDecoder().decode(f.bytes), f.name, f.bytes); }, [accept]);
   return (
-    <div
+    <div data-drop
       onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) read(f); }}
-      className={`rounded-xl border border-dashed p-4 text-center transition-colors duration-150 ${over ? 'border-gold-500 bg-gold-500/10' : 'border-navy-950/[0.18] bg-slate-50'}`}>
-      <button type="button" onClick={() => ref.current?.click()} className="inline-flex h-9 items-center gap-2 rounded-full bg-navy-950 px-3 text-sm text-paper hover:bg-navy-800"><Upload size={15} strokeWidth={1.5} /> {label}</button>
-      {hint && <div className="mt-2 text-xs text-slate-500">{hint}</div>}
+      className={`rounded-[20px] border-2 border-dashed p-6 text-center transition-colors duration-150 ${over ? 'border-coral bg-coral-soft' : 'border-slate-300 bg-slate-50'}`}>
+      <button type="button" onClick={() => ref.current?.click()} className="inline-flex h-11 items-center gap-2 rounded-full bg-navy-950 px-5 text-sm font-semibold text-white hover:bg-navy-700"><Upload size={15} strokeWidth={1.5} /> {label}</button>
+      {hint && <div className="mt-3 text-[13px] text-slate-600">{hint}</div>}
       <input ref={ref} type="file" accept={accept} className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) read(f); e.target.value = ''; }} />
     </div>
   );

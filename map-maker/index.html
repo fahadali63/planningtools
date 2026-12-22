@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GeoTIFF Map Maker · FPro Tools</title>
+  <meta name="description" content="Load GeoTIFFs and shapefiles, style them, lay out the sheet and export a print-ready map. Runs in your browser.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/app" aria-label="FPro Tools home"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M0 31V9C0 4.03 4.03 0 9 0H33C36.87 0 40 3.13 40 7V7C40 10.87 36.87 14 33 14H18C16.34 14 15 15.34 15 17V17C15 18.66 16.34 20 18 20H25.5C28.54 20 31 22.46 31 25.5V25.5C31 28.54 28.54 31 25.5 31H18C16.34 31 15 32.34 15 34V34C15 37.31 12.31 40 9 40V40C4.03 40 0 35.97 0 31Z" fill="currentColor"/><rect x="24" y="32" width="8" height="8" rx="2.5" fill="#F25C54"/></svg><b><span>FPRO</span>TOOLS</b></a>
+  <h1>GeoTIFF Map Maker</h1>
+  <div class="read" aria-hidden="true"><span>On sheet <b id="r-mm">-</b></span><span>Grid <b id="r-grid">-</b></span><span>Lon, Lat <b id="r-ll">-</b></span></div>
+  <button class="pill add" data-pick aria-label="Add files"><i data-icon="plus" data-size="16"></i><span>Add files</span></button>
+  <a class="pill solid arrow all" href="/tools">All FPro tools<i data-icon="arrow-up-right" data-size="16"></i></a>
+</header>
+
+<div class="desk" id="desk">
+  <aside class="stack" aria-label="Layers"><p class="eyebrow"><span>Layers</span><span id="lcount">0</span></p><ul id="stack"></ul><button class="dark-pill" data-pick><i data-icon="plus" data-size="15"></i>GeoTIFF or shapefile</button></aside>
+  <input id="files" type="file" accept=".tif,.tiff,.gtif,.zip,.shp,.dbf,.prj,.shx,.cpg" multiple hidden>
+
+  <main class="stage" id="stage"><canvas id="pv" width="1600" height="1131" aria-label="The map sheet"></canvas>
+    <div class="empty" id="empty"><span class="ic"><i data-icon="file-up" data-size="20"></i></span><h2>Drop a GeoTIFF or shapefile here</h2><p>For a shapefile, pick a .zip, or select the .shp together with its .dbf and .prj files. You can mix them with GeoTIFFs in one go.</p><button class="pill solid" data-pick>Choose files</button><small>.tif .tiff .gtif .zip .shp .dbf .prj .shx .cpg</small><small>Your files are read in your browser. Nothing is uploaded.</small></div>
+  </main>
+  <p class="hint" id="afl">Drop files anywhere on the desk. Click a ruler to add a guide line.</p>
+  <div id="st" class="st" role="status" hidden></div><span id="cur" hidden></span>
+
+  <nav class="tray tls" aria-label="Tools">
+    <button id="t-select" class="on"><i data-icon="mouse-pointer-2"></i>Select</button>
+    <button data-tool="line"><i data-icon="slash"></i>Line</button><button data-tool="poly"><i data-icon="pentagon"></i>Polygon</button><button data-tool="rect"><i data-icon="square"></i>Rectangle</button><button data-tool="circle"><i data-icon="circle"></i>Circle</button>
+    <hr><button data-tool="marea"><i data-icon="land-plot"></i>Area</button><button data-tool="mdist"><i data-icon="ruler"></i>Distance</button>
+    <hr><button id="addf"><i data-icon="frame"></i>Frame</button><button id="addt"><i data-icon="type"></i>Text</button><button id="addc"><i data-icon="chart-column"></i>Chart</button><button id="addi"><i data-icon="image"></i>Image</button>
+  </nav><input type="file" id="imgf" accept="image/*" hidden>
+
+  <div class="cards left" id="layers"></div><div class="cards left" id="vlayers"></div><div class="cards right" id="selp"></div>
+  <div class="cards right" id="pen" hidden><div class="lyr on"><header><small>Pen tray</small><b id="pen-t"></b><button data-close aria-label="Close">×</button></header>
+    <p class="sub" id="toolhint"></p>
+    <div class="r"><div><label>Line colour</label><input id="dcol" type="color" value="#d62828"></div><div><label>Line width (mm)</label><input id="dw" type="number" value="0.6" step="0.1" min="0.1"></div></div>
+    <div class="shape-only"><label class="ck">Fill shapes<input id="dfill" type="checkbox"></label><label>Fill colour</label><input id="dfcol" type="color" value="#ffd166"><label>Fill opacity</label><input id="dfop" type="range" min="0.05" max="1" step="0.05" value="0.35"></div>
+    <div id="meas"></div></div></div>
+
+  <section class="drawer" id="d-sheet" hidden><header><h2>Sheet</h2><p id="sheet-sub"></p><button class="round" data-shut aria-label="Close"><i data-icon="chevron-down"></i></button></header><div class="cols">
+    <div><label>Paper size</label><select id="paper" data-tiles="paper"><option>A4</option><option>A3</option><option>A2</option><option>A1</option></select></div>
+    <div><label>Orientation</label><select id="orient" data-tiles="orient"><option value="l">Landscape</option><option value="p">Portrait</option></select><label for="margin">Margin (mm)</label><input id="margin" type="number" value="10" min="0" max="50"></div>
+    <div><label for="title">Title</label><input id="title" value="Map title"><label for="sub">Subtitle, optional</label><input id="sub"></div>
+    <div><label for="font">Map font</label><select id="font"><option>Arial</option><option>Segoe UI</option><option>Calibri</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Georgia</option><option>Times New Roman</option><option>Cambria</option><option>Palatino Linotype</option><option>Courier New</option><option>Consolas</option></select></div>
+    <div><label>Rulers</label><select id="ruler" data-tiles="list"><option value="view">Preview, not exported</option><option value="print">Printed on all four sides</option><option value="off">Off</option></select></div>
+    <div class="guides"><label class="ck">Snap to guides (Alt skips)<input type="checkbox" id="snap" checked></label><div id="glist"></div><button class="s" id="gclr">Clear all guides</button><p class="sub">Click a ruler to drop a guide. Drag it back to remove it. Guides are never exported.</p></div></div></section>
+
+  <section class="drawer" id="d-frames" hidden><header><h2>Frames</h2><p>Each frame holds one layer</p><button class="round" data-shut aria-label="Close"><i data-icon="chevron-down"></i></button></header><div class="cols">
+    <div><label>Layout preset</label><select id="layout" data-tiles="layout"><option value="s">1 frame</option><option value="h">Side by side</option><option value="v">Stacked</option><option value="q">4 frames</option></select><div class="btns"><button class="s" id="addf2">+ Map frame</button><button class="s" id="rlay">Reset frames to preset</button></div></div>
+    <div class="wide"><div id="frames" class="fr"></div><p class="sub">Moving or resizing a frame by hand leaves the preset until you reset it.</p></div></div></section>
+
+  <section class="drawer" id="d-base" hidden><header><h2>Basemap</h2><p>The default for every frame. A frame can have its own under Grid.</p><button class="round" data-shut aria-label="Close"><i data-icon="chevron-down"></i></button></header><div class="cols">
+    <div class="wide"><div class="bms tiles"><button data-bm="" class="on"><i class="b0"></i>None</button><button data-bm="sat"><i class="b1"></i>Satellite</button><button data-bm="osm"><i class="b2"></i>OpenStreetMap</button><button data-bm="natgeo"><i class="b3"></i>Nat. Geographic</button><button data-bm="topo"><i class="b4"></i>Topographic</button><button data-bm="terrain"><i class="b5"></i>Terrain</button></div>
+      <p class="sub">Needs the internet: map images come from Esri and OpenStreetMap, which then see the area you are looking at. Your files are not sent.</p></div>
+    <div><label for="op">Raster opacity</label><input id="op" type="range" min="0.1" max="1" step="0.05" value="1"><p class="sub">Lower it to see the basemap through the raster. The basemap needs a known coordinate system.</p></div></div></section>
+
+  <section class="drawer" id="d-grid" hidden><header><h2>Grid</h2><p>Every frame keeps its own grid</p><button class="round" data-shut aria-label="Close"><i data-icon="chevron-down"></i></button></header><div class="ftabs tiles" id="ftabs"></div><div id="fgrid"></div>
+    <div hidden><input type="checkbox" id="crs" checked><input type="checkbox" id="grid" checked><select id="gtype"><option value="dd">dd</option><option value="dms">dms</option><option value="native">native</option></select><input id="gcol" type="color" value="#444444"><input id="giv" type="number"><input type="checkbox" id="gsT" checked><input type="checkbox" id="gsB" checked><input type="checkbox" id="gsL" checked><input type="checkbox" id="gsR" checked></div></section>
+
+  <section class="drawer" id="d-elem" hidden><header><h2>Elements</h2><p>Defaults for every frame. Drag any element on the map to place it.</p><button class="round" data-shut aria-label="Close"><i data-icon="chevron-down"></i></button></header><div class="cols">
+    <div><label class="ck">North arrow<input type="checkbox" id="na" checked></label><select id="nas" data-tiles="na"><option value="split">Split arrow</option><option value="simple">Simple arrow</option><option value="compass">Compass star</option><option value="circle">Circle arrow</option><option value="star8">Eight-point star</option></select><label>Size</label><input id="nasz" type="range" min="0.5" max="3" step="0.05" value="1" aria-label="North arrow size"></div>
+    <div><label class="ck">Scale bar<input type="checkbox" id="sb" checked></label><select id="sbs" data-tiles="sb"><option value="alt">Alternating bar</option><option value="line">Line with ticks</option><option value="stepped">Stepped bar</option><option value="hollow">Hollow bar</option><option value="ratio">Ratio only (1:N)</option></select><label>Size</label><input id="sbsz" type="range" min="0.5" max="3" step="0.05" value="1" aria-label="Scale bar size"></div>
+    <div><label class="ck">Legend<input type="checkbox" id="leg" checked></label><div class="r"><div><label for="ltitle">Legend title</label><input id="ltitle" value="Legend"></div><div><label for="lfont">Legend font</label><select id="lfont"><option value="">Same as map</option><option>Arial</option><option>Segoe UI</option><option>Calibri</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Georgia</option><option>Times New Roman</option><option>Cambria</option><option>Palatino Linotype</option><option>Courier New</option><option>Consolas</option></select></div></div><label>Size</label><input id="lscale" type="range" min="0.5" max="3" step="0.05" value="1" aria-label="Legend size"><button class="s" id="rst">Reset element positions</button></div></div></section>
+
+  <section class="drawer" id="d-export" hidden><header><h2>Export</h2><p id="exp-name"></p><button class="round" data-shut aria-label="Close"><i data-icon="chevron-down"></i></button></header><div class="cols">
+    <div><label>Format</label><select id="fmt" data-tiles="fmt"><option value="png">PNG</option><option value="jpg">JPG</option><option value="pdf" selected>PDF</option></select><p class="sub">One page at the exact sheet size.</p></div>
+    <div class="wide"><label for="dpi">Resolution, dots per inch</label><div class="tiles dpi" id="dpis"></div><input id="dpi" type="number" value="300" min="30" step="1"></div>
+    <div><label>Output</label><p class="out"><b id="out-px"></b><small id="out-mp"></small></p><button id="exp" class="pill accent arrow">Export map<i data-icon="arrow-up-right" data-size="16"></i></button></div></div></section>
+</div>
+
+<footer class="cells">
+  <button data-d="sheet"><small>Sheet</small><b id="c-sheet"></b><i data-icon="arrow-up" data-size="16"></i></button>
+  <button data-d="frames"><small>Frames</small><b id="c-frames"></b><i data-icon="arrow-up" data-size="16"></i></button>
+  <div class="zoom"><span><small>Map view</small><b id="c-view"></b></span><span class="zb"><button class="round" id="zo" aria-label="Zoom out"><i data-icon="minus" data-size="16"></i></button><button class="round" id="zi" aria-label="Zoom in"><i data-icon="plus" data-size="16"></i></button><button class="round" id="zf" aria-label="Fit to frame"><i data-icon="maximize" data-size="16"></i></button></span></div>
+  <button data-d="base"><small>Basemap</small><b id="c-base"></b><i data-icon="arrow-up" data-size="16"></i></button>
+  <button data-d="grid"><small>Grid</small><b id="c-grid"></b><i data-icon="arrow-up" data-size="16"></i></button>
+  <button data-d="elem"><small>Elements</small><b id="c-elem"></b><i data-icon="arrow-up" data-size="16"></i></button>
+  <button data-d="export" class="exp"><small>Export</small><b id="c-export"></b><i data-icon="arrow-up-right" data-size="16"></i></button>
+</footer>
+<dialog id="ask"><h2 id="ask-t"></h2><p id="ask-p"></p><form method="dialog"><button class="pill accent" value="yes">Export anyway</button><button class="pill" value="no" autofocus>Pick a lower resolution</button></form></dialog>
+<div class="toast" id="toast" role="alert" hidden></div>
+<script type="module" src="./desk.js"></script>
+</body>
+</html>

@@ -94,7 +94,7 @@ export default function SiteSelection() {
               <span className="w-12 text-right font-medium tabular-nums">{fmt(r.score, 2)}</span>
             </li>))}</ol>
           <Accordion title="Criteria weights chart">
-            <div className="h-56"><Bar data={{ labels: s.criteria, datasets: [{ label: 'Weight %', data: res.weights.map((w) => +(w * 100).toFixed(2)), backgroundColor: '#96969c' }] }} options={{ plugins: { legend: { display: false } } }} /></div>
+            <div className="h-56"><Bar data={{ labels: s.criteria, datasets: [{ label: 'Weight %', data: res.weights.map((w) => +(w * 100).toFixed(2)), backgroundColor: '#f25c54' }] }} options={{ plugins: { legend: { display: false } } }} /></div>
           </Accordion>
         </>)}
       </ResultCard>}

@@ -51,7 +51,7 @@ function draw(ctx: CanvasRenderingContext2D, sim: Simulation) {
   const stop = (APPROACH + BOX / 2 - APPROACH) * scale;
   for (const arm of ARMS) {
     const light = lightFor(arm, sim.t, sim.cfg);
-    const col = light === 'green' ? '#2f7d4f' : light === 'amber' ? '#f2b92b' : '#b3261e';
+    const col = light === 'green' ? '#23a26d' : light === 'amber' ? '#f2b92b' : '#c8323a';
     const w = half(arm);
     ctx.lineWidth = 2.5; ctx.strokeStyle = '#0b0b0c'; ctx.fillStyle = col;
     ctx.beginPath();
@@ -193,7 +193,7 @@ export default function Simulator() {
       result={<div className="space-y-4">
         <p className="flex items-center gap-2.5 rounded-xl border border-gold-400/50 bg-gold-50 px-4 py-3 text-sm text-gold-800"><AlertTriangle size={16} strokeWidth={1.5} /> Planning-level estimate. Calibrate with local counts.</p>
         <div className="grid gap-4 xl:grid-cols-[minmax(0,560px)_1fr]">
-          <div className="rounded-2xl border border-white bg-white p-3">
+          <div className="rounded-2xl border border-slate-200 bg-white p-3">
             <canvas ref={canvasRef} style={{ width: '100%', maxWidth: SIZE, aspectRatio: '1 / 1' }} className="mx-auto block rounded-xl" aria-label="Junction animation" />
             <div className="no-print mt-3 flex flex-wrap items-center gap-2">
               {running

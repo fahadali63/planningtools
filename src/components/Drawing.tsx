@@ -2,24 +2,24 @@
 // ink outlines, grey hatch for the thing that matters, mono dimension labels.
 import type { ReactNode } from 'react';
 
-export const INK = '#1c1c1e';
-export const MUTED = '#66666b';
-export const FAINT = 'rgba(28,28,30,0.12)';
+export const INK = '#0f0f11';
+export const MUTED = '#5c5f66';
+export const FAINT = 'rgba(15,15,17,0.12)';
 /** Grey mark for the part that matters (named for the accent it replaced). */
-export const MUSTARD = '#96969c';
+export const MUSTARD = '#f25c54';
 /** Between good and bad: near a limit. Only for status, never decoration. */
 export const WARN = '#b7791f';
 export const WATER = '#3d5f91';
-export const GOOD = '#2f7d4f';
-export const BAD = '#b3261e';
+export const GOOD = '#23a26d';
+export const BAD = '#c8323a';
 
-export const lbl = { fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace', fontSize: 11, fill: MUTED } as const;
+export const lbl = { fontFamily: '"JetBrains Mono Variable", ui-monospace, Consolas, monospace', fontSize: 11, fill: MUTED } as const;
 export const lblInk = { ...lbl, fill: INK } as const;
 
 /** Frame for every drawing: a titled figure with an SVG of fixed aspect. */
 export function Figure({ title, note, w, h, label, children }: { title: string; note?: ReactNode; w: number; h: number; label: string; children: ReactNode }) {
   return (
-    <figure className="mb-6 rounded-2xl border border-white bg-white p-5">
+    <figure className="mb-6 rounded-2xl border border-slate-200 bg-white p-5">
       <figcaption className="mb-3 flex items-baseline gap-3">
         <span className="text-sm font-medium text-navy-950">{title}</span>
         {note && <span className="font-mono text-[11px] text-slate-500">{note}</span>}

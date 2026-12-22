@@ -16,7 +16,7 @@ export default function Standards() {
           const list = STANDARDS.filter((s) => s.category === c && (!ql || `${s.topic} ${s.plain_english} ${valueText(s.value)}`.toLowerCase().includes(ql)));
           if (!list.length) return null;
           return (
-            <section key={c} className="rounded-2xl border border-white bg-white">
+            <section key={c} className="rounded-2xl border border-slate-200 bg-white">
               <h2 className="border-b border-navy-950/[0.08] px-5 py-3 text-sm font-medium capitalize text-navy-950">{c.replace(/-/g, ' ')}</h2>
               <ul className="divide-y divide-navy-950/[0.06]">
                 {list.map((s) => (

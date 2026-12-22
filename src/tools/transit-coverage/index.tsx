@@ -36,7 +36,7 @@ export default makeCalc({
       ],
       figure: (
         <Figure title="Route and stop catchments" note={`${stops} stops, ${v.walk} m walk`} w={W} h={H} label="Route line with stop catchment circles">
-          {Array.from({ length: shown }, (_, i) => { const x = 20 + ((i * v.spacing) / 1000) * kx; return x <= 620 ? <circle key={i} cx={x} cy={90} r={r * kx} fill="rgba(110,110,118,0.14)" stroke={FAINT} /> : null; })}
+          {Array.from({ length: shown }, (_, i) => { const x = 20 + ((i * v.spacing) / 1000) * kx; return x <= 620 ? <circle key={i} cx={x} cy={90} r={r * kx} fill="rgba(242,92,84,0.14)" stroke={FAINT} /> : null; })}
           <line x1={20} y1={90} x2={620} y2={90} stroke={INK} strokeWidth={2} />
           {Array.from({ length: shown }, (_, i) => { const x = 20 + ((i * v.spacing) / 1000) * kx; return x <= 620 ? <rect key={i} x={x - 3} y={87} width={6} height={6} fill={MUSTARD} stroke={INK} strokeWidth={0.5} /> : null; })}
           <text x={20} y={170} style={lbl}>{fmt(v.route, 1)} km route · {fmt(covered * 100, 0)}% of area covered</text>

@@ -1,11 +1,15 @@
 # FPro: rules for future sessions
 
-FPro is an offline planning toolkit for urban, regional and rural planners and planning students in Pakistan. The owner is a city planning student and a beginner programmer: explain each step in simple words before running commands, and ask before deleting files.
+FPro Tools is a planning toolkit (offline apart from the online tools listed below) for urban, regional and rural planners and planning students in Pakistan. The owner is a city planning student and a beginner programmer: explain each step in simple words before running commands, and ask before deleting files.
 
 ## Hard rules
 
-- No backend, no database server, no API keys, no paid services, no internet calls at runtime. Everything runs in the browser. No online fonts: the brand fonts are bundled from npm (@fontsource-variable).
-- No external data downloads. Only built-in formulas and rules extracted from `./library`.
+- No database server, no API keys, no paid services. Tools run in the browser and work offline, with the exceptions the owner asked for:
+  - Online tools (`online: true` in `src/data/tools.ts`): Housing Map, LULC Generator, Map Data Extractor, and the optional basemaps of the GeoTIFF Map Maker. They use free public sources without keys. Do not add other internet calls without asking.
+  - Two small server functions, `/mcp` and `/api/land` (see Backend). Neither stores anything.
+- The user's files are never uploaded. An online tool may send only the map area.
+- No online fonts: the fonts are bundled from npm (@fontsource-variable).
+- Regulatory values come only from `./library`. Never take one from the internet.
 - Never invent regulatory values. Every rule, bylaw or standard value comes from `./library` with document, clause and page. If a value is not in the library, show the field as "Not in library: enter value" with an empty editable input.
 - Textbook formulas are allowed; label them "Standard formula" and name the method.
 - Non-regulatory defaults (PCU for rickshaw, runoff coefficients, material ratios, etc.) live only in `src/data/defaults.json`, are editable on the Settings page and are labelled "Typical value, verify for your project".
@@ -16,8 +20,12 @@ FPro is an offline planning toolkit for urban, regional and rural planners and p
 - `library/` the source PDFs (read-only).
 - `scripts/build-rules.mjs`, `scripts/build-standards.mjs` generate `src/data/rules.json` and `src/data/standards.json`; `scripts/build-report.mjs` writes `docs/library-report.md`. Edit the scripts, not the JSON, then run all three.
 - `src/calc/` pure calculation functions with Vitest tests. `src/sim/` simulator engine. No UI code in either.
-- `src/components/` shared UI: `ResultCard`, `InputField`, `SourceBadge`, `ExportBar`, `ToolPage`, `Accordion`, `Sidebar`, `CommandPalette`, `motion` (hover headings, CTA button, spotlight card).
-- `src/tools/<id>/index.tsx` one folder per tool (104 tools); registered in `src/data/tools.ts` (order of operations: 12 workflow steps). Routes load tools lazily by folder name. A folder without a registry entry, or the reverse, is a bug.
+- Pages: `/` is the public website (`src/site/Site.tsx`), `/app` the overview (`src/pages/Home.tsx`), `/tools/<id>` the tools. `housing-map/` and `map-maker/` are separate Vite pages in plain JavaScript that share `src/standalone/` (tokens, icons).
+- Housing Map is based on gharmap by Abdullah Ibn Talha (MIT, `housing-map/LICENSE`). Keep the licence and the thanks line at the bottom of its panel. Its data is in `public/housing-map/data/`.
+- Land tools: `src/calc/landcover.ts` (classes, random forest, agreement, change, slope), `src/calc/geoWrite.ts` (GeoTIFF and shapefile writers), `src/lib/landData.ts` (downloads), `src/lib/landOutput.ts` (pictures, files, hand-over), `src/components/LandMap.tsx` (area picker). `src/lib/handoff.ts` passes files and class colours to the Map Maker.
+- Backend: `server/mcp.js` (lets an AI assistant query the Housing Map data) and `server/land.js` (reads parts of the ESA WorldCover files, which browsers may not read directly). `netlify/functions`, `api/` (Vercel) and `vite.config.ts` (dev and preview) all call the same two files.
+- `src/components/` shared UI: `Shell` (top bar, page header, footer), `ui` (pills, chips, toggles), `brand`, `Search` (Ctrl K), `ResultCard`, `InputField`, `SourceBadge`, `ExportBar`, `ToolPage`, `Accordion`, `motion`.
+- `src/tools/<id>/index.tsx` one folder per tool (106 React tools; Housing Map and Map Maker are separate pages, set with `href`, 108 in all); registered in `src/data/tools.ts` (order of operations: 12 workflow steps). Routes load tools lazily by folder name. A folder without a registry entry, or the reverse, is a bug.
 - Tool factories in `src/components/`: `makeCalc` (fields + compute + optional drawing), `makeRegister` (editable trackers/registers saved in the browser), `makeIndex` (weighted multi-criteria index). Prefer them for new simple tools.
 - Drawings: `src/components/Drawing.tsx` (Figure, Dim, North, ScaleBar, Person, TreeElev, CarElev, hatch). Every drawing is computed from the tool's own values, like `PlotPlan`.
 - GIS: `src/calc/geo.ts` (KML/KMZ/GeoJSON/CSV/DXF parsing, geodesic area, UTM, parcel checks); `FileDrop` reads files in the browser only.
@@ -40,14 +48,14 @@ FPro is an offline planning toolkit for urban, regional and rural planners and p
 - `npm run setup:ai` one-time, optional: downloads the 23 MB search model into `public/models` (internet needed once). Ask the owner before running it.
 - Privacy: never read or import files flagged in `docs/project-scan.md` (credentials, CNIC/phone lists, contracts, chats).
 
-## Design (monochrome dashboard)
+## Design (FPro Tools rebrand, from the owner's Figma file)
 
-- Look: one translucent window on soft grey forms (`public/bg-forms.svg`), a floating white sidebar, white cards (radius 24 to 28) and near-black cards for the figures that lead. Greys only; red is for errors and limits. Maps, simulations and standard legends keep the colours that carry meaning.
-- Brand: logo is the F symbol in `public/brand/`. Do not redraw it. It is the only brand colour on screen.
-- Colours in code: `navy-*` = ink ramp (#1c1c1e), `gold-*` = quiet grey marks (the old accent role), `slate-*` = neutral greys. All set in `src/index.css`.
-- Dark mode: `src/lib/theme.ts` (light, dark, device, after sunset). The ramps flip in `src/index.css`, on screen only; prints stay white. Use `.lead` for cards that stay dark, `text-bad` / `text-good` for status, and give drawings `role="img"` (or `.ink-mark`) so they flip; `.paper` opts out.
-- Type: Instrument Sans everywhere, mono for units, refs and meta. Weights 400 to 500. Sentence case; no tracked uppercase labels.
-- Buttons are pills: ink fill with white text for the main action. Inputs 40 px with 14 px radius, nav rows 36 px, the active row is an ink fill.
-- Home (`src/pages/Home.tsx`) shows only real values: library counts, rule limits by plot size, and the planner's own recent tools and ticked steps. Never add sample data.
+- Look: white page, near-black panels with a raised tab for the navigation, light grey cards, one coral accent. Coral is for the main action, step labels and the active mark. Red (`text-bad`) is for errors and limits. Maps, simulations and standard legends keep the colours that carry meaning.
+- Logo: the F with the coral dot, `src/components/brand.tsx` and `public/brand/`. Do not redraw it.
+- Tokens are in `src/index.css` (and `src/standalone/base.css` for the two separate pages): ink #0F0F11, panel #1C1C20, raised #2A2A30, mist #F3F4F6, line #E3E5E8, coral #F25C54. In code: `navy-*` is the ink ramp, `slate-*` the greys, `coral`, `coral-press`, `coral-soft`, `coral-text`.
+- Dark mode: `src/lib/theme.ts` (light, dark, device, after sunset). The ramps flip on screen only; prints stay white. Use `.lead` or `.panel` for cards that stay dark, `text-bad` / `text-good` for status, `role="img"` (or `.ink-mark`) so drawings flip, `.paper` to opt out.
+- Type: Plus Jakarta Sans, and JetBrains Mono for units, references and figures in tables. Sentence case. Heading classes: `head-1`, `head-3`, `eyebrow`. Never name a class `h-1` or `h-3`: Tailwind uses those for height.
+- Buttons are pills (`Pill`), 48 px or 40 px. Radii 8, 14, 20, 24, 32.
+- Home and the website show only real values: counts, library rules, the planner's own recent tools. Never add sample data, prices or partner logos.
 - Signature: the clause reference (`§ 2.2.3 · p 13`) next to library values, and the dimensioned plot plan (`src/components/PlotPlan.tsx`).
-- Desktop scrolls inside `main`, phones scroll the page. Icons: lucide, 16 to 18 px, stroke 1.5. One ease `cubic-bezier(0.22, 1, 0.36, 1)`, 150 ms hovers, one entrance per page. Respect `prefers-reduced-motion`.
+- Icons: lucide, stroke 1.75. One ease `cubic-bezier(0.22, 1, 0.36, 1)`, 150 ms hovers. Respect `prefers-reduced-motion`.

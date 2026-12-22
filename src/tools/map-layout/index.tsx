@@ -49,7 +49,7 @@ export default function MapLayout() {
       </>}
       result={<div>
         <div className="no-print mb-3 flex justify-end"><button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-full bg-navy-950 px-3 text-sm text-paper"><Printer size={15} strokeWidth={1.5} /> Print or save as PDF</button></div>
-        <div className="rounded-2xl border border-white bg-white p-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3">
           <svg viewBox={`0 0 ${W} ${H}`} className="paper h-auto w-full" role="img" aria-label={`Map sheet ${s.title}`}>
             <rect x={m / 2} y={m / 2} width={W - m} height={H - m} fill="#fff" stroke={INK} strokeWidth={1.5} />
             <rect x={m} y={m} width={W - 2 * m - tb} height={H - 2 * m} fill="#f3f3f4" stroke={INK} strokeWidth={0.75} />

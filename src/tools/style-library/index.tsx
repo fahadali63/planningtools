@@ -54,7 +54,7 @@ ${s.classes.map((c, i) => `   <symbol type="fill" name="${i}" alpha="1"><layer c
         <p className="text-xs leading-5 text-slate-500">In AutoCAD, run the script with the SCRIPT command. In QGIS, open the layer properties, Symbology, Style, Load style.</p>
       </>}
       result={
-        <section className="rounded-2xl border border-white bg-white">
+        <section className="rounded-2xl border border-slate-200 bg-white">
           <div className="border-b border-navy-950/[0.08] px-5 py-4 text-sm font-medium text-navy-950">Land use classes</div>
           <div className="divide-y divide-navy-950/[0.06]">
             {s.classes.map((c, i) => (

@@ -30,7 +30,7 @@ export default makeCalc({
         <Figure title="Crossing" note={`${fmt(v.width, 1)} m at ${v.speed} m/s`} w={W} h={H} label="Plan of the crossing">
           <rect x={110} y={60} width={v.width * k} height={90} fill={FAINT} />
           {Array.from({ length: Math.floor((v.width * k) / 18) }, (_, i) => <rect key={i} x={114 + i * 18} y={82} width={10} height={46} fill="#fff" stroke={INK} strokeWidth={0.5} />)}
-          {refuge && <rect x={110 + (v.width * k) / 2 - 12} y={70} width={24} height={70} fill="rgba(110,110,118,0.4)" stroke={INK} />}
+          {refuge && <rect x={110 + (v.width * k) / 2 - 12} y={70} width={24} height={70} fill="rgba(242,92,84,0.4)" stroke={INK} />}
           <Person x={96} y={140} h={30} /><CarElev x={110 + v.width * k * 0.75} y={60} w={50} />
           <text x={110} y={176} style={lblInk}>walk {fmt(walk, 0)} s</text>
           <text x={110 + v.width * k} y={176} textAnchor="end" style={lbl}>PV² {fmt(ratio, 2)} x warrant</text>
