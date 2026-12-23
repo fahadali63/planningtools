@@ -7,11 +7,12 @@ import { Pill, Toggle } from '../../components/ui';
 import { LandMap, START, type Area } from '../../components/LandMap';
 import { osm, OSM_LAYERS, type Box } from '../../lib/landData';
 import { save } from '../../lib/landOutput';
+import { jpegOf } from '../../lib/print';
 import { fitBox, mercator, posterShapes, SCHEMES, type Scheme } from '../../calc/mapArt';
 import type { Feature, LngLat } from '../../calc/geo';
 import { fmt } from '../../lib/format';
 
-const PAPER: Record<string, [number, number]> = { A4: [210, 297], A3: [297, 420], A2: [420, 594], Square: [300, 300] };
+const PAPER: Record<string, [number, number]> = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189], Square: [300, 300] };
 const W = 1000, FONT = '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", Arial, sans-serif';
 interface Got { box: Box; water: Feature[]; green: Feature[]; road: Feature[] }
 const esc = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -42,8 +43,9 @@ export default function MapPoster() {
   const paint = useRef(draw); paint.current = draw;
   useEffect(() => { if (got && cv.current) document.fonts.ready.then(() => cv.current && paint.current(cv.current, 1.6)); }, [got, shapes, edge, colors, title, sub, H]);
   const svg = () => `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}mm" height="${ph}mm" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${colors.page}"/><clipPath id="a"><rect width="${mw}" height="${mh}"/></clipPath>${edge ? `<clipPath id="b"><path clip-rule="evenodd" d="${edge}"/></clipPath>` : ''}<g transform="translate(${m} ${m})" clip-path="url(#a)"><g${edge ? ' clip-path="url(#b)"' : ''} stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd">${shapes.map((s) => (s.width ? `<path fill="none" stroke="${colors[s.kind]}" stroke-width="${s.width}" d="${s.d}"/>` : `<path fill="${colors[s.kind]}" d="${s.d}"/>`)).join('')}</g></g><g fill="${colors.road}" font-family="Plus Jakarta Sans, Arial, sans-serif" text-anchor="middle">${words.map(([t, X, Y, s, w, ls]) => `<text x="${X}" y="${Y}" font-size="${s}" font-weight="${w}" letter-spacing="${ls}">${esc(t)}</text>`).join('')}<text x="${W - m}" y="${H - 14}" font-size="9" opacity=".6" text-anchor="end">${credit}</text></g></svg>`;
-  const dpi = paper === 'A2' ? 200 : 300, px = [Math.round((pw / 25.4) * dpi), Math.round((ph / 25.4) * dpi)], name = `${(title || 'poster').replace(/\W+/g, '_')}_${colors.name}_${paper}`;
+  const dpi = { A2: 200, A1: 200, A0: 150 }[paper] ?? 300, px = [Math.round((pw / 25.4) * dpi), Math.round((ph / 25.4) * dpi)], name = `${(title || 'poster').replace(/\W+/g, '_')}_${colors.name}_${paper}`;
   const png = async () => { const c = new OffscreenCanvas(1, 1); draw(c, px[0] / W); const b = await c.convertToBlob({ type: 'image/png' }); save(`${name}.png`, new Uint8Array(await b.arrayBuffer()), 'image/png'); };
+  const pdf = async () => { setBusy('Writing the PDF'); try { const c = new OffscreenCanvas(1, 1), { jsPDF } = await import('jspdf'); draw(c, px[0] / W); const d = new jsPDF({ orientation: pw > ph ? 'landscape' : 'portrait', unit: 'mm', format: [pw, ph] }); d.addImage(await jpegOf(c), 'JPEG', 0, 0, pw, ph); save(`${name}.pdf`, new Uint8Array(d.output('arraybuffer')), 'application/pdf'); } catch (e) { setErr((e as Error).message); } setBusy(null); };
   const [kx] = [(area.box[2] - area.box[0]) * 111.32 * Math.cos((lat * Math.PI) / 180)], tooBig = kx > (streets ? 25 : 60);
   return (
     <ToolPage id="map-poster"
@@ -60,7 +62,7 @@ export default function MapPoster() {
         <Pill onClick={go} kind="accent" arrow disabled={!!busy || tooBig}>{busy ? 'Working' : 'Make the poster'}</Pill>
       </>}
       result={<>
-        {got && <section className="rounded-[28px] border border-slate-200 bg-slate-100 p-5 sm:p-8"><canvas ref={cv} role="img" aria-label={`Poster of ${title}`} className="paper mx-auto max-h-[860px] max-w-full shadow-[0_18px_50px_-18px_rgba(15,15,17,.45)]" /><div className="no-print mt-7 flex flex-wrap justify-center gap-2"><Pill onClick={png}>Download PNG</Pill><Pill kind="secondary" onClick={() => save(`${name}.svg`, svg(), 'image/svg+xml')}>Download SVG</Pill></div></section>}
+        {got && <section className="rounded-[28px] border border-slate-200 bg-slate-100 p-5 sm:p-8"><canvas ref={cv} role="img" aria-label={`Poster of ${title}`} className="paper mx-auto max-h-[860px] max-w-full shadow-[0_18px_50px_-18px_rgba(15,15,17,.45)]" /><div className="no-print mt-7 flex flex-wrap justify-center gap-2"><Pill onClick={png}>Download PNG</Pill><Pill onClick={pdf} disabled={!!busy}>Download PDF</Pill><Pill kind="secondary" onClick={() => save(`${name}.svg`, svg(), 'image/svg+xml')}>Download SVG</Pill></div></section>}
         <div className="mt-5"><ResultCard title="Map poster" fileName="fpro-map-poster" error={err} empty={got ? null : busy ? 'Fetching the map.' : 'Pick an area and press Make the poster.'}
           inputs={[{ label: 'Centre', value: place }, { label: 'Paper', value: `${paper}, ${pw} × ${ph} mm` }, { label: 'Colours', value: colors.name }]}
           results={got ? [{ label: 'Print size', value: `${fmt(px[0], 0)} × ${fmt(px[1], 0)}`, unit: `pixels at ${dpi} dpi`, primary: true }, { label: 'Roads drawn', value: got.road.length, digits: 0 }, { label: 'Water shapes', value: got.water.length, digits: 0 }, { label: 'Parks and green areas', value: got.green.length, digits: 0 }] : []}

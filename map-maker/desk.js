@@ -7,7 +7,7 @@ import * as E from './engine.js';
 
 const { $, hooks } = E;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const PAPER = { A1: '594 × 841', A2: '420 × 594', A3: '297 × 420', A4: '210 × 297' };
+const PAPER = { A0: '841 × 1189', A1: '594 × 841', A2: '420 × 594', A3: '297 × 420', A4: '210 × 297' };
 const BASE = { '': 'None', sat: 'Satellite', osm: 'OpenStreetMap', natgeo: 'Nat. Geographic', topo: 'Topographic', terrain: 'Terrain' };
 const MODE = { stretch: 'Stretched', classified: 'Classes', unique: 'Unique values', single: 'Single symbol', rgb: 'RGB composite' };
 const TOOL = { line: 'Line', poly: 'Polygon', rect: 'Rectangle', circle: 'Circle', marea: 'Measure area', mdist: 'Measure distance' };

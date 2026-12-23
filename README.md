@@ -24,6 +24,7 @@ Then open http://localhost:5173.
 - **Housing Map**: every housing society in Lahore with rents, prices, approval status and what is nearby.
 - **EOI, TOR & Pre-qualification Maker**: fill in a project once and download the consultant hiring documents, with their forms, as Word files.
 - **Satellite Monitor**: greenness, water, buildings, heat, rain, radar, forest and population maps for any area or district, compared between two periods and played over time, with a PDF report.
+- **Map sheets up to A0**: the GeoTIFF Map Maker, Map Layout Maker, Map Image, Map Poster, Satellite Monitor and FPro CAD all make PDFs from A4 to A0.
 - **LULC Generator**: pick an area and get a land use and land cover map from satellite images, with class areas and change between two years.
 - **Map Data Extractor**: roads, buildings, land use, heights, contours, satellite images and more for any area, as shapefile, GeoJSON, KML, CSV or GeoTIFF.
 - **GeoTIFF Map Maker**: turns GeoTIFFs and shapefiles into print-ready map sheets.

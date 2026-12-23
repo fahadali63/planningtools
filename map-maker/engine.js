@@ -9,7 +9,7 @@ export const hooks = { drawn() {}, say(m) { console.warn(m); }, ask: async () =>
 export const scales = {};
 export const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PAPER={A1:[594,841],A2:[420,594],A3:[297,420],A4:[210,297]};
+const PAPER={A0:[841,1189],A1:[594,841],A2:[420,594],A3:[297,420],A4:[210,297]};
 const RAMPS={
 'Yellow to Dark Red':['#ffe680','#fdb04a','#e0701b','#a0300c','#4a1000'],
 'Light Green to Dark Green':['#e5f5e0','#a1d99b','#31a354','#00441b'],
@@ -268,11 +268,11 @@ function tri(c,img,s,d){
  c.setTransform(a,b,cc,dd,u0-a*x0-cc*y0,v0-b*x0-dd*y0);c.drawImage(img,0,0);c.restore()}
 async function getSat(L,ow,oh,b,prov){
  if(BM[prov].dead&&BM[prov].fb)prov=BM[prov].fb;
- const kk=Math.min(1,4096/Math.max(ow,oh));ow=Math.max(1,Math.round(ow*kk));oh=Math.max(1,Math.round(oh*kk));
+ const big=$('paper').value=='A0',kk=Math.min(1,(big?8192:4096)/Math.max(ow,oh));ow=Math.max(1,Math.round(ow*kk));oh=Math.max(1,Math.round(oh*kk));
  const key=[prov,ow,oh,b.join()].join();if(L.sat&&L.sat.key===key)return L.sat.r;
  const ll=boundsLL(L,b);ll[1]=Math.max(ll[1],-84);ll[3]=Math.min(ll[3],84);
  let z=Math.max(1,Math.min(BM[prov].max,Math.ceil(Math.log2(ow*360/(256*Math.max(1e-6,ll[2]-ll[0]))))));let x0,x1,y0,y1;
- for(;;z--){x0=Math.floor(tX(ll[0],z));x1=Math.floor(tX(ll[2],z));y0=Math.floor(tY(ll[3],z));y1=Math.floor(tY(ll[1],z));if((x1-x0+1)*(y1-y0+1)<=64||z<=1)break}
+ for(;;z--){x0=Math.floor(tX(ll[0],z));x1=Math.floor(tX(ll[2],z));y0=Math.floor(tY(ll[3],z));y1=Math.floor(tY(ll[1],z));if((x1-x0+1)*(y1-y0+1)<=(big?160:64)||z<=1)break}
  const mc=document.createElement('canvas');mc.width=(x1-x0+1)*256;mc.height=(y1-y0+1)*256;const mx=mc.getContext('2d');let ok=0;
  const ps=[];for(let X=x0;X<=x1;X++)for(let Y=y0;Y<=y1;Y++)ps.push(loadTile(prov,z,X,Y).then(im=>{if(im){mx.drawImage(im,(X-x0)*256,(Y-y0)*256);ok++}}));
  await Promise.all(ps);

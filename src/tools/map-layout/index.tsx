@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Printer, Plus, Trash2 } from 'lucide-react';
 import { ToolPage } from '../../components/ToolPage';
 import { TextField, SelectField } from '../../components/InputField';
 import { FileDrop } from '../../components/FileDrop';
 import { North, lbl, lblInk, INK } from '../../components/Drawing';
 import { usePersisted } from '../../lib/storage';
+import { PAPERS, type Paper } from '../../lib/print';
 
 export default function MapLayout() {
   const [img, setImg] = useState<string | null>(null);
@@ -18,8 +20,34 @@ export default function MapLayout() {
     const url = URL.createObjectURL(new Blob([bytes], { type }));
     setImg(url);
   };
-  const W = s.paper === 'a3' ? 1190 : 842, H = s.paper === 'a3' ? 842 : 595, tb = 230, m = 24;
+  const [mh, mw] = PAPERS[s.paper.toUpperCase() as Paper], W = s.paper === 'a4' ? 842 : 1190, H = s.paper === 'a4' ? 595 : 842, tb = 230, m = 24;
 
+  const sheet = (
+          <svg viewBox={`0 0 ${W} ${H}`} className="paper h-auto w-full" role="img" aria-label={`Map sheet ${s.title}`}>
+            <rect x={m / 2} y={m / 2} width={W - m} height={H - m} fill="#fff" stroke={INK} strokeWidth={1.5} />
+            <rect x={m} y={m} width={W - 2 * m - tb} height={H - 2 * m} fill="#f3f3f4" stroke={INK} strokeWidth={0.75} />
+            {img ? <image href={img} x={m + 4} y={m + 4} width={W - 2 * m - tb - 8} height={H - 2 * m - 8} preserveAspectRatio="xMidYMid meet" />
+              : <text x={(W - tb) / 2} y={H / 2} textAnchor="middle" style={lbl}>map image goes here</text>}
+            <g transform={`translate(${W - m - tb},${m})`}>
+              <rect width={tb} height={H - 2 * m} fill="#fff" stroke={INK} strokeWidth={0.75} />
+              <text x={14} y={34} style={{ fontFamily: 'Plus Jakarta Sans Variable, sans-serif', fontSize: 20, fill: INK }}>{s.title}</text>
+              <text x={14} y={56} style={lbl}>{s.project}</text>
+              <North x={tb - 34} y={110} size={22} />
+              <text x={14} y={104} style={lblInk}>Scale</text>
+              <text x={14} y={120} style={lbl}>{s.scale}</text>
+              <line x1={0} y1={150} x2={tb} y2={150} stroke={INK} strokeWidth={0.5} />
+              <text x={14} y={174} style={lblInk}>Legend</text>
+              {s.legend.map((l, i) => (<g key={i} transform={`translate(14,${188 + i * 22})`}><rect width={18} height={12} fill={l.c} stroke={INK} strokeWidth={0.5} /><text x={26} y={10} style={{ ...lbl, fill: INK }}>{l.t}</text></g>))}
+              <g transform={`translate(0,${H - 2 * m - 150})`}>
+                <line x1={0} y1={0} x2={tb} y2={0} stroke={INK} strokeWidth={0.5} />
+                {[['Client', s.client], ['Drawn by', s.drawnBy], ['Date', s.date], ['Sheet', s.sheet]].map(([k, v], i) => (
+                  <g key={k} transform={`translate(14,${24 + i * 26})`}><text style={lbl}>{k}</text><text x={70} style={lblInk}>{v || '-'}</text></g>
+                ))}
+                <text x={14} y={128} style={{ ...lbl, fontSize: 9 }}>Advisory. Planning-level map.<tspan x={14} dy={12}>Verify on site.</tspan></text>
+              </g>
+            </g>
+          </svg>
+  );
   return (
     <ToolPage id="map-layout" onReset={reset}
       intro="Put a map image (exported from QGIS, ArcGIS, Google Earth or AutoCAD) on a titled sheet with a north arrow, scale note, legend and title block, then print or save as PDF. A quick way to make consistent sheets for a report or submission."
@@ -34,7 +62,7 @@ export default function MapLayout() {
           <TextField label="Sheet no." value={s.sheet} onChange={(v) => set({ ...s, sheet: v })} />
           <TextField label="Scale note" value={s.scale} onChange={(v) => set({ ...s, scale: v })} />
         </div>
-        <SelectField label="Paper" value={s.paper} onChange={(v) => set({ ...s, paper: v })} options={[{ value: 'a3', label: 'A3 landscape' }, { value: 'a4', label: 'A4 landscape' }]} />
+        <SelectField label="Paper" value={s.paper} onChange={(v) => set({ ...s, paper: v })} options={(Object.keys(PAPERS) as Paper[]).map((v) => ({ value: v.toLowerCase(), label: `${v} landscape, ${PAPERS[v][1]} × ${PAPERS[v][0]} mm` }))} help="In the print window choose Save as PDF. A print shop can print A0 from that file." />
         <div className="space-y-2">
           <div className="text-xs text-slate-500">Legend</div>
           {s.legend.map((l, i) => (
@@ -48,32 +76,10 @@ export default function MapLayout() {
         </div>
       </>}
       result={<div>
+        {createPortal(<div className="sheet-print" style={{ width: `${mw}mm`, height: `${mh}mm` }}><style>{`.sheet-print{display:none}@media print{@page{size:${mw}mm ${mh}mm;margin:0}#root{display:none!important}.sheet-print{display:block;overflow:hidden}.sheet-print svg{width:100%;height:100%}}`}</style>{sheet}</div>, document.body)}
         <div className="no-print mb-3 flex justify-end"><button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-full bg-navy-950 px-3 text-sm text-paper"><Printer size={15} strokeWidth={1.5} /> Print or save as PDF</button></div>
         <div className="rounded-2xl border border-slate-200 bg-white p-3">
-          <svg viewBox={`0 0 ${W} ${H}`} className="paper h-auto w-full" role="img" aria-label={`Map sheet ${s.title}`}>
-            <rect x={m / 2} y={m / 2} width={W - m} height={H - m} fill="#fff" stroke={INK} strokeWidth={1.5} />
-            <rect x={m} y={m} width={W - 2 * m - tb} height={H - 2 * m} fill="#f3f3f4" stroke={INK} strokeWidth={0.75} />
-            {img ? <image href={img} x={m + 4} y={m + 4} width={W - 2 * m - tb - 8} height={H - 2 * m - 8} preserveAspectRatio="xMidYMid meet" />
-              : <text x={(W - tb) / 2} y={H / 2} textAnchor="middle" style={lbl}>map image goes here</text>}
-            <g transform={`translate(${W - m - tb},${m})`}>
-              <rect width={tb} height={H - 2 * m} fill="#fff" stroke={INK} strokeWidth={0.75} />
-              <text x={14} y={34} style={{ fontFamily: 'Bricolage Grotesque Variable, sans-serif', fontSize: 20, fill: INK }}>{s.title}</text>
-              <text x={14} y={56} style={lbl}>{s.project}</text>
-              <North x={tb - 34} y={110} size={22} />
-              <text x={14} y={104} style={lblInk}>Scale</text>
-              <text x={14} y={120} style={lbl}>{s.scale}</text>
-              <line x1={0} y1={150} x2={tb} y2={150} stroke={INK} strokeWidth={0.5} />
-              <text x={14} y={174} style={lblInk}>Legend</text>
-              {s.legend.map((l, i) => (<g key={i} transform={`translate(14,${188 + i * 22})`}><rect width={18} height={12} fill={l.c} stroke={INK} strokeWidth={0.5} /><text x={26} y={10} style={{ ...lbl, fill: INK }}>{l.t}</text></g>))}
-              <g transform={`translate(0,${H - 2 * m - 150})`}>
-                <line x1={0} y1={0} x2={tb} y2={0} stroke={INK} strokeWidth={0.5} />
-                {[['Client', s.client], ['Drawn by', s.drawnBy], ['Date', s.date], ['Sheet', s.sheet]].map(([k, v], i) => (
-                  <g key={k} transform={`translate(14,${24 + i * 26})`}><text style={lbl}>{k}</text><text x={70} style={lblInk}>{v || '-'}</text></g>
-                ))}
-                <text x={14} y={136} style={{ ...lbl, fontSize: 9 }}>Advisory. Planning-level map. Verify on site.</text>
-              </g>
-            </g>
-          </svg>
+          {sheet}
         </div>
       </div>}
     />
