@@ -62,7 +62,7 @@ export default function MapLayout() {
           <TextField label="Sheet no." value={s.sheet} onChange={(v) => set({ ...s, sheet: v })} />
           <TextField label="Scale note" value={s.scale} onChange={(v) => set({ ...s, scale: v })} />
         </div>
-        <SelectField label="Paper" value={s.paper} onChange={(v) => set({ ...s, paper: v })} options={(Object.keys(PAPERS) as Paper[]).map((v) => ({ value: v.toLowerCase(), label: `${v} landscape, ${PAPERS[v][1]} × ${PAPERS[v][0]} mm` }))} help="In the print window choose Save as PDF. A print shop can print A0 from that file." />
+        <SelectField label="Paper" value={s.paper} onChange={(v) => set({ ...s, paper: v })} options={(Object.keys(PAPERS) as Paper[]).map((v) => ({ value: v.toLowerCase(), label: `${v} landscape, ${PAPERS[v][1]} × ${PAPERS[v][0]} mm` }))} help="In the print window choose Save as PDF. In the FPro app for Windows use the menu FPro, Save page as PDF. A print shop can print A0 from that file." />
         <div className="space-y-2">
           <div className="text-xs text-slate-500">Legend</div>
           {s.legend.map((l, i) => (

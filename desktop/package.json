@@ -1,7 +1,7 @@
 {
   "name": "fpro-tools-desktop",
   "productName": "FPro Tools",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "FPro Tools as a desktop app. Planning tools for Pakistan that run on your own computer.",
   "author": "FPro Tools",
   "private": true,

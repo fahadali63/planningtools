@@ -1,7 +1,7 @@
 {
   "name": "fpro",
   "private": true,
-  "version": "2.2.1",
+  "version": "2.2.2",
   "type": "module",
   "description": "FPro - offline planning toolkit for planners and planning students in Pakistan",
   "scripts": {

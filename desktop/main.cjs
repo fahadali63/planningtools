@@ -1,5 +1,5 @@
 // FPro Tools as a desktop app. It shows the same pages as the website, read from this computer.
-const { app, BrowserWindow, Menu, net, protocol, session, shell } = require('electron');
+const { app, BrowserWindow, dialog, Menu, net, protocol, session, shell } = require('electron');
 const fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url');
 
 const HOME = 'https://app.fpro.local', BASE = app.isPackaged ? process.resourcesPath : path.join(__dirname, '..'), DIST = path.join(BASE, 'dist');
@@ -27,11 +27,18 @@ async function answer(request) {
 }
 
 // ---- Window and menu ----
+/** Keeps the paper size the page asks for (A0 too), which the PDF printer of Windows may not offer. */
+async function savePdf(w) {
+  try {
+    const { canceled, filePath } = await dialog.showSaveDialog(w, { defaultPath: `${w.getTitle().split(' · ')[0].replace(/[^\p{L}\p{N}]+/gu, '_')}.pdf`, filters: [{ name: 'PDF', extensions: ['pdf'] }] }); if (canceled || !filePath) return;
+    fs.writeFileSync(filePath, await w.webContents.printToPDF({ pageSize: 'A4', preferCSSPageSize: true, printBackground: true })); shell.showItemInFolder(filePath);
+  } catch (e) { dialog.showErrorBox('The PDF could not be saved', String(e?.message ?? e)); }
+}
 function menu() {
   const go = (label, to, accelerator) => ({ label, accelerator, click: (_, w) => w?.loadURL(HOME + to) });
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
-    { label: 'FPro', submenu: [go('Dashboard', '/app', 'CmdOrCtrl+Shift+H'), go('All tools', '/tools'), go('Rules library', '/library'), go('Settings', '/settings'), { type: 'separator' }, { label: 'Back', accelerator: 'Alt+Left', click: (_, w) => w?.webContents.navigationHistory.goBack() }, { label: 'Print', accelerator: 'CmdOrCtrl+P', click: (_, w) => w?.webContents.print() }, { type: 'separator' }, { role: 'quit' }] },
+    { label: 'FPro', submenu: [go('Dashboard', '/app', 'CmdOrCtrl+Shift+H'), go('All tools', '/tools'), go('Rules library', '/library'), go('Settings', '/settings'), { type: 'separator' }, { label: 'Back', accelerator: 'Alt+Left', click: (_, w) => w?.webContents.navigationHistory.goBack() }, { label: 'Print', accelerator: 'CmdOrCtrl+P', click: (_, w) => w?.webContents.print() }, { label: 'Save page as PDF', accelerator: 'CmdOrCtrl+Shift+P', click: (_, w) => w && savePdf(w) }, { type: 'separator' }, { role: 'quit' }] },
     { role: 'editMenu' },
     { label: 'GIS and CAD', submenu: [go('FPro GIS', '/gis'), go('FPro CAD', '/cad'), ...(fs.existsSync(path.join(DIST, 'cad', 'engine.zip')) ? [go('Scheme Planner', '/cad/plan')] : []), go('GeoTIFF Map Maker', '/map-maker/'), go('Housing Map', '/housing-map/')] },
     { role: 'viewMenu' }, { role: 'windowMenu' },
