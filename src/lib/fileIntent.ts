@@ -38,7 +38,7 @@ export function detectFile(name: string, text: string, read: () => Feature[]): F
   if (ext === 'dxf') {
     const n = parseDXF(text).length;
     if (!n) return { ok: false, ext, reason: 'No shapes could be read. In AutoCAD, use Save As and pick an ASCII DXF.' };
-    return { ok: true, intent: { ext, detail: `AutoCAD drawing · ${plural(n, 'shape')}`, title: 'This is a CAD drawing. This tool can open it:', best: 'dxf-area', also: [] } };
+    return { ok: true, intent: { ext, detail: `AutoCAD drawing · ${plural(n, 'shape')}`, title: 'This is a CAD drawing. These tools can open it:', best: 'fpro-cad', also: ['dxf-area'] } };
   }
   if (['png', 'jpg', 'jpeg', 'svg'].includes(ext)) return { ok: true, intent: { ext, detail: 'Image', title: 'This is an image. These tools can use it:', best: 'map-layout', also: ext === 'svg' ? [] : ['map-slider'] } };
   if (['tif', 'tiff'].includes(ext)) return { ok: true, intent: { ext, detail: 'Raster image with map coordinates', title: 'This is a GeoTIFF. This tool can open it:', best: 'map-maker', also: [] } };

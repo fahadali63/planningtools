@@ -26,8 +26,7 @@
       { "from": "../dist", "to": "dist", "filter": ["**/*", "!models/**", "!ort/**"] },
       { "from": "../server", "to": "server", "filter": ["*.js", "!*.test.js"] },
       { "from": "../housing-map", "to": "housing-map", "filter": ["filters.js", "search.js", "LICENSE"] },
-      { "from": "module.json", "to": "package.json" },
-      { "from": "programs", "to": "programs", "filter": ["**/*", "!README.md"] }
+      { "from": "module.json", "to": "package.json" }
     ],
     "win": { "target": ["nsis", "portable"], "icon": "icon.png" },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "FPro-Tools-Setup-${version}.${ext}" },

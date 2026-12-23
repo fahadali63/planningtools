@@ -36,8 +36,6 @@ desktop.ini
 .claude/settings.local.json
 desktop/node_modules/
 desktop/release/
-desktop/programs/*
-!desktop/programs/README.md
 
 # CAD engine and its Python runtime, put here by scripts/setup-cad.mjs
 public/cad/

@@ -18,7 +18,8 @@ import { fmt } from './lib/format';
 
 const Site = lazy(() => import('./site/Site'));
 const Gis = lazy(() => import('./gis/Gis'));
-// The CAD engine is private, so its screen is only in the copy that runs on the owner's computer. Builds leave it out.
+const Draft = lazy(() => import('./draft/Draft'));
+// The scheme planner uses the private engine, so its screen is only in the copy that runs on the owner's computer. Builds leave it out.
 const Cad = (import.meta.env.DEV || import.meta.env.MODE === 'cad') ? lazy(() => import('./cad/Cad')) : null;
 const toolModules = import.meta.glob<{ default: ComponentType }>('./tools/*/index.tsx');
 
@@ -88,7 +89,8 @@ export default function App() {
           <Route path="/" element={<Site />} />
           <Route path="/app" element={<Home />} />
           <Route path="/gis" element={<Gis />} />
-          {Cad && <Route path="/cad" element={<Cad />} />}
+          <Route path="/cad" element={<Draft />} />
+          {Cad && <Route path="/cad/plan" element={<Cad />} />}
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/:id" element={<ToolRoute />} />
           <Route path="/library" element={<Library />} />

@@ -1,7 +1,5 @@
 // FPro Tools as a desktop app. It shows the same pages as the website, read from this computer.
-// It can also open giscraft, a separate free GIS program, when it is installed.
-const { app, BrowserWindow, Menu, dialog, net, protocol, session, shell } = require('electron');
-const { spawn } = require('node:child_process');
+const { app, BrowserWindow, Menu, net, protocol, session, shell } = require('electron');
 const fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url');
 
 const HOME = 'https://app.fpro.local', BASE = app.isPackaged ? process.resourcesPath : path.join(__dirname, '..'), DIST = path.join(BASE, 'dist');
@@ -28,42 +26,14 @@ async function answer(request) {
   } catch (e) { return new Response(String(e.message), { status: 502 }); }
 }
 
-// ---- Partner programs ----
-const PROGRAMS = {
-  giscraft: { name: 'giscraft', about: 'A desktop GIS for Windows by Sandra Schipal (MIT or Apache-2.0). It adds offline routing, a SQLite project file and radio location.', page: 'https://github.com/sandraschi/giscraft', names: ['giscraft.exe', 'giscraft-app.exe', 'giscraft', 'giscraft-gui.exe'] },
-};
-const settingsFile = () => path.join(app.getPath('userData'), 'programs.json');
-const settings = () => { try { return JSON.parse(fs.readFileSync(settingsFile(), 'utf8')); } catch { return {}; } };
-function find(p, id) {
-  const saved = settings()[id]; if (typeof saved === 'string' && fs.existsSync(saved)) return saved;
-  const local = process.env.LOCALAPPDATA, dirs = [path.join(process.resourcesPath ?? '', 'programs'), ...(process.env.PATH ?? '').split(path.delimiter), ...(local ? [path.join(local, 'Programs', p.name), path.join(local, 'Microsoft', 'WindowsApps')] : []), ...['ProgramFiles', 'ProgramW6432'].map((k) => process.env[k]).filter(Boolean).map((d) => path.join(d, p.name)), ...(process.platform === 'darwin' ? [`/Applications/${p.name}.app/Contents/MacOS`] : [])];
-  for (const d of dirs) if (d) for (const n of p.names) { const f = path.join(d, n); try { fs.accessSync(f, fs.constants.X_OK); if (fs.statSync(f).isFile()) return f; } catch { /* not here */ } }
-  return null;
-}
-async function choose(win, id) {
-  const p = PROGRAMS[id], r = await dialog.showOpenDialog(win, { title: `Where is ${p.name}?`, properties: ['openFile'], filters: process.platform === 'win32' ? [{ name: 'Programs', extensions: ['exe'] }] : [] });
-  if (r.canceled) return null; fs.writeFileSync(settingsFile(), JSON.stringify({ ...settings(), [id]: r.filePaths[0] }, null, 1)); return r.filePaths[0];
-}
-async function run(win, id) {
-  const p = PROGRAMS[id]; let file = find(p, id);
-  if (!file) {
-    const { response } = await dialog.showMessageBox(win, { type: 'question', title: p.name, message: `${p.name} was not found on this computer.`, detail: `${p.about}\n\nInstall it from its own page, or show FPro where it is if you already have it. FPro remembers the place.`, buttons: ['Open its page', 'Show where it is', 'Cancel'], defaultId: 0, cancelId: 2, noLink: true });
-    if (response === 0) shell.openExternal(p.page); if (response !== 1) return; file = await choose(win, id); if (!file) return;
-  }
-  // giscraft keeps its project file in the folder it starts in, so it gets one the user can write to.
-  const work = path.join(app.getPath('documents'), p.name); try { fs.mkdirSync(work, { recursive: true }); } catch { /* starts in its own folder instead */ }
-  const child = spawn(file, [], { detached: true, stdio: 'ignore', cwd: fs.existsSync(work) ? work : path.dirname(file) });
-  child.on('error', (e) => dialog.showErrorBox(`${p.name} did not start`, e.message)); child.on('spawn', () => child.unref());
-}
-
 // ---- Window and menu ----
 function menu() {
-  const go = (label, to, accelerator) => ({ label, accelerator, click: (_, w) => w?.loadURL(HOME + to) }), prog = (id) => ({ label: `Open ${PROGRAMS[id].name}`, click: (_, w) => run(w, id) }), where = (id) => ({ label: `Where is ${PROGRAMS[id].name}?`, click: (_, w) => choose(w, id) });
+  const go = (label, to, accelerator) => ({ label, accelerator, click: (_, w) => w?.loadURL(HOME + to) });
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
     { label: 'FPro', submenu: [go('Dashboard', '/app', 'CmdOrCtrl+Shift+H'), go('All tools', '/tools'), go('Rules library', '/library'), go('Settings', '/settings'), { type: 'separator' }, { label: 'Back', accelerator: 'Alt+Left', click: (_, w) => w?.webContents.navigationHistory.goBack() }, { label: 'Print', accelerator: 'CmdOrCtrl+P', click: (_, w) => w?.webContents.print() }, { type: 'separator' }, { role: 'quit' }] },
     { role: 'editMenu' },
-    { label: 'GIS', submenu: [go('FPro GIS', '/gis'), ...(fs.existsSync(path.join(DIST, 'cad', 'engine.zip')) ? [go('FPro CAD', '/cad')] : []), go('GeoTIFF Map Maker', '/map-maker/'), go('Housing Map', '/housing-map/'), { type: 'separator' }, prog('giscraft'), { type: 'separator' }, where('giscraft')] },
+    { label: 'GIS and CAD', submenu: [go('FPro GIS', '/gis'), go('FPro CAD', '/cad'), ...(fs.existsSync(path.join(DIST, 'cad', 'engine.zip')) ? [go('Scheme Planner', '/cad/plan')] : []), go('GeoTIFF Map Maker', '/map-maker/'), go('Housing Map', '/housing-map/')] },
     { role: 'viewMenu' }, { role: 'windowMenu' },
   ]));
 }

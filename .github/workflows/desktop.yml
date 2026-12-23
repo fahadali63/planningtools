@@ -4,10 +4,6 @@ name: Desktop app
 on:
   workflow_dispatch:
     inputs:
-      giscraft:
-        description: Put giscraft inside the Windows app
-        type: boolean
-        default: true
       mac:
         description: Also build for Mac (uses many more Actions minutes)
         type: boolean
@@ -30,17 +26,6 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
-      # giscraft by Sandra Schipal, MIT or Apache-2.0. Fixed to the version that was read before adding it.
-      - name: Build giscraft
-        if: runner.os == 'Windows' && (github.event_name == 'push' || inputs.giscraft)
-        continue-on-error: true # the app still works without it and offers to find an installed copy
-        shell: bash
-        run: |
-          git clone https://github.com/sandraschi/giscraft "$RUNNER_TEMP/giscraft"
-          cd "$RUNNER_TEMP/giscraft"
-          git checkout 15777d7
-          cargo build --release --locked -p giscraft
-          cp target/release/giscraft.exe LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md "$GITHUB_WORKSPACE/desktop/programs/"
       - run: npm ci
         working-directory: desktop
       - run: npm run build

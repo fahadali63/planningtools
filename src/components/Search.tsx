@@ -75,7 +75,7 @@ function Panel() {
   const go = (path: string) => { hide(); nav(path); };
   const open = async (tool: ToolDef) => {
     if (file && found?.ok) {
-      if (tool.href) await leaveFile(file); else handFile({ name: file.name, bytes: found.bytes! });
+      if (tool.href?.endsWith('/')) await leaveFile(file); else handFile({ name: file.name, bytes: found.bytes! });
     } else if (tool.id === 'building-envelope' && marla) {
       writeJson('fpro:inputs:building-envelope', { ...readJson<object>('fpro:inputs:building-envelope', {}), size: String(marla), unit: 'marla' });
     }
