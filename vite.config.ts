@@ -1,6 +1,6 @@
 /// <reference types="vitest" />
 import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite';
-import { rmSync } from 'node:fs';
+import { existsSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -28,7 +28,7 @@ function functions(): Plugin {
 }
 
 // The CAD engine is private. Vite copies everything in public/ into the build, so this takes the engine out again.
-// It works with `npm run dev` on the owner's computer, and is never part of a website or an installer.
+// It works with `npm run dev`, and in the owner's private desktop app (`npm run build:private`, mode "cad"). It is never part of the website or the public installer.
 function keepCadPrivate(): Plugin {
   let out = '';
   return { name: 'fpro-cad-private', apply: 'build', configResolved(c) { out = resolve(c.root, c.build.outDir, 'cad'); }, closeBundle: { order: 'post', handler() { rmSync(out, { recursive: true, force: true }); } } };
@@ -37,11 +37,15 @@ function keepCadPrivate(): Plugin {
 export default defineConfig(({ mode }) => {
   // Optional settings from .env (see .env.example). No secrets are used.
   const env = loadEnv(mode, process.cwd(), '');
+  const cad = mode === 'cad'; // the owner's private desktop app, never for the web
+  if (cad && ['CI', 'GITHUB_ACTIONS', 'NETLIFY', 'VERCEL'].some((k) => process.env[k])) throw new Error('The private CAD build runs only on the owner\'s computer.');
+  if (cad && !existsSync('public/cad/engine.zip')) throw new Error('Run "npm run setup:cad" first.');
   return {
-  plugins: [react(), tailwindcss(), functions(), keepCadPrivate()],
+  plugins: [react(), tailwindcss(), functions(), ...(cad ? [] : [keepCadPrivate()])],
   // The local AI model files are large and static; do not watch them (Windows locks them while copying).
   server: { port: Number(env.PORT) || 5173, open: env.OPEN_BROWSER === 'true', watch: { ignored: ['**/public/models/**', '**/public/ort/**'] } },
   build: {
+    outDir: cad ? 'dist-private' : 'dist',
     chunkSizeWarningLimit: 2500,
     // The app, plus the two full-screen map pages.
     rollupOptions: { input: { app: 'index.html', mapMaker: 'map-maker/index.html', housingMap: 'housing-map/index.html' } },

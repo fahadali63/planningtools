@@ -41,3 +41,6 @@ desktop/programs/*
 
 # CAD engine and its Python runtime, put here by scripts/setup-cad.mjs
 public/cad/
+# The owner's private desktop app, which has the CAD engine inside. Never publish these.
+dist-private/
+desktop/release-private/

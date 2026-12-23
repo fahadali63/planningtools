@@ -6,6 +6,7 @@
   "description": "FPro - offline planning toolkit for planners and planning students in Pakistan",
   "scripts": {
     "dev": "vite",
+    "build:private": "vite build --mode cad && npm --prefix desktop run build:private",
     "setup:cad": "node scripts/setup-cad.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

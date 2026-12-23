@@ -19,7 +19,7 @@ import { fmt } from './lib/format';
 const Site = lazy(() => import('./site/Site'));
 const Gis = lazy(() => import('./gis/Gis'));
 // The CAD engine is private, so its screen is only in the copy that runs on the owner's computer. Builds leave it out.
-const Cad = import.meta.env.DEV ? lazy(() => import('./cad/Cad')) : null;
+const Cad = (import.meta.env.DEV || import.meta.env.MODE === 'cad') ? lazy(() => import('./cad/Cad')) : null;
 const toolModules = import.meta.glob<{ default: ComponentType }>('./tools/*/index.tsx');
 
 // Created once per tool: a new lazy() on every Suspense retry would never resolve.

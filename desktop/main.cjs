@@ -63,7 +63,7 @@ function menu() {
     ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
     { label: 'FPro', submenu: [go('Dashboard', '/app', 'CmdOrCtrl+Shift+H'), go('All tools', '/tools'), go('Rules library', '/library'), go('Settings', '/settings'), { type: 'separator' }, { label: 'Back', accelerator: 'Alt+Left', click: (_, w) => w?.webContents.navigationHistory.goBack() }, { label: 'Print', accelerator: 'CmdOrCtrl+P', click: (_, w) => w?.webContents.print() }, { type: 'separator' }, { role: 'quit' }] },
     { role: 'editMenu' },
-    { label: 'GIS', submenu: [go('FPro GIS', '/gis'), go('GeoTIFF Map Maker', '/map-maker/'), go('Housing Map', '/housing-map/'), { type: 'separator' }, prog('giscraft'), { type: 'separator' }, where('giscraft')] },
+    { label: 'GIS', submenu: [go('FPro GIS', '/gis'), ...(fs.existsSync(path.join(DIST, 'cad', 'engine.zip')) ? [go('FPro CAD', '/cad')] : []), go('GeoTIFF Map Maker', '/map-maker/'), go('Housing Map', '/housing-map/'), { type: 'separator' }, prog('giscraft'), { type: 'separator' }, where('giscraft')] },
     { role: 'viewMenu' }, { role: 'windowMenu' },
   ]));
 }
