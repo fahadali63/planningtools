@@ -9,7 +9,7 @@ import { DraftingCompass, Satellite, ChartScatter, DatabaseZap, Wheat, Layers3, 
   Recycle, GitCompare, FileInput, MapPinned, Crosshair, Layers, SearchCheck, Frame, Palette, TerminalSquare, Grid3x3,
   Box, Columns3, Sun, Eye, SquareParking, Expand, Trees, TreeDeciduous, Thermometer, Wind, SunMedium, Factory, Tent,
   Bus, Handshake, Filter, BarChart3, BookOpen, Languages, Lightbulb, History, Building, DoorOpen, Navigation, Droplet,
-  TriangleAlert, FileText, MapPinHouse,
+  TriangleAlert, FileText, ScrollText, MapPinHouse,
 } from 'lucide-react';
 
 export interface ToolDef {
@@ -169,6 +169,7 @@ export const TOOLS: ToolDef[] = [
 
   { id: 'scenario-compare', n: 96, name: 'Scenario Compare', short: 'Weighted comparison of plan scenarios', stage: 'sim', icon: GitCompare, keywords: 'scenario compare options alternatives evaluation' },
 
+  { id: 'tender-docs', n: 115, name: 'EOI, TOR & Pre-qualification Maker', short: 'Consultant hiring documents as Word files', stage: 'manage', icon: ScrollText, keywords: 'eoi expression of interest tor terms of reference prequalification pre qualification tender procurement rfp consultant hiring bid document word docx roi' },
   { id: 'noc-tracker', n: 39, name: 'Approval & NOC Tracker', short: 'NOCs from application to receipt', stage: 'manage', icon: Stamp, keywords: 'noc approval tracker tepa wasa epa rescue lda' },
   { id: 'stakeholders', n: 41, name: 'Stakeholders & Meetings', short: 'Power-interest grid and action log', stage: 'manage', icon: UsersRound, keywords: 'stakeholder meetings power interest mendelow minutes' },
   { id: 'doc-register', n: 42, name: 'Document & Drawing Register', short: 'Sheets, revisions, issues', stage: 'manage', icon: FileStack, keywords: 'drawing register document revision transmittal' },
