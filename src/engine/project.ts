@@ -19,6 +19,8 @@ export const remove = (p: Project, id: string): Project => ({ ...p, layers: p.la
 /** Undo and redo. Projects are never changed in place, so keeping old ones costs little. */
 export class History { private past: Project[] = []; private future: Project[] = []; constructor(public now: Project, private most = 60) {}
   set(p: Project) { this.past.push(this.now); if (this.past.length > this.most) this.past.shift(); this.future = []; this.now = p; }
+  get canUndo() { return this.past.length > 0; }
+  get canRedo() { return this.future.length > 0; }
   undo() { const p = this.past.pop(); if (p) { this.future.push(this.now); this.now = p; } return !!p; }
   redo() { const p = this.future.pop(); if (p) { this.past.push(this.now); this.now = p; } return !!p; } }
 

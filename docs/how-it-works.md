@@ -1,6 +1,6 @@
 # How FPro works: GIS, CAD and the project file
 
-This page describes the logic behind FPro GIS and FPro CAD. The screens come later. They will only send actions and show answers.
+This page describes the logic behind FPro GIS and FPro CAD. The CAD screen (`/cad`, see below) only sends actions and shows answers.
 
 ## The idea in one picture
 
@@ -54,6 +54,9 @@ Every step is recorded with its settings, the layers it read, the layers it made
 | `area` | Sets the study area from a layer or a box |
 | `gis` | Runs one GIS tool: `{ do: 'gis', op: 'buffer', a: 'L1', params: { metres: 500 } }` |
 | `site` | Makes a CAD site from a layer (5 to 4,000 kanal) |
+| `file` | Opens a DXF, KML or GeoJSON file as a site |
+| `put` | Gives a DXF site a place on the map |
+| `copy`, `drop` | Copies a design to compare, or deletes it |
 | `clear` | Keeps a strip along a drain, power line, gas line or road free |
 | `plan` | Draws the plan with the design given |
 | `ask` | Changes the design from a sentence in English or Roman Urdu |
@@ -88,6 +91,17 @@ The engine lives in the private FYP repository. It is **not** stored in this pub
 `public/cad` is ignored by Git. Without it FPro still works, and CAD actions say that the engine is not installed. The CAD tests are skipped in that case.
 
 **The engine stays private.** Code that runs in a visitor's browser can always be downloaded by that visitor. So `npm run build` leaves the engine out of the website and the desktop app. CAD works only with `npm run dev` on a computer where the setup was run.
+
+## Using the CAD screen
+
+Run `npm run dev` and open **FPro CAD** on the dashboard. It is not part of the public website.
+
+1. **Site:** open a boundary file, or draw it on the map. FPro GIS also has a button, "Plan this in FPro CAD".
+2. **Design:** choose a street pattern, the entrance, the rule book, land use, plot sizes and roads. Then choose Draw the plan. You can also type a request, or let it try 8 designs.
+3. **Edit:** click a plot to split it, join it, change its front or change its use. Mark a drain or power line, or place a mosque, school, clinic or park.
+4. **Files:** download the plan, or open it in FPro GIS.
+
+Mouse wheel zooms, dragging moves the drawing, Ctrl Z undoes, Esc cancels. Zoom in to see plot numbers and sizes. Your work is kept in this browser, and Save makes a `.fpro` file.
 
 ## Known limits
 

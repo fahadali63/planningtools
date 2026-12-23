@@ -60,7 +60,7 @@ export async function draw(site: Site, design: Design, book: Book = 'lda', say: 
   return { plan, design: d, answer };
 }
 /** Reads a request in plain words, in English or Roman Urdu, and gives back the changed design. Nothing is drawn yet. */
-export const ask = (words: string, design: Design, plan?: Plan) => cad<{ design: Design; edits: { say?: string; patch: object }[]; left: string; answer?: string }>('ask', { text: words, design, info: plan ? { kanal: plan.kanal, plots: plan.plots_total, area: Object.fromEntries(plan.area.map((a) => [a.k, a.pct])), checks: plan.checks, counts: plan.count, blocks: Object.fromEntries(((plan.blocks as { n: string; at: Pt }[] | undefined) ?? []).map((b) => [b.n, b.at])) } : {} });
+export const ask = (words: string, design: Design, plan?: Plan) => cad<{ design: Design; edits: { say?: string; from?: string; to?: string; patch: object }[]; left: string; answer?: string }>('ask', { text: words, design, info: plan ? { kanal: plan.kanal, plots: plan.plots_total, area: Object.fromEntries(plan.area.map((a) => [a.k, a.pct])), checks: plan.checks, counts: plan.count, blocks: Object.fromEntries(((plan.blocks as { n: string; at: Pt }[] | undefined) ?? []).map((b) => [b.n, b.at])) } : {} });
 export interface Try { m: Record<string, number>; v: { value: number; ok: boolean; misses: string[] }; key: string; design: Design; say?: string }
 const better = (a: Try, b: Try) => (a.v.ok !== b.v.ok ? a.v.ok : a.v.misses.length !== b.v.misses.length ? a.v.misses.length < b.v.misses.length : a.v.value > b.v.value);
 export const GOALS = ['profit', 'homes', 'balanced', 'green'] as const;

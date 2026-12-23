@@ -30,8 +30,8 @@ const sha = (b) => createHash('sha256').update(b).digest('hex'), stop = (m) => {
 const from = [process.env.CAD_ENGINE, join(root, '..', 'FYP'), join(root, '..', 'fyp')].filter(Boolean).find((d) => existsSync(join(d, 'web', 'engine', 'src', 'fyp', 'webapi.py')));
 if (!from) stop('The CAD engine was not found. Clone the FYP repository next to this folder, or set CAD_ENGINE to its folder.');
 const git = (...a) => { try { return execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim(); } catch { return ''; } };
-const eng = join(from, 'web', 'engine'), files = {}, walk = (d, p = '') => { for (const e of readdirSync(join(d, p), { withFileTypes: true })) { const q = p ? `${p}/${e.name}` : e.name; if (e.isDirectory()) { if (e.name !== '__pycache__') walk(d, q); } else if (!e.name.endsWith('.pyc')) files[q] = new Uint8Array(readFileSync(join(d, q))); } };
-walk(eng);
+const eng = join(from, 'web', 'engine'), files = {}, walk = (d, p = '') => { for (const e of readdirSync(join(d, p), { withFileTypes: true })) { const q = p ? `${p}/${e.name}` : e.name; if (e.isDirectory()) { if (e.name !== '__pycache__' && q !== 'bin') walk(d, q); } else if (!e.name.endsWith('.pyc')) files[q] = new Uint8Array(readFileSync(join(d, q))); } };
+walk(eng); // `bin` holds a Linux program for DWG files, which a browser cannot run
 mkdirSync(join(out, 'py'), { recursive: true }); mkdirSync(join(out, 'wheels'), { recursive: true });
 
 const lock = () => JSON.parse(readFileSync(join(out, 'py', 'pyodide-lock.json'), 'utf8')), had = existsSync(join(out, 'py', 'pyodide-lock.json')) && lock().info.version === V && [...CORE, ...PACKS.map((p) => lock().packages[p].file_name)].every((f) => existsSync(join(out, 'py', f)));
