@@ -26,11 +26,11 @@ export default function TripGeneration() {
   return (
     <ToolPage id="trip-generation" onReset={reset} wide
       intro="Daily and peak-hour trips from a development: size x trip rate. Trip rates are not in your library, so enter local survey rates. Then split trips by mode."
-      inputs={<div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <div className="mb-1 grid grid-cols-[1fr_70px_110px_90px_70px_24px] gap-1.5 text-xs text-slate-500"><span>Land use</span><span>Size</span><span>Size unit</span><span>Trips / unit / day</span><span>Peak %</span><span /></div>
+      inputs={<div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <div className="min-w-0 overflow-x-auto">
+          <div className="mb-1 grid min-w-[480px] grid-cols-[1fr_70px_110px_90px_70px_24px] gap-1.5 text-xs text-slate-500"><span>Land use</span><span>Size</span><span>Size unit</span><span>Trips / unit / day</span><span>Peak %</span><span /></div>
           <div className="space-y-1.5">{s.uses.map((u, i) => (
-            <div key={i} className="grid grid-cols-[1fr_70px_110px_90px_70px_24px] items-center gap-1.5">
+            <div key={i} className="grid min-w-[480px] grid-cols-[1fr_70px_110px_90px_70px_24px] items-center gap-1.5">
               <input aria-label="Land use" value={u[0]} onChange={(e) => setU(i, 0, e.target.value)} className={cell} />
               <CellInput ariaLabel="Size" value={u[1]} onChange={(v) => setU(i, 1, v)} />
               <input aria-label="Size unit" value={u[2]} onChange={(e) => setU(i, 2, e.target.value)} className={cell} />

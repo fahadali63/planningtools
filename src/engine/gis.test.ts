@@ -31,6 +31,12 @@ describe('GIS engine', () => {
     await expect(gis({ op: 'pick', a: areas, params: { field: 'nope', value: 1 } })).rejects.toThrow(/no field/); await expect(gis({ op: 'circle' })).rejects.toThrow(/Mark a place/); await expect(gis({ op: 'clip', a: points, b: { ...areas, feats: [sq(80, 20, 0.1, 'far')] } })).rejects.toThrow(/empty/); await expect(gis({ op: 'place', a: areas, b: points, params: { how: 'left' } })).rejects.toThrow(/not a choice/);
   });
 });
+describe('classes', () => {
+  it('answers with the area of each class, not an average of class numbers', async () => {
+    const raster = { grid: { box: [74.3, 31.4, 74.31, 31.41] as [number, number, number, number], w: 4, h: 1 }, values: Float32Array.from([1, 2, 30, NaN]) }, r = await gis({ op: 'classes', a: { id: 'g', name: 'Depth', unit: 'm', raster }, params: { limits: '10' } }), f = r.facts;
+    expect(f.map((x) => x.label)).toEqual(['Area with data', 'Class 1, 66.7%', 'Class 2, 33.3%']); expect(Number(f[1].value)).toBeCloseTo(2 * Number(f[2].value), 1);
+  });
+});
 describe('project', () => {
   const start = async () => { let p: Project = blank('Test'); p = (await run(p, { do: 'add', name: 'Wards', feats: areas.feats })).project; return (await run(p, { do: 'add', name: 'Wells', feats: points.feats })).project; };
   it('records each step and what it used', async () => { const p = await start(), r = await run(p, { do: 'gis', op: 'count', a: 'L1', b: 'L2' }); expect(r.made).toEqual(['L3']); expect(p.layers).toHaveLength(2); expect(r.project.steps[0]).toMatchObject({ engine: 'gis', op: 'count', from: ['L1', 'L2'], made: ['L3'] }); expect(new Set([...r.project.layers.map((l) => l.id), ...r.project.steps.map((s) => s.id.replace('S', 'L'))]).size).toBe(4); });

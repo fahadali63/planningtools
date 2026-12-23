@@ -22,7 +22,7 @@ export default function Standards() {
                 {list.map((s) => (
                   <li key={s.id} className="px-5 py-3">
                     <div className="text-sm leading-6 text-navy-950">{s.plain_english}</div>
-                    <div className="ref mt-1 text-xs text-slate-500">{s.document} · § {s.clause}{s.page ? ` · p ${s.page}` : ''} · {s.unit}</div>
+                    <div className="ref mt-1 whitespace-normal! text-xs text-slate-500">{s.document} · § {s.clause}{s.page ? ` · p ${s.page}` : ''} · {s.unit}</div>
                   </li>
                 ))}
               </ul>

@@ -18,7 +18,7 @@ Then open http://localhost:5173.
 ## What is inside
 
 - Calculators, checkers and simulators that work offline once the page has loaded.
-- **FPro GIS**: layers, analysis, terrain, routes and satellite layers for Pakistan.
+- **FPro GIS**: layers, rasters, analysis, terrain and streams, routes and satellite layers for Pakistan.
 - **FPro CAD**: turns a boundary into a housing scheme plan. It works only on the owner's computer, after one setup step. See `docs/how-it-works.md`.
 - **Housing Map**: every housing society in Lahore with rents, prices, approval status and what is nearby.
 - **LULC Generator**: pick an area and get a land use and land cover map from satellite images, with class areas and change between two years.

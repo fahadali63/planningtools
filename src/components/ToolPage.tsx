@@ -64,7 +64,7 @@ export function ToolPage({ id, intro, inputs, result, onReset, wide = false, bel
       <main className={`${WRAP} pb-16 pt-8 min-[1180px]:pt-12`}>
         <div className="mb-7 max-w-[860px] text-[15px] leading-6 text-slate-600">{intro}</div>
         {split ? (
-          <div className="tool-grid grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)] xl:gap-6 min-[1300px]:grid-cols-[minmax(0,1fr)_440px]">
+          <div className="tool-grid grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)] xl:gap-6 min-[1300px]:grid-cols-[minmax(0,1fr)_440px]">
             <div className="flex min-w-0 flex-col gap-5 max-lg:contents">{inputCard}<div className="order-3 min-w-0 space-y-5">{result}{below}</div></div>
             <aside className="order-2 min-w-0 space-y-6 lg:sticky lg:top-6"><div ref={setAside} className="space-y-3" /><div className="max-lg:hidden"><NextTry id={id} /></div></aside>
           </div>

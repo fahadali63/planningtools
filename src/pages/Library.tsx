@@ -58,14 +58,14 @@ export default function Library() {
     ['ID', 'Type', 'Authority', 'Document', 'Clause', 'Page', 'Topic', 'Plain English', 'Value', 'Unit', 'Quote', 'Conflict', 'Note'],
     ...rows.map((r) => [r.id, KIND(r.id), r.authority, r.document, r.clause, r.page, r.topic, r.plain_english, valueText(r.value), r.unit, r.quote, r.conflict ?? '', r.note ?? '']),
   ] }]);
-  const small = 'h-10 rounded-full border border-slate-200 bg-white px-4 text-[13px] font-medium outline-none focus:border-navy-950';
+  const small = 'h-10 max-w-full rounded-full border border-slate-200 bg-white px-4 text-[13px] font-medium outline-none focus:border-navy-950';
   const item = (id: string, title: string, n: number) => (
     <li key={id}><button type="button" aria-pressed={group === id} onClick={() => setGroup(id)} className={`flex min-h-[42px] w-full items-center justify-between gap-3 rounded-[14px] px-3.5 text-left text-[15px] transition-colors duration-150 ${group === id ? 'bg-navy-950 font-semibold text-white' : 'hover:bg-slate-100'}`}>{title}<span className={`num font-mono text-xs ${group === id ? 'text-white/70' : 'text-slate-500'}`}>{n}</span></button></li>
   );
   return (
     <>
       <PageHeader back={{ to: '/app', label: 'Dashboard' }} crumb="Library" title="Rules library" text="Every rule and standard the tools use, with its clause and page." actions={<Pill kind="dark" icon={FileSpreadsheet} onClick={exportXlsx} className="no-print">Export {rows.length} to Excel</Pill>} />
-      <main className={`${WRAP} grid items-start gap-8 pt-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:pt-12`}>
+      <main className={`${WRAP} grid grid-cols-[minmax(0,1fr)] items-start gap-8 pt-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:pt-12`}>
         <aside className="no-print lg:sticky lg:top-6"><p className="eyebrow mb-3 px-3.5 text-slate-500 max-lg:hidden">Topics</p>
           <ul className="max-lg:hidden">{item('', 'All rules', ALL_ENTRIES.length)}{GROUPS.map((g) => item(g.id, g.title, COUNT[g.id]))}</ul>
           <div className="scroll-quiet -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden"><Chip active={!group} count={ALL_ENTRIES.length} onClick={() => setGroup('')}>All</Chip>{GROUPS.map((g) => <Chip key={g.id} active={group === g.id} count={COUNT[g.id]} onClick={() => setGroup(g.id)}>{g.title}</Chip>)}</div>

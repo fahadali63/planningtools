@@ -92,6 +92,15 @@ The engine lives in the private FYP repository. It is **not** stored in this pub
 
 **The engine stays private.** Code that runs in a visitor's browser can always be downloaded by that visitor. So `npm run build` leaves the engine out of the website and the desktop app. CAD works only with `npm run dev` on a computer where the setup was run.
 
+## Using the GIS tools
+
+Open **FPro GIS** and choose the **Tools** tab. The list has every tool in the engine: shapes, comparing layers, fields, routes, rasters, terrain and water, and getting data.
+
+- **Terrain and water:** run **Heights** first (under Get data), or open a GeoTIFF from the Layers tab. Then streams, catchments, contours, slope and the rest work on it.
+- **Places:** tools such as Shortest route and Catchment have a "Choose on the map" button. Press it, then click the map.
+- **Rasters:** they are listed on the Layers tab, where you can change colours, hide them or save them as GeoTIFF. "Keep as a raster" on the Satellite tab lets the tools use a satellite layer.
+- **GeoTIFF files:** WGS 84, UTM and web map files open. Only the first band is read, and large files are reduced to a million cells.
+
 ## Using the CAD screen
 
 Run `npm run dev` and open **FPro CAD** on the dashboard. It is not part of the public website.
