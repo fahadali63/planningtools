@@ -174,7 +174,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
   [data-theme='dark'] .notch-act:hover { background: #3a3a42; }
 
   /* Drawings, charts and simulations are ink on paper. Flip lightness and keep the hue, so red stays red. */
-  [data-theme='dark'] :is(svg[role='img'], main canvas, .ink-mark):not(.paper) { filter: invert(0.89) hue-rotate(180deg); }
+  [data-theme='dark'] :is(svg[role='img'], main canvas, .ink-mark):not(.paper, .paper canvas) { filter: invert(0.89) hue-rotate(180deg); }
 }
 
 /* ---------------- print: only the tool content, clean white page ---------------- */
@@ -212,6 +212,7 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
 
 /* FPro GIS: names and pop-ups drawn over the map (always light, like the map). */
 .gis-name { font: 600 11px/1.2 'Plus Jakarta Sans Variable', sans-serif; color: #0f0f11; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; pointer-events: none; white-space: nowrap; }
+.paper .maplibregl-ctrl-attrib, .paper .maplibregl-ctrl-attrib a, .paper .maplibregl-ctrl-scale { color: #0f0f11; }
 .gis-pop .maplibregl-popup-content { border-radius: 14px; padding: 12px 30px 12px 14px; font: 500 12.5px/1.5 'Plus Jakarta Sans Variable', sans-serif; color: #0f0f11; }
 .gis-pick { display: block; margin-top: 8px; padding: 6px 12px; border: 1px solid #e3e5e8; border-radius: 999px; font-weight: 600; }
 .gis-pick:hover { background: #f3f4f6; }

@@ -22,6 +22,8 @@ Then open http://localhost:5173.
 - **FPro CAD**: draws and edits plans, opens and saves DXF, and prints a PDF to scale.
 - **Scheme Planner**: turns a boundary into a housing scheme plan. It works only on the owner's computer, after one setup step. See `docs/how-it-works.md`.
 - **Housing Map**: every housing society in Lahore with rents, prices, approval status and what is nearby.
+- **EOI, TOR & Pre-qualification Maker**: fill in a project once and download the consultant hiring documents, with their forms, as Word files.
+- **Satellite Monitor**: greenness, water, buildings, heat, rain, radar, forest and population maps for any area or district, compared between two periods and played over time, with a PDF report.
 - **LULC Generator**: pick an area and get a land use and land cover map from satellite images, with class areas and change between two years.
 - **Map Data Extractor**: roads, buildings, land use, heights, contours, satellite images and more for any area, as shapefile, GeoJSON, KML, CSV or GeoTIFF.
 - **GeoTIFF Map Maker**: turns GeoTIFFs and shapefiles into print-ready map sheets.
@@ -35,7 +37,7 @@ The same repository works on Netlify and on Vercel. Both read their settings fro
 
 | Address | What it does |
 |---|---|
-| `/api/land` | Reads the part of the ESA WorldCover map that the LULC Generator needs |
+| `/api/land` | Reads the part of the ESA WorldCover map that the LULC Generator needs, and of the population map for the Satellite Monitor |
 | `/mcp` | Lets an AI assistant search the Housing Map data |
 
 The version before this redesign is kept on the `old` branch.

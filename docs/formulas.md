@@ -163,6 +163,21 @@ Standard formula: law of cosines. Corners B and D are placed from their distance
 | Natural breaks | Jenks 1967 | Classes with the smallest squared distance to their mean |
 | Nearest place areas | Voronoi 1908 | Every spot belongs to its nearest point |
 
+## Satellite Monitor
+
+| Result | Method | Formula |
+|---|---|---|
+| NDVI, EVI, NDWI, NDBI | Rouse 1974, Huete 2002, McFeeters 1996, Zha 2003 | Band ratios of the clear cells of each image, then the median or mean of the images |
+| Radar backscatter | Sentinel-1 product specification | `10 log10(DN² / A²)`, with A from the calibration table. Means are taken as power, not as dB |
+| Radar position | Bilinear placing between the control points of the image | Line and pixel found with Newton steps |
+| Change | Difference | Later period minus earlier period, cell by cell |
+| Link with heat | Pearson correlation | Monthly values of each cell, at least 6 months |
+| People per hectare | Sum | People of the 30 m cells inside a cell, divided by its area |
+
+## Tender documents
+
+Total marks and payments are sums that should be 100. Days to respond is the last date to submit minus the date of issue. Person-months are the sum over all experts.
+
 ## FPro CAD
 
 Area is the shoelace formula plus `r² (θ - sin θ) / 2` for each arc. Arcs are kept as `tan(angle / 4)`, as in DXF.

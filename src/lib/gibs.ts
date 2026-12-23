@@ -32,8 +32,10 @@ function layer(kind: Kind, date: string, g: Grid, stop?: AbortSignal, id = kind 
   })();
   kept.set(key, p); if (kept.size > 260) kept.delete(kept.keys().next().value!); p.catch(() => kept.delete(key)); return p;
 }
+/** One month of greenness, ground temperature or rain (total in mm). `old` reads the older temperature satellite, so that years before 2018 can be compared with later ones. */
+export const monthly = (kind: 'ndvi' | 'evi' | 'lst' | 'rain', month: number, g: Grid, old = false, stop?: AbortSignal) => layer(kind, iso(month), g, stop, kind === 'lst' ? (old ? SNPP : LAYER.lst.id) : LAYER[kind].id);
 const filled = (v: Float32Array) => v.some((x) => x === x);
-async function pool<T, R>(list: T[], f: (t: T) => Promise<R>, each: (done: number) => void, at = 6): Promise<R[]> { const out = new Array<R>(list.length); let i = 0, done = 0; await Promise.all(Array.from({ length: Math.min(at, list.length) }, async () => { while (i < list.length) { const k = i++; out[k] = await f(list[k]); each(++done); } })); return out; }
+export async function pool<T, R>(list: T[], f: (t: T) => Promise<R>, each: (done: number) => void, at = 6): Promise<R[]> { const out = new Array<R>(list.length); let i = 0, done = 0; await Promise.all(Array.from({ length: Math.min(at, list.length) }, async () => { while (i < list.length) { const k = i++; out[k] = await f(list[k]); each(++done); } })); return out; }
 
 /** Afternoon ground temperature of one calendar month in every year since 2012, as if one satellite had measured all of them. */
 async function heat(m: number, last: number, g: Grid, say: Say, stop?: AbortSignal): Promise<{ list: number[]; v: Float32Array[] }> {

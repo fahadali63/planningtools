@@ -15,10 +15,10 @@ export function makeGrid(box: Box, metres: number, max = 1_000_000): Grid & { me
   const [kx, ky] = boxKm(box), m = Math.max(metres, Math.sqrt((kx * ky * 1e6) / max));
   return { box, w: Math.max(2, Math.round((kx * 1000) / m)), h: Math.max(2, Math.round((ky * 1000) / m)), metres: m };
 }
-const net = async (url: string, init?: RequestInit) => { try { return await fetch(url, init); } catch { throw new Error('Could not reach the data server. Check your internet connection and try again.'); } };
+export const net = async (url: string, init?: RequestInit) => { try { return await fetch(url, init); } catch { throw new Error('Could not reach the data server. Check your internet connection and try again.'); } };
 
 /** Reads the part of a cloud GeoTIFF that covers [x0, y0, x1, y1] in its own coordinates, at about `res` units per cell. */
-async function readWindow(tiff: GeoTIFF, [x0, y0, x1, y1]: Box, res: number) {
+export async function readWindow(tiff: GeoTIFF, [x0, y0, x1, y1]: Box, res: number) {
   const full = await tiff.getImage(0), [ox, oy] = full.getOrigin(), r0 = full.getResolution()[0], W = full.getWidth(), H = full.getHeight();
   let img = full, k = 1; const n = await tiff.getImageCount();
   for (let i = 1; i < n; i++) { const t = await tiff.getImage(i), s = W / t.getWidth(); if (r0 * s <= res * 1.01 && s > k) { img = t; k = s; } }
@@ -31,10 +31,10 @@ async function readWindow(tiff: GeoTIFF, [x0, y0, x1, y1]: Box, res: number) {
 
 // ------------------------------------------------------------------ ESA WorldCover
 class Piece extends BaseResponse { constructor(private r: Response, private range: string) { super(); } get status() { return this.r.ok ? 206 : this.r.status; } getHeader(n: string) { return (n.toLowerCase() === 'content-range' ? this.range : this.r.headers.get(n)) ?? undefined; } async getData() { return this.r.arrayBuffer(); } }
-class EsaClient extends BaseClient {
+export class EsaClient extends BaseClient {
   async request({ headers = {}, signal }: { headers?: Record<string, string>; signal?: AbortSignal } = {}) {
     const m = /bytes=(\d+)-(\d+)/.exec(headers.Range ?? headers.range ?? '')!, r = await net(`${this.url}&from=${m[1]}&to=${m[2]}`, { signal });
-    if (!r.ok) throw new Error((await r.text()).slice(0, 160)); if (!r.headers.get('x-range')) throw new Error('The land cover service is not running on this copy of FPro.');
+    if (!r.ok) throw new Error((await r.text()).slice(0, 160)); if (!r.headers.get('x-range')) throw new Error('The land data service is not running on this copy of FPro.');
     return new Piece(r, r.headers.get('x-range')!);
   }
 }
@@ -58,7 +58,7 @@ export interface Scene { id: string; date: string; cloud: number; base: string }
 interface TileJob { zone: number; id: string; cells: Int32Array; e: Float64Array; n: Float64Array; box: Box }
 
 /** Splits the grid between the satellite tiles that cover it. */
-function tilesFor(g: Grid): TileJob[] {
+export function tilesFor(g: Grid): TileJob[] {
   const [w, s, e, n] = g.box, map = new Map<string, { zone: number; c: number[]; e: number[]; n: number[] }>();
   if (s < 0) throw new Error('This tool covers places north of the equator.');
   for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {

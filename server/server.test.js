@@ -14,6 +14,9 @@ describe('land cover pass-through', () => {
   it('refuses anything else', async () => {
     const never = () => { throw new Error('must not fetch'); };
     for (const q of ['', 'year=2019&tile=N30E072&from=0&to=9', 'year=2021&tile=../../x&from=0&to=9', 'year=2021&tile=N31E072&from=0&to=9', 'year=2021&tile=N30E072&from=0&to=9999999', 'year=2021&tile=N30E072&from=0', 'year=toString&tile=N30E072&from=0&to=9']) expect((await land(q, never)).status).toBe(400);
+    for (const q of ['people=99_60&from=0&to=9', 'people=toString&from=0&to=9', 'people=30_70&from=0&to=9999999']) expect((await land(q, never)).status).toBe(400);
+    let asked = ''; const ok = async (u) => { asked = u; return new Response('x', { status: 206, headers: { 'content-range': 'bytes 0-0/9' } }); };
+    expect((await land('people=30_70&from=0&to=0', ok)).headers.get('x-range')).toBe('bytes 0-0/9'); expect(asked).toMatch(/hrsl_general\/v1\.5\/cog_globallat_30_lon_70_general-v1\.5\.2\.tif$/);
   });
 });
 

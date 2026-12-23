@@ -9,7 +9,7 @@ import { DraftingCompass, Satellite, ChartScatter, DatabaseZap, Wheat, Layers3, 
   Recycle, GitCompare, FileInput, MapPinned, Crosshair, Layers, SearchCheck, Frame, Palette, TerminalSquare, Grid3x3,
   Box, Columns3, Sun, Eye, SquareParking, Expand, Trees, TreeDeciduous, Thermometer, Wind, SunMedium, Factory, Tent,
   Bus, Handshake, Filter, BarChart3, BookOpen, Languages, Lightbulb, History, Building, DoorOpen, Navigation, Droplet,
-  TriangleAlert, FileText, ScrollText, MapPinHouse,
+  TriangleAlert, FileText, ScrollText, Orbit, MapPinHouse,
 } from 'lucide-react';
 
 export interface ToolDef {
@@ -178,6 +178,7 @@ export const TOOLS: ToolDef[] = [
   { id: 'map-maker', n: 105, name: 'GeoTIFF Map Maker', short: 'Print-ready maps from GeoTIFF, shapefile, KML', stage: 'gis', icon: Layers, href: '/map-maker/', keywords: 'geotiff tif tiff raster shapefile shp zip kml geojson map sheet layout grid legend north arrow scale bar export pdf png' },
   { id: 'housing-map', n: 106, name: 'Housing Map', short: 'Lahore societies on a map: price, plot size, nearby', stage: 'population', icon: MapPinHouse, href: '/housing-map/', online: true, keywords: 'housing map lahore society scheme buy rent plot house flat portion budget price school hospital nearby metro find home ghar' },
   { id: 'lulc-generator', n: 107, name: 'LULC Generator', short: 'Automatic land use and land cover map from satellite images', stage: 'gis', icon: Satellite, online: true, keywords: 'lulc land use land cover classification satellite sentinel automatic map change detection ndvi built up urban growth worldcover random forest zameen istemal' },
+  { id: 'satellite-monitor', n: 116, name: 'Satellite Monitor', short: 'Greenness, water, heat, radar, forest and population maps, compared and played over time', stage: 'gis', icon: Orbit, online: true, keywords: 'satellite monitor sentinel radar sar vv vh modis ndvi ndwi ndbi evi lst temperature heat island rainfall chirps water bodies surface water flood forest loss hansen population density correlation change detection time lapse time series earth engine geoint district tehsil dem elevation' },
   { id: 'data-extractor', n: 108, name: 'Map Data Extractor', short: 'Roads, buildings, land use, contours and images for any area', stage: 'gis', icon: DatabaseZap, online: true, keywords: 'data extractor download osm openstreetmap roads buildings contours dem elevation slope hillshade ndvi satellite shapefile geojson kml geotiff base map study area' },
   { id: 'crop-drought', n: 109, name: 'Crop, Drought & Weather Watch', short: 'Rain, drought index, soil moisture, water need and crop health', stage: 'climate', icon: Wheat, online: true, keywords: 'crop health drought spi vci ndvi irrigation water deficit evapotranspiration et0 soil moisture rainfall weather agriculture fasal khushk sali barish pani monitoring satellite analytics' },
   { id: 'fpro-gis', n: 110, name: 'FPro GIS', short: 'Full map workspace: satellite layers, boundaries and layer tools', stage: 'gis', icon: Layers3, href: '/gis', online: true, keywords: 'division district tehsil boundary ndvi evi vhi vci spi soil moisture irrigation drought pest yield satellite analyse gis qgis workbench layers buffer clip dissolve grid hexagon nearest count points attribute table wkt find places pharmacy school osm search location import export' },
