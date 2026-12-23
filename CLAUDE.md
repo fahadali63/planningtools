@@ -42,6 +42,7 @@ FPro Tools is a planning toolkit (offline apart from the online tools listed bel
 - GIS: `src/calc/geo.ts` (KML/KMZ/GeoJSON/CSV/DXF parsing, geodesic area, UTM, parcel checks); `FileDrop` reads files in the browser only.
 - Simulations: `src/sim/models.ts` (corridor CA, crowd floor field, urban growth CA, BPR/MSA assignment), seeded and tested.
 - Search: `src/lib/smartSearch.ts` phrase and Roman Urdu synonym layer (always on) + optional local semantic model (`npm run setup:ai`, files in `public/models`, never fetched at runtime).
+- `README.md` is the GitHub front page, with pictures in `docs/readme/`. Its test (`src/data/readme.test.ts`) fails when tools or counts change.
 - `docs/formulas.md` every formula with method and variables. `docs/catalogue.md` maps the PlanKit 98-tool catalogue to FPro tools. `docs/project-scan.md` records which project files were used and which were flagged as personal.
 - Suggestions page `/suggestions` keeps user suggestions in localStorage (copy, Excel, mailto with no preset address).
 
