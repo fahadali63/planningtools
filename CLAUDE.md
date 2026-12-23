@@ -5,7 +5,7 @@ FPro Tools is a planning toolkit (offline apart from the online tools listed bel
 ## Hard rules
 
 - No database server, no API keys, no paid services. Tools run in the browser and work offline, with the exceptions the owner asked for:
-  - Online tools (`online: true` in `src/data/tools.ts`): Housing Map, LULC Generator, Map Data Extractor, and the optional basemaps of the GeoTIFF Map Maker. They use free public sources without keys. Do not add other internet calls without asking.
+  - Online tools (`online: true` in `src/data/tools.ts`): Housing Map, LULC Generator, Map Data Extractor, Crop and Drought, Map Image, Map Poster, FPro GIS, and the optional basemaps of the GeoTIFF Map Maker. They use free public sources without keys. Do not add other internet calls without asking.
   - Two small server functions, `/mcp` and `/api/land` (see Backend). Neither stores anything.
 - The user's files are never uploaded. An online tool may send only the map area.
 - No online fonts: the fonts are bundled from npm (@fontsource-variable).
@@ -24,8 +24,10 @@ FPro Tools is a planning toolkit (offline apart from the online tools listed bel
 - Housing Map is based on gharmap by Abdullah Ibn Talha (MIT, `housing-map/LICENSE`). Keep the licence and the thanks line at the bottom of its panel. Its data is in `public/housing-map/data/`.
 - Land tools: `src/calc/landcover.ts` (classes, random forest, agreement, change, slope), `src/calc/geoWrite.ts` (GeoTIFF and shapefile writers), `src/lib/landData.ts` (downloads), `src/lib/landOutput.ts` (pictures, files, hand-over), `src/components/LandMap.tsx` (area picker). `src/lib/handoff.ts` passes files and class colours to the Map Maker.
 - Backend: `server/mcp.js` (lets an AI assistant query the Housing Map data) and `server/land.js` (reads parts of the ESA WorldCover files, which browsers may not read directly). `netlify/functions`, `api/` (Vercel) and `vite.config.ts` (dev and preview) all call the same two files.
+- Engines (`src/engine/`, process in `docs/how-it-works.md`): `index.ts` is the one door, `run(project, action)`. `gis.ts` lists every GIS tool, `cad.ts` talks to the CAD engine, `bridge.ts` joins them, `project.ts` is the `.fpro` file. Screens must call `run` and do no map or plan work. All GIS work stays in FPro: do not hand it to RustGIS or another program.
+- CAD engine: Python from the private FYP repository, run in the browser with Pyodide. `npm run setup:cad` puts it in `public/cad`, which Git ignores. Never commit FYP code here (this repository is public) and never edit the engine here: fix it in FYP and run the setup again. Its AI part stays off (it needs a key).
 - `src/components/` shared UI: `Shell` (top bar, page header, footer), `ui` (pills, chips, toggles), `brand`, `Search` (Ctrl K), `ResultCard`, `InputField`, `SourceBadge`, `ExportBar`, `ToolPage`, `Accordion`, `motion`.
-- `src/tools/<id>/index.tsx` one folder per tool (106 React tools; Housing Map and Map Maker are separate pages, set with `href`, 108 in all); registered in `src/data/tools.ts` (order of operations: 12 workflow steps). Routes load tools lazily by folder name. A folder without a registry entry, or the reverse, is a bug.
+- `src/tools/<id>/index.tsx` one folder per tool (110 React tools; Housing Map, Map Maker and FPro GIS are separate pages, set with `href`, 113 in all); registered in `src/data/tools.ts` (order of operations: 12 workflow steps). Routes load tools lazily by folder name. A folder without a registry entry, or the reverse, is a bug.
 - Tool factories in `src/components/`: `makeCalc` (fields + compute + optional drawing), `makeRegister` (editable trackers/registers saved in the browser), `makeIndex` (weighted multi-criteria index). Prefer them for new simple tools.
 - Drawings: `src/components/Drawing.tsx` (Figure, Dim, North, ScaleBar, Person, TreeElev, CarElev, hatch). Every drawing is computed from the tool's own values, like `PlotPlan`.
 - GIS: `src/calc/geo.ts` (KML/KMZ/GeoJSON/CSV/DXF parsing, geodesic area, UTM, parcel checks); `FileDrop` reads files in the browser only.

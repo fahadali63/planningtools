@@ -1,0 +1,864 @@
+{
+ "from": "pakData by Junaid Aslam, version 5a2fdff 2026-12-14",
+ "sets": [
+  {
+   "id": "census_districts",
+   "title": "Census 2023 by district",
+   "source": "Pakistan Bureau of Statistics, 7th Population and Housing Census 2023",
+   "licence": "PBS open licence, with attribution",
+   "note": "Census results for 136 districts. Azad Kashmir and Gilgit-Baltistan are not in it.",
+   "rows": 136,
+   "cols": [
+    {
+     "name": "province",
+     "num": false
+    },
+    {
+     "name": "division",
+     "num": false
+    },
+    {
+     "name": "district",
+     "num": false
+    },
+    {
+     "name": "area_sq_km",
+     "num": true
+    },
+    {
+     "name": "population_2023",
+     "num": true
+    },
+    {
+     "name": "male",
+     "num": true
+    },
+    {
+     "name": "female",
+     "num": true
+    },
+    {
+     "name": "transgender",
+     "num": true
+    },
+    {
+     "name": "urban_population",
+     "num": true
+    },
+    {
+     "name": "rural_population",
+     "num": true
+    },
+    {
+     "name": "urban_pct",
+     "num": true
+    },
+    {
+     "name": "sex_ratio_males_per_100_females",
+     "num": true
+    },
+    {
+     "name": "households",
+     "num": true
+    },
+    {
+     "name": "avg_household_size",
+     "num": true
+    },
+    {
+     "name": "population_density_per_sq_km",
+     "num": true
+    },
+    {
+     "name": "population_2017",
+     "num": true
+    },
+    {
+     "name": "annual_growth_rate_pct",
+     "num": true
+    },
+    {
+     "name": "literacy_rate_pct",
+     "num": true
+    },
+    {
+     "name": "literacy_rate_male_pct",
+     "num": true
+    },
+    {
+     "name": "literacy_rate_female_pct",
+     "num": true
+    },
+    {
+     "name": "out_of_school_5_16_pct",
+     "num": true
+    },
+    {
+     "name": "disability_pct",
+     "num": true
+    },
+    {
+     "name": "age_0_14_pct",
+     "num": true
+    },
+    {
+     "name": "age_65_plus_pct",
+     "num": true
+    },
+    {
+     "name": "hh_pacca_house_pct",
+     "num": true
+    },
+    {
+     "name": "hh_electricity_pct",
+     "num": true
+    },
+    {
+     "name": "hh_gas_pct",
+     "num": true
+    },
+    {
+     "name": "hh_internet_pct",
+     "num": true
+    },
+    {
+     "name": "hh_mobile_pct",
+     "num": true
+    },
+    {
+     "name": "hh_tv_pct",
+     "num": true
+    },
+    {
+     "name": "hh_drinking_water_inside_pct",
+     "num": true
+    },
+    {
+     "name": "hh_no_toilet_pct",
+     "num": true
+    },
+    {
+     "name": "hh_member_abroad_pct",
+     "num": true
+    }
+   ],
+   "label": [
+    "district"
+   ],
+   "target": "literacy_rate_pct",
+   "inputs": [
+    "urban_pct",
+    "avg_household_size",
+    "population_density_per_sq_km",
+    "hh_electricity_pct",
+    "hh_pacca_house_pct",
+    "hh_drinking_water_inside_pct"
+   ]
+  },
+  {
+   "id": "urban_centres",
+   "title": "Urban centres 1975 to 2030",
+   "source": "European Commission JRC, GHS Urban Centre Database R2024A",
+   "licence": "CC BY 4.0",
+   "note": "Modelled from satellite images and census data. 2025 and 2030 are projections. City outlines follow built-up land, not legal limits.",
+   "rows": 299,
+   "cols": [
+    {
+     "name": "name",
+     "num": false
+    },
+    {
+     "name": "latitude",
+     "num": true
+    },
+    {
+     "name": "longitude",
+     "num": true
+    },
+    {
+     "name": "area_km2",
+     "num": true
+    },
+    {
+     "name": "year_of_birth",
+     "num": true
+    },
+    {
+     "name": "plausibility",
+     "num": false
+    },
+    {
+     "name": "pop_1975",
+     "num": true
+    },
+    {
+     "name": "pop_1990",
+     "num": true
+    },
+    {
+     "name": "pop_2000",
+     "num": true
+    },
+    {
+     "name": "pop_2010",
+     "num": true
+    },
+    {
+     "name": "pop_2015",
+     "num": true
+    },
+    {
+     "name": "pop_2020",
+     "num": true
+    },
+    {
+     "name": "pop_2025_proj",
+     "num": true
+    },
+    {
+     "name": "pop_2030_proj",
+     "num": true
+    },
+    {
+     "name": "pop_growth_2000_2020_pct",
+     "num": true
+    },
+    {
+     "name": "built_up_1975_km2",
+     "num": true
+    },
+    {
+     "name": "built_up_2000_km2",
+     "num": true
+    },
+    {
+     "name": "built_up_2020_km2",
+     "num": true
+    },
+    {
+     "name": "built_up_nonres_2020_km2",
+     "num": true
+    },
+    {
+     "name": "building_height_avg_2020_m",
+     "num": true
+    },
+    {
+     "name": "gdp_ppp_2000_musd",
+     "num": true
+    },
+    {
+     "name": "gdp_ppp_2020_musd",
+     "num": true
+    },
+    {
+     "name": "pm25_emissions_2000_t",
+     "num": true
+    },
+    {
+     "name": "pm25_emissions_2020_t",
+     "num": true
+    },
+    {
+     "name": "nox_emissions_2020_t",
+     "num": true
+    },
+    {
+     "name": "temp_mean_2010s_c",
+     "num": true
+    },
+    {
+     "name": "precip_annual_2010s_mm",
+     "num": true
+    },
+    {
+     "name": "koppen_class",
+     "num": false
+    },
+    {
+     "name": "elevation_avg_m",
+     "num": true
+    },
+    {
+     "name": "river_basin",
+     "num": false
+    },
+    {
+     "name": "greenness_2000_ndvi",
+     "num": true
+    },
+    {
+     "name": "greenness_2020_ndvi",
+     "num": true
+    },
+    {
+     "name": "flood_exposed_pop_share_100yr_2020_pct",
+     "num": true
+    }
+   ],
+   "label": [
+    "name"
+   ],
+   "target": "pop_growth_2000_2020_pct",
+   "inputs": [
+    "pop_2000",
+    "built_up_2000_km2",
+    "greenness_2000_ndvi",
+    "precip_annual_2010s_mm",
+    "temp_mean_2010s_c",
+    "elevation_avg_m"
+   ]
+  },
+  {
+   "id": "cities",
+   "title": "Cities and towns",
+   "source": "GeoNames",
+   "licence": "CC BY 4.0",
+   "note": "Populations come from different years and can be old. Use the census table for official counts.",
+   "rows": 575,
+   "cols": [
+    {
+     "name": "name",
+     "num": false
+    },
+    {
+     "name": "province",
+     "num": false
+    },
+    {
+     "name": "latitude",
+     "num": true
+    },
+    {
+     "name": "longitude",
+     "num": true
+    },
+    {
+     "name": "population",
+     "num": true
+    },
+    {
+     "name": "elevation_m",
+     "num": true
+    }
+   ],
+   "label": [
+    "name"
+   ],
+   "target": "population",
+   "inputs": [
+    "latitude",
+    "longitude",
+    "elevation_m"
+   ]
+  },
+  {
+   "id": "population_projections",
+   "title": "National population 1950 to 2100",
+   "source": "United Nations, World Population Prospects 2024, medium variant",
+   "licence": "CC BY 3.0 IGO",
+   "note": "Years after 2023 are projections.",
+   "rows": 151,
+   "cols": [
+    {
+     "name": "year",
+     "num": true
+    },
+    {
+     "name": "is_projection",
+     "num": false
+    },
+    {
+     "name": "population_jul1_thousands",
+     "num": true
+    },
+    {
+     "name": "population_growth_rate_pct",
+     "num": true
+    },
+    {
+     "name": "population_density_per_km2",
+     "num": true
+    },
+    {
+     "name": "median_age_years",
+     "num": true
+    },
+    {
+     "name": "tfr_births_per_woman",
+     "num": true
+    },
+    {
+     "name": "life_expectancy_birth_years",
+     "num": true
+    },
+    {
+     "name": "crude_birth_rate_per_1000",
+     "num": true
+    },
+    {
+     "name": "crude_death_rate_per_1000",
+     "num": true
+    },
+    {
+     "name": "net_migration_thousands",
+     "num": true
+    }
+   ],
+   "label": [
+    "year"
+   ],
+   "target": "population_growth_rate_pct",
+   "inputs": [
+    "tfr_births_per_woman",
+    "life_expectancy_birth_years",
+    "median_age_years"
+   ]
+  },
+  {
+   "id": "crops",
+   "title": "Crop area, production and yield",
+   "source": "FAO, FAOSTAT Crops and livestock products",
+   "licence": "CC BY 4.0 with FAO database terms",
+   "note": "National figures by year. FAO does not endorse this product.",
+   "rows": 4202,
+   "cols": [
+    {
+     "name": "crop",
+     "num": false
+    },
+    {
+     "name": "crop_group",
+     "num": false
+    },
+    {
+     "name": "year",
+     "num": true
+    },
+    {
+     "name": "area_harvested_ha",
+     "num": true
+    },
+    {
+     "name": "production_tonnes",
+     "num": true
+    },
+    {
+     "name": "yield_kg_per_ha",
+     "num": true
+    }
+   ],
+   "label": [
+    "crop",
+    "year"
+   ],
+   "target": "yield_kg_per_ha",
+   "inputs": [
+    "year",
+    "area_harvested_ha"
+   ]
+  },
+  {
+   "id": "floods_2022",
+   "title": "Floods of 2022 by district",
+   "source": "UNOSAT, through the Humanitarian Data Exchange",
+   "licence": "CC BY-SA 4.0. Copies of this table must keep the same licence",
+   "note": "Preliminary satellite mapping, not checked in the field. Exposed people are not the same as people harmed.",
+   "rows": 160,
+   "cols": [
+    {
+     "name": "province",
+     "num": false
+    },
+    {
+     "name": "district",
+     "num": false
+    },
+    {
+     "name": "area_km2",
+     "num": true
+    },
+    {
+     "name": "population_worldpop_2020",
+     "num": true
+    },
+    {
+     "name": "flood_extent_aug01_31_km2",
+     "num": true
+    },
+    {
+     "name": "pop_exposed_aug01_31",
+     "num": true
+    },
+    {
+     "name": "pop_exposed_share_aug01_31",
+     "num": true
+    },
+    {
+     "name": "flood_extent_sep01_07_km2",
+     "num": true
+    },
+    {
+     "name": "flood_extent_sep08_14_km2",
+     "num": true
+    }
+   ],
+   "label": [
+    "district"
+   ],
+   "target": "pop_exposed_share_aug01_31",
+   "inputs": [
+    "area_km2",
+    "population_worldpop_2020"
+   ]
+  },
+  {
+   "id": "river_flow",
+   "title": "Yearly river peaks and averages",
+   "source": "Copernicus Emergency Management Service, GloFAS v4, through Open-Meteo",
+   "licence": "CEMS-FLOODS licence and CC BY 4.0",
+   "note": "Modelled river flow, not gauge readings. Contains modified Copernicus Emergency Management Service information. Do not use it for design floods without gauge data.",
+   "rows": 348,
+   "cols": [
+    {
+     "name": "site",
+     "num": false
+    },
+    {
+     "name": "river",
+     "num": false
+    },
+    {
+     "name": "province",
+     "num": false
+    },
+    {
+     "name": "year",
+     "num": true
+    },
+    {
+     "name": "days",
+     "num": true
+    },
+    {
+     "name": "peak_m3s",
+     "num": true
+    },
+    {
+     "name": "average_m3s",
+     "num": true
+    },
+    {
+     "name": "lowest_m3s",
+     "num": true
+    }
+   ],
+   "label": [
+    "site",
+    "year"
+   ],
+   "target": "peak_m3s",
+   "inputs": [
+    "average_m3s",
+    "lowest_m3s"
+   ]
+  },
+  {
+   "id": "climate_normals",
+   "title": "Monthly climate of 16 cities",
+   "source": "ERA5 by the Copernicus Climate Change Service, through Open-Meteo",
+   "licence": "CC BY 4.0",
+   "note": "Averages of ten years of a weather model with cells of about 25 km, not station records.",
+   "rows": 192,
+   "cols": [
+    {
+     "name": "city",
+     "num": false
+    },
+    {
+     "name": "province",
+     "num": false
+    },
+    {
+     "name": "month",
+     "num": true
+    },
+    {
+     "name": "temp_max_c",
+     "num": true
+    },
+    {
+     "name": "temp_min_c",
+     "num": true
+    },
+    {
+     "name": "rain_mm_month",
+     "num": true
+    },
+    {
+     "name": "humidity_pct",
+     "num": true
+    },
+    {
+     "name": "wind_max_kmh",
+     "num": true
+    },
+    {
+     "name": "sun_mj_m2_day",
+     "num": true
+    },
+    {
+     "name": "et0_mm_day",
+     "num": true
+    },
+    {
+     "name": "elevation_m",
+     "num": true
+    }
+   ],
+   "label": [
+    "city",
+    "month"
+   ],
+   "target": "et0_mm_day",
+   "inputs": [
+    "temp_max_c",
+    "humidity_pct",
+    "wind_max_kmh",
+    "sun_mj_m2_day"
+   ]
+  },
+  {
+   "id": "air_quality",
+   "title": "Monthly air quality by city",
+   "source": "CAMS by the Copernicus Atmosphere Monitoring Service, through Open-Meteo",
+   "licence": "CC BY 4.0",
+   "note": "Modelled air quality, not monitor readings. Smog peaks in cities are often higher.",
+   "rows": 410,
+   "cols": [
+    {
+     "name": "city",
+     "num": false
+    },
+    {
+     "name": "province",
+     "num": false
+    },
+    {
+     "name": "year",
+     "num": true
+    },
+    {
+     "name": "month",
+     "num": true
+    },
+    {
+     "name": "days",
+     "num": true
+    },
+    {
+     "name": "pm2_5_ugm3",
+     "num": true
+    },
+    {
+     "name": "pm10_ugm3",
+     "num": true
+    },
+    {
+     "name": "no2_ugm3",
+     "num": true
+    },
+    {
+     "name": "temp_min_c",
+     "num": true
+    },
+    {
+     "name": "rain_mm",
+     "num": true
+    },
+    {
+     "name": "wind_max_kmh",
+     "num": true
+    },
+    {
+     "name": "mixing_height_m",
+     "num": true
+    }
+   ],
+   "label": [
+    "city",
+    "year",
+    "month"
+   ],
+   "target": "pm2_5_ugm3",
+   "inputs": [
+    "temp_min_c",
+    "rain_mm",
+    "wind_max_kmh",
+    "mixing_height_m"
+   ]
+  },
+  {
+   "id": "earthquakes",
+   "title": "Earthquakes of 5.0 and above since 1973",
+   "source": "U.S. Geological Survey, ANSS ComCat",
+   "licence": "Public domain",
+   "note": "Includes quakes in neighbouring countries close to Pakistan. The distance is to the nearest large city. It is not a seismic zoning map.",
+   "rows": 913,
+   "cols": [
+    {
+     "name": "time",
+     "num": false
+    },
+    {
+     "name": "year",
+     "num": true
+    },
+    {
+     "name": "latitude",
+     "num": true
+    },
+    {
+     "name": "longitude",
+     "num": true
+    },
+    {
+     "name": "depth_km",
+     "num": true
+    },
+    {
+     "name": "mag",
+     "num": true
+    },
+    {
+     "name": "place",
+     "num": false
+    },
+    {
+     "name": "in_pakistan",
+     "num": false
+    },
+    {
+     "name": "nearest_city",
+     "num": false
+    },
+    {
+     "name": "distance_km",
+     "num": true
+    }
+   ],
+   "label": [
+    "time",
+    "place"
+   ],
+   "target": "mag",
+   "inputs": [
+    "depth_km",
+    "latitude",
+    "longitude"
+   ]
+  },
+  {
+   "id": "poverty",
+   "title": "Poverty by region",
+   "source": "World Bank, Subnational Poverty and Inequality Database",
+   "licence": "CC BY 4.0",
+   "note": "International poverty lines, not the national line. From household surveys.",
+   "rows": 280,
+   "cols": [
+    {
+     "name": "region",
+     "num": false
+    },
+    {
+     "name": "survey",
+     "num": false
+    },
+    {
+     "name": "reference_year",
+     "num": true
+    },
+    {
+     "name": "group_type",
+     "num": false
+    },
+    {
+     "name": "group",
+     "num": false
+    },
+    {
+     "name": "mean_consumption_usd_ppp2021_day",
+     "num": true
+    },
+    {
+     "name": "poverty_headcount_300usd_share",
+     "num": true
+    },
+    {
+     "name": "poverty_headcount_420usd_share",
+     "num": true
+    },
+    {
+     "name": "poverty_headcount_830usd_share",
+     "num": true
+    },
+    {
+     "name": "gini_index",
+     "num": true
+    }
+   ],
+   "label": [
+    "region",
+    "reference_year",
+    "group"
+   ],
+   "target": "poverty_headcount_420usd_share",
+   "inputs": [
+    "reference_year",
+    "gini_index"
+   ]
+  },
+  {
+   "id": "disasters",
+   "title": "People displaced by disasters",
+   "source": "Internal Displacement Monitoring Centre, GIDD",
+   "licence": "CC BY 3.0 IGO",
+   "note": "Movements reported per event, 2008 onwards. One person can be counted more than once.",
+   "rows": 240,
+   "cols": [
+    {
+     "name": "year",
+     "num": true
+    },
+    {
+     "name": "start_date",
+     "num": false
+    },
+    {
+     "name": "event_name",
+     "num": false
+    },
+    {
+     "name": "hazard_type",
+     "num": false
+    },
+    {
+     "name": "duration_days",
+     "num": true
+    },
+    {
+     "name": "new_displacements",
+     "num": true
+    }
+   ],
+   "label": [
+    "event_name"
+   ],
+   "target": "new_displacements",
+   "inputs": [
+    "duration_days",
+    "year"
+   ]
+  }
+ ]
+}

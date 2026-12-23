@@ -68,7 +68,7 @@ export default function SettingsPage() {
   };
   return (
     <>
-      <PageHeader back={{ to: '/app', label: 'Overview' }} crumb="Preferences" title="Settings" text="Units, language and what this device keeps." />
+      <PageHeader back={{ to: '/app', label: 'Dashboard' }} crumb="Preferences" title="Settings" text="Units, language and what this device keeps." />
       <main className={`${WRAP} pt-8 lg:pt-12`}>
         <div className="grid items-start gap-5 lg:grid-cols-2">
           <section className={CARD}><h2 className="head-3 mb-4">Units and language</h2>

@@ -64,7 +64,7 @@ export default function Library() {
   );
   return (
     <>
-      <PageHeader back={{ to: '/app', label: 'Overview' }} crumb="Library" title="Rules library" text="Every rule and standard the tools use, with its clause and page." actions={<Pill kind="dark" icon={FileSpreadsheet} onClick={exportXlsx} className="no-print">Export {rows.length} to Excel</Pill>} />
+      <PageHeader back={{ to: '/app', label: 'Dashboard' }} crumb="Library" title="Rules library" text="Every rule and standard the tools use, with its clause and page." actions={<Pill kind="dark" icon={FileSpreadsheet} onClick={exportXlsx} className="no-print">Export {rows.length} to Excel</Pill>} />
       <main className={`${WRAP} grid items-start gap-8 pt-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:pt-12`}>
         <aside className="no-print lg:sticky lg:top-6"><p className="eyebrow mb-3 px-3.5 text-slate-500 max-lg:hidden">Topics</p>
           <ul className="max-lg:hidden">{item('', 'All rules', ALL_ENTRIES.length)}{GROUPS.map((g) => item(g.id, g.title, COUNT[g.id]))}</ul>

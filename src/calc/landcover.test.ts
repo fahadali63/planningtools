@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { fromArrayBuffer } from 'geotiff';
-// @ts-ignore no type notes in this package
 import shp from 'shpjs';
 import { agreement, changeTable, classAreas, features, FEATURES, LULC, mgrsTile, pickSamples, predict, rowHectares, smooth, terrain, trainForest, BANDS, type Bands, type Grid } from './landcover';
 import { writeGeoTiff, writeShapefile } from './geoWrite';

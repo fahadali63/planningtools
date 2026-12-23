@@ -12,3 +12,17 @@
 ## How good is the automatic land cover map?
 
 The tool learns from the ESA 2021 map and reports how well it agrees with that map on cells it did not learn from. In a Lahore test of 9.5 by 8.9 km with a February 2021 image, agreement was 84.5% (kappa 0.77). Mixed suburban areas score lower: 74.6% (kappa 0.61) for an 8 km square at 31.45 N, 74.25 E in 2026. This is agreement with another map, not accuracy on the ground.
+
+## FPro GIS, Data Lab and FPro CAD
+
+| Data or code | Used by | Source | Terms |
+|---|---|---|---|
+| Plant health, ground temperature, soil water and rain layers | FPro GIS | NASA GIBS (MODIS, VIIRS, SMAP, MERRA-2) | Free. Credit NASA EOSDIS |
+| Daily weather | FPro GIS, Crop and Drought | NASA POWER | Free. Credit NASA POWER |
+| Provinces, divisions, districts, tehsils | FPro GIS | geoBoundaries, stored in `public/boundaries` | See `scripts/build-boundaries.mjs`. Credit geoBoundaries |
+| Pakistan tables | Data Lab | [pakData](https://github.com/junaidaslam2006/pakData), stored in `public/pakdata` | Credit the author. Check the terms of each table before publishing it |
+| Topographic background | FPro GIS | OpenTopoMap | CC BY-SA. Credit OpenTopoMap |
+| Plan engine | FPro CAD | The FYP project (private) | Not stored in this repository |
+| Python in the browser | FPro CAD | [Pyodide](https://pyodide.org) | MPL 2.0 |
+
+Ideas came from [MapPosterCreator](https://github.com/k4m454k/MapPosterCreator), [mapCreator](https://github.com/sjev/mapCreator) and [giscraft](https://github.com/sandraschi/giscraft).

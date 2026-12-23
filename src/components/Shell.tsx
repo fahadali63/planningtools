@@ -10,7 +10,7 @@ import { useTheme } from '../lib/theme';
 import { Logo } from './brand';
 import { Keycap, MOD, Pill } from './ui';
 
-export const NAV = [{ to: '/app', label: 'Overview' }, { to: '/tools', label: 'All tools' }, { to: '/library', label: 'Rules library' }, { to: '/about', label: 'About' }];
+export const NAV = [{ to: '/app', label: 'Dashboard' }, { to: '/tools', label: 'All tools' }, { to: '/library', label: 'Rules library' }, { to: '/about', label: 'About' }];
 
 function Menu({ onClose, links }: { onClose: () => void; links: { to: string; label: string }[] }) {
   const { dark, setMode } = useTheme();

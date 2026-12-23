@@ -3,6 +3,7 @@
 import { fromCustomClient, fromUrl, BaseClient, BaseResponse, type GeoTIFF } from 'geotiff';
 import { contours as d3contours } from 'd3-contour';
 import { toUTM, utmZone, type Feature, type LngLat } from '../calc/geo';
+import type { Day } from '../calc/drought';
 import { BANDS, fromEsa, mgrsTile, type Bands, type Grid } from '../calc/landcover';
 
 export type Say = (text: string) => void;
@@ -184,13 +185,33 @@ export function readOsm(els: El[], layer: string): Feature[] {
 export async function osm(layer: OsmLayer, [w, s, e, n]: Box, say: Say): Promise<Feature[]> {
   const q = `[out:json][timeout:60][maxsize:134217728];(${layer.q.map((x) => `${x}(${s},${w},${n},${e});`).join('')});out tags geom;`;
   let last = '';
-  for (const host of ['https://overpass-api.de', 'https://overpass.kumi.systems']) {
+  for (const host of ['https://overpass-api.de', 'https://overpass.private.coffee']) {
     say(`Asking OpenStreetMap for ${layer.name.toLowerCase()}`);
     try {
       const r = await fetch(`${host}/api/interpreter`, { method: 'POST', body: new URLSearchParams({ data: q }) }); if (!r.ok) { last = r.status === 429 || r.status === 504 ? 'The OpenStreetMap server is busy. Wait a minute and try again, or pick a smaller area.' : `The OpenStreetMap server answered ${r.status}.`; continue; }
       const j = await r.json(); if (j.remark && !j.elements.length) { last = 'This area is too large for one request. Pick a smaller area.'; continue; }
       return readOsm(j.elements, layer.id);
-    } catch { last = 'Could not reach OpenStreetMap. Check your internet connection.'; }
+    } catch { last ||= 'Could not reach OpenStreetMap. Check your internet connection.'; }
   }
   throw new Error(last);
+}
+
+export interface Place { name: string; at: LngLat; box: Box }
+/** Finds a place by name with OpenStreetMap's Nominatim. Call it once per button press, never while typing (their rule). */
+export async function findPlace(text: string): Promise<Place[]> {
+  const m = /^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(text);
+  if (m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180) return [{ name: `${m[1]}, ${m[2]}`, at: [+m[2], +m[1]], box: [+m[2] - 0.01, +m[1] - 0.01, +m[2] + 0.01, +m[1] + 0.01] }];
+  const r = await net(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=en&q=${encodeURIComponent(text)}`); if (!r.ok) throw new Error('The place search is busy. Wait a moment and try again.');
+  return ((await r.json()) as { display_name: string; lat: string; lon: string; boundingbox: string[] }[]).map((p) => { const [s, n, w, e] = p.boundingbox.map(Number); return { name: p.display_name, at: [+p.lon, +p.lat], box: [w, s, e, n] }; });
+}
+
+/** Daily weather for one point since 1985 from NASA POWER, with the ground height it uses. The last few days are not there yet. */
+export async function weather(lat: number, lon: number, say: Say): Promise<{ days: Day[]; elev: number }> {
+  say('Reading daily weather since 1985 from NASA');
+  const r = await net(`https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,T2M_MAX,T2M_MIN,RH2M,WS2M,ALLSKY_SFC_SW_DWN,GWETROOT&community=AG&longitude=${lon.toFixed(4)}&latitude=${lat.toFixed(4)}&start=19850101&end=${new Date().toISOString().slice(0, 10).replace(/-/g, '')}&format=JSON`);
+  if (!r.ok) throw new Error('The NASA weather service did not answer. Try again in a minute.');
+  const j = await r.json(), p = j.properties.parameter as Record<string, Record<string, number>>, v = (k: string, d: string) => (p[k][d] === undefined || p[k][d] <= -998 ? NaN : p[k][d]);
+  const days = Object.keys(p.PRECTOTCORR).sort().map((d): Day => ({ date: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, rain: v('PRECTOTCORR', d), tmax: v('T2M_MAX', d), tmin: v('T2M_MIN', d), rh: v('RH2M', d), wind: v('WS2M', d), sun: v('ALLSKY_SFC_SW_DWN', d), root: v('GWETROOT', d) }));
+  while (days.length && ![days[days.length - 1].rain, days[days.length - 1].tmax, days[days.length - 1].root].every(Number.isFinite)) days.pop();
+  if (days.length < 9000) throw new Error('NASA has no long weather record for this point.'); return { days, elev: j.geometry.coordinates[2] ?? 0 };
 }

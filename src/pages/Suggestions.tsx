@@ -36,7 +36,7 @@ export default function Suggestions() {
   const isNew = f.type === TYPES[0];
   return (
     <>
-      <PageHeader back={{ to: '/app', label: 'Overview' }} crumb="Your ideas" title="Suggest a tool" text="Tell us what you keep working out by hand." />
+      <PageHeader back={{ to: '/app', label: 'Dashboard' }} crumb="Your ideas" title="Suggest a tool" text="Tell us what you keep working out by hand." />
       <main className={`${WRAP} grid items-start gap-8 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)] lg:gap-12 lg:pt-12`}>
         <div className="space-y-7">
           <div><p className="mb-2.5 text-sm font-semibold">What kind of suggestion is it?</p><div className="flex flex-wrap gap-2">{TYPES.map((t) => <Chip key={t} active={f.type === t} onClick={() => setF({ ...f, type: t })}>{t}</Chip>)}</div></div>

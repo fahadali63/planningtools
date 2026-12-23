@@ -642,6 +642,42 @@
           "unit": "PV²"
         }
       ]
+    },
+    {
+      "id": "gis",
+      "title": "FPro GIS layers",
+      "items": [
+        {
+          "id": "gis_kc",
+          "label": "Crop coefficient for irrigation need (reference grass = 1)",
+          "value": 1,
+          "unit": "x ET0"
+        },
+        {
+          "id": "gis_rain_use",
+          "label": "Share of rain that crops can use",
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "id": "gis_pest_low",
+          "label": "Pest weather: lowest daily average temperature",
+          "value": 20,
+          "unit": "°C"
+        },
+        {
+          "id": "gis_pest_high",
+          "label": "Pest weather: highest daily average temperature",
+          "value": 33,
+          "unit": "°C"
+        },
+        {
+          "id": "gis_pest_rh",
+          "label": "Pest weather: lowest relative humidity",
+          "value": 60,
+          "unit": "%"
+        }
+      ]
     }
   ]
 }

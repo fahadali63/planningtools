@@ -15,7 +15,7 @@ export default function About() {
   useEffect(() => { document.title = 'About · FPro Tools'; }, []);
   return (
     <>
-      <PageHeader back={{ to: '/app', label: 'Overview' }} crumb="About" title="About FPro Tools" text="Planning checks for Pakistan, worked out on your own device." />
+      <PageHeader back={{ to: '/app', label: 'Dashboard' }} crumb="About" title="About FPro Tools" text="Planning checks for Pakistan, worked out on your own device." />
       <main className={`${WRAP} space-y-5 pt-8 lg:pt-12`}>
         <ul className="grid gap-5 md:grid-cols-3">{FACTS.map((f) => <li key={f.title} className="rounded-[28px] bg-slate-100 p-7"><p className="text-[48px] font-extrabold leading-[52px] tracking-[-0.03em] text-coral">{f.big}</p><h2 className="head-3 mt-3">{f.title}</h2><p className="mt-1.5 text-sm leading-6 text-slate-600">{f.text}</p></li>)}</ul>
         <section className="panel rounded-[28px] p-7 text-[#fff]"><h2 className="head-3">An advisory tool</h2><p className="mt-2 text-[15px] leading-6 text-white/70 sm:text-[17px]">Every result is a planning-level estimate. Confirm it with the relevant authority before you submit or build.</p></section>

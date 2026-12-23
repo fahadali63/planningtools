@@ -17,6 +17,7 @@ import { plotCheck } from './lib/plotCheck';
 import { fmt } from './lib/format';
 
 const Site = lazy(() => import('./site/Site'));
+const Gis = lazy(() => import('./gis/Gis'));
 const toolModules = import.meta.glob<{ default: ComponentType }>('./tools/*/index.tsx');
 
 // Created once per tool: a new lazy() on every Suspense retry would never resolve.
@@ -84,6 +85,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Site />} />
           <Route path="/app" element={<Home />} />
+          <Route path="/gis" element={<Gis />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/:id" element={<ToolRoute />} />
           <Route path="/library" element={<Library />} />

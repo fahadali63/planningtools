@@ -1,0 +1,56 @@
+# Builds the FPro desktop app. Start it by hand (Actions, Desktop app, Run workflow) or push a tag such as desktop-v2.0.0.
+# The installers appear under "Artifacts" on the page of the finished run.
+name: Desktop app
+on:
+  workflow_dispatch:
+    inputs:
+      giscraft:
+        description: Put giscraft inside the Windows app
+        type: boolean
+        default: true
+      mac:
+        description: Also build for Mac (uses many more Actions minutes)
+        type: boolean
+        default: false
+  push:
+    tags: ['desktop-v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.mac && '["windows-latest","ubuntu-latest","macos-latest"]' || '["windows-latest","ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      # giscraft by Sandra Schipal, MIT or Apache-2.0. Fixed to the version that was read before adding it.
+      - name: Build giscraft
+        if: runner.os == 'Windows' && (github.event_name == 'push' || inputs.giscraft)
+        continue-on-error: true # the app still works without it and offers to find an installed copy
+        shell: bash
+        run: |
+          git clone https://github.com/sandraschi/giscraft "$RUNNER_TEMP/giscraft"
+          cd "$RUNNER_TEMP/giscraft"
+          git checkout 15777d7
+          cargo build --release --locked -p giscraft
+          cp target/release/giscraft.exe LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md "$GITHUB_WORKSPACE/desktop/programs/"
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run build
+        working-directory: desktop
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FPro-Tools-${{ runner.os }}
+          path: |
+            desktop/release/*.exe
+            desktop/release/*.AppImage
+            desktop/release/*.dmg
+          if-no-files-found: error

@@ -139,3 +139,24 @@ Standard formula: law of cosines. Corners B and D are placed from their distance
 | Kappa | Cohen 1960 | `(po - pe) / (1 - pe)` | observed and chance agreement |
 | Slope | Horn 1981 | `atan(sqrt((dz/dx)^2 + (dz/dy)^2))` | 3 x 3 window of heights |
 
+
+## FPro GIS and Crop and Drought
+
+| Item | Method | Formula or rule |
+|---|---|---|
+| Vegetation condition | VCI, Kogan 1995 | `100 (NDVI - min) / (max - min)` for the same month over the record |
+| Temperature condition | TCI, Kogan 1995 | `100 (max - LST) / (max - min)` for the same month over the record |
+| Vegetation health | VHI, Kogan 1995 | `0.5 VCI + 0.5 TCI` |
+| Rain compared with normal | SPI, McKee 1993 | Gamma distribution fitted to the record, then turned into a normal score |
+| Water use of a crop | FAO-56 Penman-Monteith | `ETc = Kc ET0` |
+| Field and raster calculator | Arithmetic you enter | `+ - * / ^` and simple functions, read by a small parser |
+| Fill between points | Inverse distance weighting, Shepard 1968 | `z = Σ(z_i / d_i^p) / Σ(1 / d_i^p)` |
+| Density | Kernel density, Silverman 1986 | Quartic kernel within the radius |
+| Slope, direction, hill shade | Horn 1981 | 3 x 3 window of heights |
+| Streams, drained area, catchment | D8, O'Callaghan and Mark 1984 | Each cell drains to its steepest lower neighbour |
+| What can be seen | Line of sight | A cell is seen if no cell on the way rises above the line |
+| Route and reach | Dijkstra 1959 | Shortest length along the lines |
+
+## FPro CAD
+
+The plan comes from the layout generator of the FYP project. Area is the shoelace formula in feet. 1 kanal is 20 marla of 225 sq ft. Scheme limits come from the library (see `docs/how-it-works.md`).

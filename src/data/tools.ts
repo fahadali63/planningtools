@@ -1,5 +1,5 @@
 ﻿import type { LucideIcon } from 'lucide-react';
-import { Satellite, DatabaseZap,
+import { Satellite, ChartScatter, DatabaseZap, Wheat, Layers3, ImageDown, Brush,
   Search, Calculator, Target, Ruler, Shapes, Building2, PieChart, LayoutGrid, TrendingUp, Home, Users, Wallet,
   School, Droplets, CloudRain, Umbrella, Waves, Container, TrafficCone, Gauge, ClipboardList, Footprints, Route,
   ParkingCircle, Car, Package, Banknote, Mountain, ArrowLeftRight, LineChart, CalendarClock, GanttChartSquare, Compass,
@@ -178,6 +178,11 @@ export const TOOLS: ToolDef[] = [
   { id: 'housing-map', n: 106, name: 'Housing Map', short: 'Lahore societies on a map: price, plot size, nearby', stage: 'population', icon: MapPinHouse, href: '/housing-map/', online: true, keywords: 'housing map lahore society scheme buy rent plot house flat portion budget price school hospital nearby metro find home ghar' },
   { id: 'lulc-generator', n: 107, name: 'LULC Generator', short: 'Automatic land use and land cover map from satellite images', stage: 'gis', icon: Satellite, online: true, keywords: 'lulc land use land cover classification satellite sentinel automatic map change detection ndvi built up urban growth worldcover random forest zameen istemal' },
   { id: 'data-extractor', n: 108, name: 'Map Data Extractor', short: 'Roads, buildings, land use, contours and images for any area', stage: 'gis', icon: DatabaseZap, online: true, keywords: 'data extractor download osm openstreetmap roads buildings contours dem elevation slope hillshade ndvi satellite shapefile geojson kml geotiff base map study area' },
+  { id: 'crop-drought', n: 109, name: 'Crop, Drought & Weather Watch', short: 'Rain, drought index, soil moisture, water need and crop health', stage: 'climate', icon: Wheat, online: true, keywords: 'crop health drought spi vci ndvi irrigation water deficit evapotranspiration et0 soil moisture rainfall weather agriculture fasal khushk sali barish pani monitoring satellite analytics' },
+  { id: 'fpro-gis', n: 110, name: 'FPro GIS', short: 'Full map workspace: satellite layers, boundaries and layer tools', stage: 'gis', icon: Layers3, href: '/gis', online: true, keywords: 'division district tehsil boundary ndvi evi vhi vci spi soil moisture irrigation drought pest yield satellite analyse gis qgis workbench layers buffer clip dissolve grid hexagon nearest count points attribute table wkt find places pharmacy school osm search location import export' },
+  { id: 'map-image', n: 111, name: 'Map Image Creator', short: 'One large map picture of any area, ready for QGIS', stage: 'gis', icon: ImageDown, online: true, keywords: 'map image download picture base map georeferenced world file png tiles stitch print street map' },
+  { id: 'data-lab', n: 113, name: 'Pakistan Data Lab', short: 'Census, cities, crops, floods and climate, with pattern learning', stage: 'research', icon: ChartScatter, keywords: 'pakistan data census 2023 district statistics dataset machine learning regression random forest prediction pakdata mardam shumari abadi crops floods air quality poverty earthquakes' },
+  { id: 'map-poster', n: 112, name: 'Map Poster Creator', short: 'Road, water and park posters of any city', stage: 'gis', icon: Brush, online: true, keywords: 'map poster city art print roads water parks colour scheme svg png presentation cover' },
 ];
 
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);

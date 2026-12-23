@@ -7,6 +7,6 @@
   "functions": { "api/mcp.js": { "includeFiles": "public/housing-map/data/**" } },
   "rewrites": [
     { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/((?!api/|assets/|housing-map/|map-maker/|brand/|models/|ort/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|housing-map/|map-maker/|boundaries/|pakdata/|brand/|models/|ort/).*)", "destination": "/index.html" }
   ]
 }
