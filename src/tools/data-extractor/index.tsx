@@ -6,7 +6,7 @@ import { dataSource, formulaSource } from '../../components/SourceBadge';
 import { NumberField, SelectField } from '../../components/InputField';
 import { Pill } from '../../components/ui';
 import { LandMap, START, type Area } from '../../components/LandMap';
-import { boxKm, contourLines, heights, makeGrid, osm, OSM_LAYERS, sentinel, worldCover, type Scene } from '../../lib/landData';
+import { BACKUP, fromBackup, boxKm, contourLines, heights, makeGrid, osm, OSM_LAYERS, sentinel, worldCover, type Scene } from '../../lib/landData';
 import { classPicture, classRows, maskOf, picture, save, toMapMaker } from '../../lib/landOutput';
 import { LULC, nd, terrain, type Grid } from '../../calc/landcover';
 import { writeGeoTiff, writeShapefile } from '../../calc/geoWrite';
@@ -77,6 +77,7 @@ export default function DataExtractor() {
       </>}
       result={<>
         {bad.length > 0 && <div role="alert" className="mb-5 rounded-[20px] bg-bad-soft p-4 text-sm text-bad">{bad.map((b) => <p key={b}>{b}</p>)}</div>}
+        {got.some((x) => 'feats' in x && fromBackup(x.feats)) && <p className="mb-5 rounded-[20px] bg-slate-100 p-4 text-sm text-slate-600">{BACKUP}</p>}
         {got.length > 0 && <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="head-3">Your layers</h2><Pill icon={Layers} disabled={!!busy} onClick={() => toMapMaker(got.flatMap((x) => ('tif' in x ? [{ name: file(x), data: x.tif }] : [])), [...got.flatMap((x) => ('feats' in x ? [{ name: file(x), feats: x.feats }] : [])), ...(area.shape ? [{ name: 'Study_area', feats: area.shape }] : [])], { title: area.name ?? 'Study area', classes: got.flatMap((x) => ('classes' in x && x.classes ? [{ file: file(x), rows: classRows() }] : [])) })}>Make a print map</Pill></div>
           <ul className="mt-4">{got.map((x) => <li key={x.id} className="flex flex-wrap items-center gap-2 border-t border-slate-200 py-3 first:border-0">

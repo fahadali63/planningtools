@@ -182,22 +182,32 @@ export function readOsm(els: El[], layer: string): Feature[] {
     const holes = joinRings(ways((r) => r === 'inner')); return joinRings(ways((r) => r !== 'inner')).map((o) => make('Polygon', [o, ...holes.filter((h) => inside(h[0], o))]));
   });
 }
-const REFUSED = 'The OpenStreetMap server refused this app, and its backup is not working. Wait an hour, reload FPro and try again.';
-/** Servers that refused this app. They are not asked again until the page is reloaded, because repeated tries can lead to a ban. */
-const refused = new Set<string>();
+/** Servers that did not answer, and until when they are left alone. A server that refuses FPro is not asked again until the page is reloaded, because repeated tries can lead to a ban. */
+const resting = new Map<string, number>();
+const HOSTS = [{ url: 'https://overpass-api.de', tries: 1 }, { url: 'https://overpass.private.coffee', tries: 3 }]; // the second has several machines, and some of them can be broken
+/** Shown when the backup source was used. */
+export const BACKUP = 'The OpenStreetMap servers did not answer, so this came from OpenFreeMap: the same map, updated less often and with fewer details. Small streets are marked "unclassified", and long roads come in pieces.';
+export const fromBackup = (f: Feature[]) => f.some((x) => x.props.source === 'OpenFreeMap');
+/** Features from OpenStreetMap: the query servers first, then the same map from OpenFreeMap. */
 export async function osm(layer: OsmLayer, [w, s, e, n]: Box, say: Say): Promise<Feature[]> {
-  const q = `[out:json][timeout:60][maxsize:134217728];(${layer.q.map((x) => `${x}(${s},${w},${n},${e});`).join('')});out tags geom;`;
-  let last = '';
-  for (const host of ['https://overpass-api.de', 'https://overpass.private.coffee']) {
-    if (refused.has(host)) { last ||= REFUSED; continue; }
+  const q = `[out:json][timeout:60][maxsize:134217728];(${layer.q.map((x) => `${x}(${s},${w},${n},${e});`).join('')});out tags geom;`; let large = false;
+  for (const { url, tries } of HOSTS) {
+    if ((resting.get(url) ?? 0) > Date.now()) continue;
     say(`Asking OpenStreetMap for ${layer.name.toLowerCase()}`);
-    try {
-      const r = await fetch(`${host}/api/interpreter`, { method: 'POST', body: new URLSearchParams({ data: q }) }); if (r.status === 406 || r.status === 403) { refused.add(host); last = REFUSED; continue; } if (!r.ok) { last = r.status === 429 || r.status === 504 ? 'The OpenStreetMap server is busy. Wait a minute and try again, or pick a smaller area.' : `The OpenStreetMap server answered ${r.status}.`; continue; }
-      const j = await r.json(); if (j.remark && !j.elements.length) { last = 'This area is too large for one request. Pick a smaller area.'; continue; }
-      return readOsm(j.elements, layer.id);
-    } catch { last ||= 'Could not reach OpenStreetMap. Check your internet connection.'; }
+    for (let i = 1; i <= tries; i++) {
+      try {
+        const stop = AbortSignal.timeout(75000), r = await fetch(`${url}/api/interpreter`, { method: 'POST', body: new URLSearchParams({ data: q }), signal: stop });
+        if (r.status === 406 || r.status === 403) { resting.set(url, Infinity); break; }
+        if (r.ok) { const j = await r.json(); if (!j.remark || j.elements.length) return readOsm(j.elements, layer.id); large = true; break; } // a broken machine sends a web page instead, which fails here
+        if (r.status === 429 || r.status === 504) i = tries;
+      } catch { /* try again below */ }
+      if (i < tries) await new Promise((ok) => setTimeout(ok, 600)); else resting.set(url, Date.now() + 300000);
+    }
   }
-  throw new Error(last);
+  try { return await (await import('./osmTiles')).osmTiles(layer.q, layer.id, [w, s, e, n], say); } catch (x) {
+    const m = (x as Error).message; if (/too large|no such data/.test(m)) throw x; if (large) throw new Error('This area is too large for one request. Pick a smaller area.');
+    throw new Error(navigator.onLine === false ? 'You are offline. Connect to the internet and try again.' : 'None of the three OpenStreetMap sources answered. Wait a few minutes and try again.');
+  }
 }
 
 export interface Place { name: string; at: LngLat; box: Box }

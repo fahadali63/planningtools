@@ -5,7 +5,7 @@
 | Sentinel-2 L2A satellite images, 10 to 20 m, 2017 onwards | LULC Generator, Map Data Extractor | Amazon open data (`sentinel-cogs`) | Free. Credit: "Contains modified Copernicus Sentinel data" |
 | ESA WorldCover 2021, 10 m | LULC Generator, Map Data Extractor | ESA, through `/api/land` | CC BY 4.0. Credit: "© ESA WorldCover project 2021, contains modified Copernicus Sentinel data" |
 | Terrain Tiles, about 30 m in Pakistan | Map Data Extractor | Amazon open data (`elevation-tiles-prod`), by Mapzen | Free with credit |
-| Roads, buildings, places | Map Data Extractor, Housing Map | OpenStreetMap (Overpass, OpenFreeMap) | ODbL. Credit: "© OpenStreetMap contributors" |
+| Roads, buildings, places | Map Data Extractor, Housing Map | OpenStreetMap (two Overpass servers, then OpenFreeMap tiles if they do not answer) | ODbL. Credit: "© OpenStreetMap contributors" |
 | Satellite and topographic basemaps | GeoTIFF Map Maker | Esri | Credit Esri and its suppliers |
 | Housing societies, rents and prices | Housing Map | gharmap by Abdullah Ibn Talha, which collected listings from Graana and Zameen | The code is MIT. The listings belong to those websites, so check their terms before public or commercial use |
 

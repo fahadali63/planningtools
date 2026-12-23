@@ -119,7 +119,7 @@ FPro GIS sends a layer with "Draw on it in FPro CAD", and "To FPro GIS" sends th
 
 Run `npm run dev` and open **Scheme Planner** on the dashboard. It is not part of the public website or the public installer.
 
-To make your own Windows app with CAD inside: `npm run setup:cad`, then `npm ci --prefix desktop` (once), then `npm run build:private`. The app is `desktop/release-private/FPro-Tools-With-CAD-Private-2.1.0.exe`. Anyone who has this file can take the CAD code out of it, so do not share it.
+To make your own Windows app with CAD inside: `npm run setup:cad`, then `npm ci --prefix desktop` (once), then `npm run build:private`. The app is `desktop/release-private/FPro-Tools-With-CAD-Private-2.1.1.exe`. Anyone who has this file can take the CAD code out of it, so do not share it.
 
 1. **Site:** open a boundary file, or draw it on the map. FPro GIS also has a button, "Plan a scheme here".
 2. **Design:** choose a street pattern, the entrance, the rule book, land use, plot sizes and roads. Then choose Draw the plan. You can also type a request, or let it try 8 designs.
