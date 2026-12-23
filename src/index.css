@@ -168,6 +168,10 @@ input[type='number']::-webkit-inner-spin-button { opacity: .4; }
   [data-theme='dark'] body { background: #101012; }
   [data-theme='dark'] .lead, [data-theme='dark'] .panel { background: #26262c; }
   [data-theme='dark'] .notch { --color-panel: #1f1f24; }
+  /* The logo and the round buttons sit beside the panel, on the page itself, which is dark now. */
+  [data-theme='dark'] .notch-logo { --color-navy-950: #f3f4f6; }
+  [data-theme='dark'] .notch-act { background: #2a2a30; }
+  [data-theme='dark'] .notch-act:hover { background: #3a3a42; }
 
   /* Drawings, charts and simulations are ink on paper. Flip lightness and keep the hue, so red stays red. */
   [data-theme='dark'] :is(svg[role='img'], main canvas, .ink-mark):not(.paper) { filter: invert(0.89) hue-rotate(180deg); }

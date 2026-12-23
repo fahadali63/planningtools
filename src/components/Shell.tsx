@@ -51,7 +51,7 @@ export function Notch({ children, className = '', nav = NAV, home = '/app', acti
   return (
     <header className={`notch ${className}`}>
       <div className="notch-tab" />
-      <Link to={home} aria-label="FPro Tools home" className="absolute left-1 top-1.5 min-[1180px]:left-5 min-[1180px]:top-5"><span className="min-[1180px]:hidden"><Logo size={34} /></span><span className="max-[1179px]:hidden"><Logo size={40} /></span></Link>
+      <Link to={home} aria-label="FPro Tools home" className="notch-logo absolute left-1 top-1.5 min-[1180px]:left-5 min-[1180px]:top-5"><span className="min-[1180px]:hidden"><Logo size={34} /></span><span className="max-[1179px]:hidden"><Logo size={40} /></span></Link>
       <div className="no-print absolute inset-x-[calc(var(--nl)+12px)] top-0 flex h-[var(--nh)] items-center justify-end gap-2" style={{ right: 'calc(var(--nr) + 12px)' }}>
         <nav aria-label="Main" className="on-dark mr-auto hidden items-center rounded-full p-1 min-[1180px]:ml-4 min-[1180px]:flex">
           {nav.map((n, i) => n.to.startsWith('#')
@@ -64,10 +64,10 @@ export function Notch({ children, className = '', nav = NAV, home = '/app', acti
       </div>
       <div className="no-print absolute right-0 top-0 flex h-[var(--nh)] items-center gap-2 min-[1180px]:right-3 min-[1180px]:h-[80px]">
         <div className="hidden items-center gap-2 min-[1180px]:flex">
-          <Link to={action.to} className="flex h-12 items-center rounded-full bg-[#0f0f11] px-[22px] text-sm font-semibold text-[#fff] transition-colors duration-150 hover:bg-[#2a2a30]">{action.label}</Link>
-          <Link to={action.to} aria-hidden tabIndex={-1} className="grid h-12 w-12 place-items-center rounded-full bg-[#0f0f11] text-[#fff] transition-colors duration-150 hover:bg-[#2a2a30]"><ArrowUpRight size={18} strokeWidth={2} /></Link>
+          <Link to={action.to} className="flex h-12 items-center notch-act rounded-full bg-[#0f0f11] px-[22px] text-sm font-semibold text-[#fff] transition-colors duration-150 hover:bg-[#2a2a30]">{action.label}</Link>
+          <Link to={action.to} aria-hidden tabIndex={-1} className="grid h-12 w-12 notch-act place-items-center rounded-full bg-[#0f0f11] text-[#fff] transition-colors duration-150 hover:bg-[#2a2a30]"><ArrowUpRight size={18} strokeWidth={2} /></Link>
         </div>
-        <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="grid h-12 w-12 place-items-center rounded-full bg-[#0f0f11] text-[#fff] min-[1180px]:hidden"><LayoutGrid size={19} strokeWidth={1.75} /></button>
+        <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="grid h-12 w-12 notch-act place-items-center rounded-full bg-[#0f0f11] text-[#fff] min-[1180px]:hidden"><LayoutGrid size={19} strokeWidth={1.75} /></button>
       </div>
       <div className="notch-body">{children}</div>
       <AnimatePresence>{menu && <Menu links={nav} onClose={() => setMenu(false)} />}</AnimatePresence>
