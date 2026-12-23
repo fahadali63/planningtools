@@ -1,5 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite';
+import { rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 // @ts-ignore plain JavaScript
@@ -25,11 +27,18 @@ function functions(): Plugin {
   return { name: 'fpro-functions', configureServer: use, configurePreviewServer: use };
 }
 
+// The CAD engine is private. Vite copies everything in public/ into the build, so this takes the engine out again.
+// It works with `npm run dev` on the owner's computer, and is never part of a website or an installer.
+function keepCadPrivate(): Plugin {
+  let out = '';
+  return { name: 'fpro-cad-private', apply: 'build', configResolved(c) { out = resolve(c.root, c.build.outDir, 'cad'); }, closeBundle: { order: 'post', handler() { rmSync(out, { recursive: true, force: true }); } } };
+}
+
 export default defineConfig(({ mode }) => {
   // Optional settings from .env (see .env.example). No secrets are used.
   const env = loadEnv(mode, process.cwd(), '');
   return {
-  plugins: [react(), tailwindcss(), functions()],
+  plugins: [react(), tailwindcss(), functions(), keepCadPrivate()],
   // The local AI model files are large and static; do not watch them (Windows locks them while copying).
   server: { port: Number(env.PORT) || 5173, open: env.OPEN_BROWSER === 'true', watch: { ignored: ['**/public/models/**', '**/public/ort/**'] } },
   build: {

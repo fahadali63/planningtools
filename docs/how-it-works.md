@@ -87,7 +87,7 @@ The engine lives in the private FYP repository. It is **not** stored in this pub
 
 `public/cad` is ignored by Git. Without it FPro still works, and CAD actions say that the engine is not installed. The CAD tests are skipped in that case.
 
-**Before putting this online:** anyone who visits a site that contains `public/cad` can download the engine's code.
+**The engine stays private.** Code that runs in a visitor's browser can always be downloaded by that visitor. So `npm run build` leaves the engine out of the website and the desktop app. CAD works only with `npm run dev` on a computer where the setup was run.
 
 ## Known limits
 
