@@ -39,6 +39,7 @@
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0",
     "shpjs": "^6.2.0",
+    "sql.js": "1.17.0",
     "xlsx": "^0.18.5",
     "zustand": "^5.0.2"
   },
@@ -47,6 +48,7 @@
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^4.3.4",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.7.2",

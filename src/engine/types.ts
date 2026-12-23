@@ -10,6 +10,8 @@ export interface Answer {
   /** New layers and rasters, not yet in the project. */
   layers?: { name: string; feats: Feature[] }[];
   grids?: { name: string; unit: string; raster: Raster }[];
+  /** A line drawn under the result, such as heights along a road. */
+  chart?: { x: string; y: string; at: number[]; values: number[] };
   facts: Fact[]; inputs: Fact[]; method: string; sources: Source[]; notes: string[];
 }
 export type Say = (text: string) => void;

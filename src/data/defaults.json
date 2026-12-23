@@ -676,6 +676,90 @@
           "label": "Pest weather: lowest relative humidity",
           "value": 60,
           "unit": "%"
+        },
+        {
+          "id": "gis_storey",
+          "label": "Height of one storey, for buildings in 3D",
+          "value": 3.3,
+          "unit": "m"
+        },
+        {
+          "id": "gis_walk",
+          "label": "Walking speed",
+          "value": 4.8,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_bike",
+          "label": "Cycling speed",
+          "value": 15,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_limit",
+          "label": "Share of a signed speed limit that traffic reaches",
+          "value": 85,
+          "unit": "%"
+        },
+        {
+          "id": "gis_link",
+          "label": "Speed on a link road, as a share of its road",
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "id": "gis_car_motorway",
+          "label": "Driving speed: motorway",
+          "value": 100,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_trunk",
+          "label": "Driving speed: trunk road",
+          "value": 80,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_primary",
+          "label": "Driving speed: primary road",
+          "value": 50,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_secondary",
+          "label": "Driving speed: secondary road",
+          "value": 45,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_tertiary",
+          "label": "Driving speed: tertiary road",
+          "value": 40,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_unclassified",
+          "label": "Driving speed: minor road",
+          "value": 30,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_residential",
+          "label": "Driving speed: residential street",
+          "value": 25,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_living_street",
+          "label": "Driving speed: living street",
+          "value": 10,
+          "unit": "km/h"
+        },
+        {
+          "id": "gis_car_service",
+          "label": "Driving speed: service road",
+          "value": 15,
+          "unit": "km/h"
         }
       ]
     }

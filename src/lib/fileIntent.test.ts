@@ -32,6 +32,6 @@ describe('tool registry', () => {
   it('has a folder for every tool in the app, and a page for every map tool', () => {
     const folders = readdirSync('src/tools');
     expect(TOOLS.filter((t) => !t.href).map((t) => t.id).sort()).toEqual(folders.sort());
-    for (const t of TOOLS.filter((x) => x.href)) expect(t.href === '/gis' ? existsSync('src/gis/Gis.tsx') : existsSync(`.${t.href}index.html`), t.id).toBe(true);
+    for (const t of TOOLS.filter((x) => x.href)) expect(t.href === '/gis' ? existsSync('src/gis/Gis.tsx') : t.href === '/cad' ? existsSync('src/draft/Draft.tsx') : existsSync(`.${t.href}index.html`), t.id).toBe(true);
   });
 });

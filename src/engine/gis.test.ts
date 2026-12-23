@@ -13,6 +13,7 @@ const roads = { id: 'C', name: 'Roads', feats: [ln([[74, 31.005], [74.01, 31.005
 const g = { w: 20, h: 10, box: [74, 31, 74.02, 31.01] as [number, number, number, number] };
 const hill = { id: 'D', name: 'Heights', unit: 'm', raster: { grid: g, values: Float32Array.from({ length: 200 }, (_, i) => 200 + Math.abs((i % 20) - 10) * 3 + (9 - ((i / 20) | 0))) } };
 const area = { name: 'Town', box: g.box, shape: [sq(74, 31, 0.01, 'x')] };
+const many = { id: 'M', name: 'Samples', feats: Array.from({ length: 36 }, (_, i) => pt(74 + (i % 6) * 0.002, 31 + ((i / 6) | 0) * 0.002, i % 6 < 2 ? 10 + (i % 3) : 1 + (i % 2))) };
 /** One working call for every tool that needs no internet. */
 const calls: Record<string, Parameters<typeof gis>[0]> = {
   buffer: { op: 'buffer', a: points, params: { metres: 100 } }, dissolve: { op: 'dissolve', a: areas }, simplify: { op: 'simplify', a: areas }, reshape: { op: 'reshape', a: areas }, middle: { op: 'middle', a: areas }, hull: { op: 'hull', a: points }, along: { op: 'along', a: roads }, scatter: { op: 'scatter', a: areas }, square: { op: 'square', area, params: { metres: 200 } }, hex: { op: 'hex', area, params: { metres: 200 } }, circle: { op: 'circle', params: { at: '74.005, 31.005' } }, wkt: { op: 'wkt', params: { text: 'POINT(74 31)' } },
@@ -21,6 +22,10 @@ const calls: Record<string, Parameters<typeof gis>[0]> = {
   route: { op: 'route', a: roads, params: { from: '74, 31.005', to: '74.01, 31.01' } }, reach: { op: 'reach', a: roads, b: points, params: { metres: 400 } },
   rcalc: { op: 'rcalc', a: hill, params: { formula: 'a * 3.28' } }, classes: { op: 'classes', a: hill, params: { limits: '210, 220' } }, rclip: { op: 'rclip', a: hill, b: { ...areas, feats: [areas.feats[0]] } }, zonal: { op: 'zonal', a: hill, b: areas }, sample: { op: 'sample', a: hill, b: points }, areas: { op: 'areas', a: { ...hill, raster: { grid: g, values: hill.raster.values.map((v) => +(v > 215)) } } }, idw: { op: 'idw', a: points, area, params: { field: 'v' } }, density: { op: 'density', a: points, area },
   slope: { op: 'slope', a: hill }, aspect: { op: 'aspect', a: hill }, shade: { op: 'shade', a: hill }, contours: { op: 'contours', a: hill }, streams: { op: 'streams', a: hill, params: { hectares: 20 } }, gather: { op: 'gather', a: hill }, basin: { op: 'basin', a: hill, params: { at: '74.0105, 31.0005' } }, view: { op: 'view', a: hill, params: { at: '74.005, 31.005' } },
+  ellipse: { op: 'ellipse', params: { at: '74.01, 31.005', a: 200, b: 100 } }, voronoi: { op: 'voronoi', a: points, area }, smallbox: { op: 'smallbox', a: areas }, split: { op: 'split', a: roads }, check: { op: 'check', a: areas }, matrix: { op: 'matrix', a: points, b: areas },
+  trip: { op: 'trip', a: roads, params: { from: '74, 31.005', to: '74.01, 31.01', mode: 'car' } }, within: { op: 'within', a: roads, b: points, params: { minutes: '2, 5' } }, summary: { op: 'summary', a: areas, params: { by: 'code', field: 'pop' } }, groups: { op: 'groups', a: points, params: { n: 2 } },
+  hot: { op: 'hot', a: many, params: { field: 'v', metres: 300 } }, krige: { op: 'krige', a: many, area, params: { field: 'v', cell: 100 } }, classarea: { op: 'classarea', a: { ...hill, raster: { grid: g, values: hill.raster.values.map((v) => (v > 210 ? 2 : 1)) } }, b: areas },
+  profile: { op: 'profile', a: hill, b: roads }, sight: { op: 'sight', a: hill, params: { from: '74.001, 31.005', to: '74.018, 31.005' } },
 };
 describe('GIS engine', () => {
   it('has a working example of every offline tool', () => { expect(Object.keys(calls).sort()).toEqual(OPS.filter((o) => o.group !== 'Get data').map((o) => o.id).sort()); expect(new Set(OPS.map((o) => o.id)).size).toBe(OPS.length); });

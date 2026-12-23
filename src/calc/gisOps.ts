@@ -81,7 +81,8 @@ export function parseWKT(text: string): Feature[] {
 }
 export function circle(c: LngLat, metres: number): Feature { return { ...buffer([{ name: 'Circle', type: 'Point', coords: [c], props: {} }], metres)[0], name: `${metres} m circle` }; }
 /** Upper limits of `n` classes: equal steps, or the same number of features in each. Whole numbers get whole limits. */
-export function breaks(values: number[], n: number, how: 'equal' | 'quantile'): number[] {
+export function breaks(values: number[], n: number, how: 'equal' | 'quantile' | 'natural', nat?: (v: number[], n: number) => number[]): number[] {
+  if (how === 'natural' && nat) return nat(values, n);
   const v = values.filter(Number.isFinite).sort((a, b) => a - b); if (!v.length) return []; const lo = v[0], hi = v[v.length - 1], whole = v.every(Number.isInteger);
   const cut = Array.from({ length: n }, (_, i) => (how === 'equal' ? lo + ((hi - lo) * (i + 1)) / n : v[Math.min(v.length - 1, Math.ceil(((i + 1) * v.length) / n) - 1)])).map((c) => (whole ? Math.floor(c + 1e-9) : c)); return [...new Set(cut)];
 }

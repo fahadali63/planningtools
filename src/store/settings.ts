@@ -69,3 +69,5 @@ export function defaultLabel(id: string): string {
   for (const g of DEFAULT_GROUPS) for (const i of g.items) if (i.id === id) return `${i.label} (${i.unit})`;
   return id;
 }
+/** The same value outside a screen, for the engines. */
+export function defaultNow(id: string): number { const v = useSettings.getState().overrides[id] ?? FACTORY[id]; return Array.isArray(v) ? v[0] : v; }

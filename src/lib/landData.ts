@@ -171,7 +171,7 @@ function joinRings(lines: LngLat[][]): LngLat[][] {
 const inside = (p: LngLat, r: LngLat[]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > p[1] !== r[j][1] > p[1] && p[0] < ((r[j][0] - r[i][0]) * (p[1] - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 /** Turns the Overpass answer into points, lines and areas. */
 export function readOsm(els: El[], layer: string): Feature[] {
-  const KEEP = ['highway', 'building', 'landuse', 'waterway', 'natural', 'leisure', 'amenity', 'shop', 'railway', 'power', 'admin_level', 'surface', 'lanes', 'oneway', 'width', 'building:levels', 'addr:street', 'operator', 'religion', 'name:ur'];
+  const KEEP = ['highway', 'building', 'landuse', 'waterway', 'natural', 'leisure', 'amenity', 'shop', 'railway', 'power', 'admin_level', 'surface', 'lanes', 'oneway', 'width', 'maxspeed', 'access', 'foot', 'bicycle', 'motor_vehicle', 'motorcar', 'junction', 'oneway:bicycle', 'height', 'building:levels', 'addr:street', 'operator', 'religion', 'name:ur'];
   return els.flatMap((el): Feature[] => {
     const t = el.tags ?? {}, props: Feature['props'] = { layer, osm_id: `${el.type}/${el.id}` }; KEEP.forEach((k) => { if (t[k]) props[k.replace(':', '_')] = t[k]; });
     const name = t['name:en'] ?? t.name ?? t[Object.keys(t).find((k) => KEEP.includes(k)) ?? ''] ?? layer, make = (type: Feature['type'], coords: Feature['coords']): Feature => ({ name, type, coords, props });
