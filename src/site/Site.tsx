@@ -2,7 +2,7 @@
 // Counts, limits and document names are read from the app's own data, so the page cannot drift from the product.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen, Calculator, Check, ChevronRight, FileText, FileUp, Globe, Grid2x2, Languages, Minus, Plus, Search, WifiOff } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calculator, Check, DraftingCompass, Layers3, ChevronRight, FileText, FileUp, Globe, Grid2x2, Languages, Minus, Plus, Search, WifiOff } from 'lucide-react';
 import { STAGES, TOOLS, stageById, toolById, toolsByStage } from '../data/tools';
 import { DOCUMENTS, RULES, STANDARDS } from '../data/library';
 import { ADVISORY } from '../components/ResultCard';
@@ -10,11 +10,12 @@ import { HeroStats, Notch, SitePlan } from '../components/Shell';
 import { Logo } from '../components/brand';
 import { ClauseRef, Keycap, MOD, Pill, refText } from '../components/ui';
 import { WORKS_WITH } from '../lib/fileIntent';
+import { CAD_POINTS, CAD_TOOLS, GIS_OPENS, GIS_POINTS, GIS_TOOLS } from '../data/workspaces';
 import { plotCheck } from '../lib/plotCheck';
 import { fmt } from '../lib/format';
 import { version } from '../../package.json';
 
-const NAV = [{ to: '#product', label: 'Product' }, { to: '#tools', label: 'Tools' }, { to: '#how', label: 'How it works' }, { to: '#faq', label: 'FAQ' }];
+const NAV = [{ to: '#product', label: 'Product' }, { to: '#maps', label: 'GIS and CAD' }, { to: '#tools', label: 'Tools' }, { to: '#how', label: 'How it works' }, { to: '#faq', label: 'FAQ' }];
 const PDFS = 12; // files in ./library
 const W = 'mx-auto w-full max-w-[1440px] px-4 sm:px-10 min-[1180px]:px-16';
 const TEN = plotCheck(10);
@@ -33,6 +34,11 @@ const PROOF = [
   ['Conflicts are flagged', `When two rules give different limits, FPro shows both instead of quietly picking one. The library has ${CONFLICTS} of these.`],
   ['Gaps are honest', "If a value isn't in the library, FPro says so and asks you to enter it."],
 ];
+const ONLINE = TOOLS.filter((t) => t.online).map((t) => t.name);
+const SPACES = [
+  { id: 'gis', name: 'FPro GIS', to: '/gis', icon: Layers3, n: `${GIS_TOOLS} map tools`, d: 'Open your layers, study the land and measure what is near what, without another GIS program.', points: GIS_POINTS, alt: 'FPro GIS showing the districts of Punjab coloured by the literacy rate of the 2023 census', note: 'Districts of Punjab by literacy rate, census 2023. Grey districts have no figure. Boundaries: geoBoundaries.' },
+  { id: 'cad', name: 'FPro CAD', to: '/cad', icon: DraftingCompass, n: `${CAD_TOOLS} drawing tools`, d: 'Draw and change plans in real sizes, then print them to scale or open them in AutoCAD.', points: CAD_POINTS, alt: 'FPro CAD showing a 10 marla plot with its setback lines and dimensions', note: `A 10 marla plot in an approved scheme, with the setbacks from ${refText(TEN.env.setbackRule)}.` },
+];
 const STEPS = [
   { icon: ArrowUpRight, t: 'Open FPro', d: 'Open it in your browser. There is nothing to sign up for and no key to paste in.' },
   { icon: FileUp, t: 'Type or drop a file', d: `Ask in plain words, press ${MOD} K, or drop a site boundary or survey file onto the page.` },
@@ -40,9 +46,10 @@ const STEPS = [
 ];
 const FAQ = [
   ['Is FPro official advice?', 'No. Every result is a planning-level estimate. Confirm it with the relevant authority before you rely on it.'],
-  ['Does it need the internet?', `You need it to open the page. After that, ${TOOLS.filter((t) => !t.online).length} of the ${TOOLS.length} tools work without it. The Housing Map, the LULC Generator and the Map Data Extractor need it to fetch maps and satellite images, and so does the GeoTIFF Map Maker if you turn on a background.`],
+  ['Does it need the internet?', `You need it to open the page. After that, ${TOOLS.filter((t) => !t.online).length} of the ${TOOLS.length} tools work without it. These need it to fetch maps, weather or satellite images: ${ONLINE.join(', ')}. FPro GIS still opens, draws and measures your own files without it, and the GeoTIFF Map Maker needs it only for a background.`],
   ['Where do the rules come from?', `From ${PDFS} regulation PDFs, read clause by clause: the LDA building, land use, master plan and housing scheme rules, the Punjab housing scheme and land use plan rules, and the National Reference Manual. Each value keeps its document, clause, page and a short quote. FPro never fills a gap with a guess.`],
   ['Can I search in Roman Urdu?', 'Yes. Type “kitne ghar chahiye” or “sarak ki chorai” and FPro shows the tools that fit. You can mix Urdu and English words.'],
+  ['Do I need QGIS or AutoCAD?', `Not for everyday planning work. FPro GIS and FPro CAD are part of FPro and run in your browser. FPro GIS opens ${GIS_OPENS.join(', ')}. FPro CAD opens and saves DXF. Neither opens DWG, which is a closed format: save it as DXF first.`],
   ['What files can I drop in?', `${WORKS_WITH.join(', ')}. FPro looks at the file, says what it is, and lists the tools that can open it. The file is read on your device and is not uploaded.`],
 ];
 
@@ -111,6 +118,18 @@ export default function Site() {
           </div>
         </section>
 
+        <section id="maps" className={`${W} pb-16 sm:pb-28`} aria-labelledby="maps-h">
+          <p className="eyebrow text-coral-text">Maps and drawings</p><h2 id="maps-h" className="h-l mt-3 max-w-[900px]">A full GIS and a full CAD, built in.</h2>
+          <p className="mt-4 max-w-[640px] text-[17px] leading-[27px] text-slate-600">Both belong to FPro and work together. Send a map layer to CAD to draw on it, then send the drawing back to its place on the map.</p>
+          <ul className="mt-10 grid gap-4 lg:grid-cols-2">{SPACES.map((s) => <li key={s.id} className="flex flex-col overflow-hidden rounded-[32px] bg-slate-100">
+            <figure className="paper m-3 mb-0 overflow-hidden rounded-[24px] border border-slate-200 bg-white"><img src={`/site/${s.id}.webp`} width={1440} height={880} loading="lazy" decoding="async" alt={s.alt} className="block h-auto w-full" /></figure>
+            <div className="flex flex-1 flex-col p-6 sm:p-8"><p className="text-[12px] leading-5 text-slate-600">{s.note}</p>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><h3 className="flex items-center gap-3 text-[26px] font-bold leading-8 tracking-[-0.025em]"><s.icon size={24} strokeWidth={1.75} />{s.name}</h3><span className="num rounded-full bg-white px-3 py-1 text-[13px] font-semibold">{s.n}</span></div>
+              <p className="mt-3 text-[15px] leading-[23px] text-slate-600">{s.d}</p>
+              <ul className="mb-7 mt-5 space-y-2.5">{s.points.map((x) => <li key={x} className="flex gap-3 text-[15px] leading-[23px]"><Check size={16} strokeWidth={2} className="mt-1 shrink-0 text-coral-text" />{x}</li>)}</ul>
+              <span className="mt-auto"><Pill to={s.to} kind="secondary" arrow>{`Open ${s.name}`}</Pill></span></div></li>)}</ul>
+        </section>
+
         <section id="tools" className="bg-[#d5d8dd] py-16 dark:bg-slate-100 sm:py-24" aria-labelledby="inside"><div className={W}>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6"><div><p className="eyebrow text-[#a8332c] dark:text-coral-text">What's inside</p><h2 id="inside" className="h-l mt-3 max-w-[760px]">{TOOLS.length} tools across {STAGES.length} stages of planning.</h2></div><Pill to="/tools" kind="secondary" arrow>Browse all tools</Pill></div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{STAGES.map((s) => <li key={s.id}><Link to={`/tools#${s.id}`} className="flex h-full min-h-[180px] flex-col rounded-[24px] bg-white p-6 transition-transform duration-150 hover:-translate-y-0.5"><span className="flex items-start justify-between"><span className="grid h-11 w-11 place-items-center rounded-[14px] bg-slate-100"><s.icon size={20} strokeWidth={1.75} /></span><span className="font-mono text-xs text-slate-500">{String(s.step).padStart(2, '0')}</span></span><span className="head-3 mt-6">{s.title}</span><span className="mt-0.5 text-[13px] leading-5 text-slate-600">{s.hint}</span><span className="mt-3 text-[13px] font-semibold text-coral-text">{toolsByStage(s.id).length} tools</span></Link></li>)}</ul>
@@ -132,7 +151,7 @@ export default function Site() {
       </main>
       <footer className={`${W} pb-12 pt-14`}>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]"><div><Logo size={42} /><p className="mt-5 max-w-[320px] text-sm leading-6 text-slate-600">Planning tools for Pakistan. Your files never leave this device.</p></div>
-          {([['Product', [['#what', 'What FPro is'], ['#how', 'How it works'], ['#tools', 'Tools'], ['#faq', 'FAQ']]], ['Library', [['/library', 'Rules library'], ['/suggestions', 'Suggest a tool'], ['/about', 'About and credits']]]] as [string, [string, string][]][]).map(([h, l]) => <nav key={h} aria-label={h}><p className="eyebrow text-slate-500">{h}</p><ul className="mt-3 space-y-1">{l.map(([to, x]) => <li key={to}>{to.startsWith('#') ? <a href={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</a> : <Link to={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</Link>}</li>)}</ul></nav>)}</div>
+          {([['Product', [['#what', 'What FPro is'], ['#maps', 'GIS and CAD'], ['#how', 'How it works'], ['#tools', 'Tools'], ['#faq', 'FAQ']]], ['Library', [['/library', 'Rules library'], ['/suggestions', 'Suggest a tool'], ['/about', 'About and credits']]]] as [string, [string, string][]][]).map(([h, l]) => <nav key={h} aria-label={h}><p className="eyebrow text-slate-500">{h}</p><ul className="mt-3 space-y-1">{l.map(([to, x]) => <li key={to}>{to.startsWith('#') ? <a href={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</a> : <Link to={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</Link>}</li>)}</ul></nav>)}</div>
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-slate-200 pt-6 text-[13px] text-slate-600"><p>{ADVISORY}</p><p>FPro Tools <span className="font-mono text-xs">v{version}</span></p></div>
       </footer>
     </div>

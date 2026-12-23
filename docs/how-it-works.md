@@ -1,6 +1,6 @@
 # How FPro works: GIS, CAD and the project file
 
-This page describes the logic behind FPro GIS and FPro CAD. The CAD screen (`/cad`, see below) only sends actions and shows answers.
+This page describes the logic behind FPro GIS, FPro CAD and the private Scheme Planner. FPro GIS and FPro CAD are in every version. Where this page says "CAD engine", it means the plan generator used by the Scheme Planner (`/cad/plan`), which stays on the owner's computer.
 
 ## The idea in one picture
 
@@ -90,7 +90,7 @@ The engine lives in the private FYP repository. It is **not** stored in this pub
 
 `public/cad` is ignored by Git. Without it FPro still works, and CAD actions say that the engine is not installed. The CAD tests are skipped in that case.
 
-**The engine stays private.** Code that runs in a visitor's browser can always be downloaded by that visitor. So `npm run build` leaves the engine out of the website and the desktop app. CAD works only with `npm run dev` on a computer where the setup was run.
+**The engine stays private.** Code that runs in a visitor's browser can always be downloaded by that visitor. So `npm run build` leaves the engine out of the website and the desktop app. The Scheme Planner works only with `npm run dev` on a computer where the setup was run.
 
 ## Using the GIS tools
 
@@ -101,13 +101,27 @@ Open **FPro GIS** and choose the **Tools** tab. The list has every tool in the e
 - **Rasters:** they are listed on the Layers tab, where you can change colours, hide them or save them as GeoTIFF. "Keep as a raster" on the Satellite tab lets the tools use a satellite layer.
 - **GeoTIFF files:** WGS 84, UTM and web map files open. Only the first band is read, and large files are reduced to a million cells.
 
-## Using the CAD screen
+- **Drawing:** on the Layers tab choose Point, Line or Area and click the map. Enter or a double click finishes. "Move corners" changes a shape, and Undo goes back 50 steps.
+- **Look:** colour by a field, show labels, give areas a height for the 3D view, or step through dates.
+- **Steps:** every tool you run is written down under Tools. "Run them all again" repeats the list, also in another place. Steps can be saved and opened.
+- **Offline maps:** open an `.mbtiles` file with picture tiles and it becomes the background without internet.
+- **Travel time:** drive times use the speed of each road, or the typical speeds in Settings. They leave out traffic and signals.
 
-Run `npm run dev` and open **FPro CAD** on the dashboard. It is not part of the public website or the public installer.
+Not included: an AI chat (it needs a key), finding aircraft or vehicles by sound, and planning trips on public transport. Timetable files (GTFS) give stops, lines and departures only.
 
-To make your own Windows app with CAD inside: `npm run setup:cad`, then `npm ci --prefix desktop` (once), then `npm run build:private`. The app is `desktop/release-private/FPro-Tools-With-CAD-Private-2.0.2.exe`. Anyone who has this file can take the CAD code out of it, so do not share it.
+## Using FPro CAD
 
-1. **Site:** open a boundary file, or draw it on the map. FPro GIS also has a button, "Plan this in FPro CAD".
+Open **FPro CAD** (`/cad`). Choose a tool or type its short name, such as `L`, `REC` or `TR`. Type `12,5` for a place, `@3,4` from the last point, or `10<45` for a length and an angle. Save makes a `.fcad.json` file. Files has DXF, SVG, PNG and a PDF to scale. DWG does not open: save it as DXF first.
+
+FPro GIS sends a layer with "Draw on it in FPro CAD", and "To FPro GIS" sends the drawing back to the same place.
+
+## Using the Scheme Planner (private)
+
+Run `npm run dev` and open **Scheme Planner** on the dashboard. It is not part of the public website or the public installer.
+
+To make your own Windows app with CAD inside: `npm run setup:cad`, then `npm ci --prefix desktop` (once), then `npm run build:private`. The app is `desktop/release-private/FPro-Tools-With-CAD-Private-2.1.0.exe`. Anyone who has this file can take the CAD code out of it, so do not share it.
+
+1. **Site:** open a boundary file, or draw it on the map. FPro GIS also has a button, "Plan a scheme here".
 2. **Design:** choose a street pattern, the entrance, the rule book, land use, plot sizes and roads. Then choose Draw the plan. You can also type a request, or let it try 8 designs.
 3. **Edit:** click a plot to split it, join it, change its front or change its use. Mark a drain or power line, or place a mosque, school, clinic or park.
 4. **Files:** download the plan, or open it in FPro GIS.

@@ -30,11 +30,11 @@ export default function About() {
             </ul>
           </Accordion>
           <Accordion title={`Documents behind the library (${DOCUMENTS.length})`}><p className="mb-2">{RULES.length} rules and {STANDARDS.length} standards. Where two documents disagree, both values are kept and flagged.</p><ul className="list-disc space-y-1 pl-5">{DOCUMENTS.map((d) => <li key={d}>{d}</li>)}</ul></Accordion>
-          <Accordion title="What needs the internet"><p>Three tools, marked Online: the Housing Map, the LULC Generator and the Map Data Extractor. The GeoTIFF Map Maker needs it only for a satellite or street background. Every other tool works offline once the page has loaded. The online tools ask OpenStreetMap, Amazon's open data and the ESA land cover files for the area you pick; those services can see which area that is.</p></Accordion>
+          <Accordion title="What needs the internet"><p>The tools marked Online: {TOOLS.filter((t) => t.online).map((t) => t.name).join(', ')}. The GeoTIFF Map Maker needs it only for a satellite or street background, and FPro GIS works on your own files without it. Every other tool works offline once the page has loaded. The online tools ask free public sources, such as OpenStreetMap, NASA, Amazon's open data and the ESA land cover files, for the area you pick; those services can see which area that is.</p></Accordion>
           <Accordion title="Formulas"><p>Each tool names its method and shows the formula under “How we worked it out”. The full list is in <code className="font-mono text-[13px]">docs/formulas.md</code> in the project folder.</p></Accordion>
           <Accordion title="Credits">
             <p>The Housing Map is based on gharmap by Abdullah Ibn Talha, used with the author's permission and under the MIT licence. Map data © OpenStreetMap contributors. Satellite backgrounds © Esri and its suppliers. The LULC Generator and Map Data Extractor use modified Copernicus Sentinel data, ESA WorldCover 2021 (CC BY 4.0) and Terrain Tiles by Mapzen.</p>
-            <p className="mt-2">Built with React, TypeScript, Tailwind CSS, Zustand, Chart.js, SheetJS, cmdk, lucide icons, Motion, MapLibre, geotiff.js, proj4js, shpjs and jsPDF. Scanned library pages were read with Tesseract OCR during setup.</p>
+            <p className="mt-2">Built with React, TypeScript, Tailwind CSS, Zustand, Chart.js, SheetJS, cmdk, lucide icons, Motion, MapLibre, geotiff.js, proj4js, shpjs and jsPDF and sql.js. The tool list of FPro GIS follows giscraft by Sandra Schipal and RustGIS by the RustGIS contributors. Scanned library pages were read with Tesseract OCR during setup.</p>
           </Accordion>
         </section>
       </main>

@@ -156,7 +156,18 @@ Standard formula: law of cosines. Corners B and D are placed from their distance
 | Streams, drained area, catchment | D8, O'Callaghan and Mark 1984 | Each cell drains to its steepest lower neighbour |
 | What can be seen | Line of sight | A cell is seen if no cell on the way rises above the line |
 | Route and reach | Dijkstra 1959 | Shortest length along the lines |
+| Travel time | Dijkstra 1959 | Smallest sum of `length / speed` along the roads, with one-way streets. No traffic or signals |
+| Hot and cold spots | Getis-Ord Gi*, Ord and Getis 1995; Moran's I, 1950 | z score of the sum of values within the radius |
+| Fill between points, with error | Ordinary kriging, Cressie 1985 | Weights from a fitted spherical variogram, using the 12 closest points |
+| Groups of places | K-means, Lloyd 1982 | Every place joins its nearest middle, best of 8 starts |
+| Natural breaks | Jenks 1967 | Classes with the smallest squared distance to their mean |
+| Nearest place areas | Voronoi 1908 | Every spot belongs to its nearest point |
 
 ## FPro CAD
+
+Area is the shoelace formula plus `r² (θ - sin θ) / 2` for each arc. Arcs are kept as `tan(angle / 4)`, as in DXF.
+
+## Scheme Planner (private)
+
 
 The plan comes from the layout generator of the FYP project. Area is the shoelace formula in feet. 1 kanal is 20 marla of 225 sq ft. Scheme limits come from the library (see `docs/how-it-works.md`).

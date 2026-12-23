@@ -1,6 +1,6 @@
 # FPro Tools
 
-Planning tools for urban, regional and rural planners in Pakistan: 113 tools in 12 stages, with 190 cited rules and standards from the `library` folder.
+Planning tools for urban, regional and rural planners in Pakistan: 114 tools in 12 stages, with 190 cited rules and standards from the `library` folder.
 
 ## Run it
 
@@ -19,7 +19,8 @@ Then open http://localhost:5173.
 
 - Calculators, checkers and simulators that work offline once the page has loaded.
 - **FPro GIS**: layers, rasters, analysis, terrain and streams, routes and satellite layers for Pakistan.
-- **FPro CAD**: turns a boundary into a housing scheme plan. It works only on the owner's computer, after one setup step. See `docs/how-it-works.md`.
+- **FPro CAD**: draws and edits plans, opens and saves DXF, and prints a PDF to scale.
+- **Scheme Planner**: turns a boundary into a housing scheme plan. It works only on the owner's computer, after one setup step. See `docs/how-it-works.md`.
 - **Housing Map**: every housing society in Lahore with rents, prices, approval status and what is nearby.
 - **LULC Generator**: pick an area and get a land use and land cover map from satellite images, with class areas and change between two years.
 - **Map Data Extractor**: roads, buildings, land use, heights, contours, satellite images and more for any area, as shapefile, GeoJSON, KML, CSV or GeoTIFF.

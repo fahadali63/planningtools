@@ -13,7 +13,7 @@
 
 The tool learns from the ESA 2021 map and reports how well it agrees with that map on cells it did not learn from. In a Lahore test of 9.5 by 8.9 km with a February 2021 image, agreement was 84.5% (kappa 0.77). Mixed suburban areas score lower: 74.6% (kappa 0.61) for an 8 km square at 31.45 N, 74.25 E in 2026. This is agreement with another map, not accuracy on the ground.
 
-## FPro GIS, Data Lab and FPro CAD
+## FPro GIS, Data Lab and the Scheme Planner
 
 | Data or code | Used by | Source | Terms |
 |---|---|---|---|
@@ -22,7 +22,9 @@ The tool learns from the ESA 2021 map and reports how well it agrees with that m
 | Provinces, divisions, districts, tehsils | FPro GIS | geoBoundaries, stored in `public/boundaries` | See `scripts/build-boundaries.mjs`. Credit geoBoundaries |
 | Pakistan tables | Data Lab | [pakData](https://github.com/junaidaslam2006/pakData), stored in `public/pakdata` | Credit the author. Check the terms of each table before publishing it |
 | Topographic background | FPro GIS | OpenTopoMap | CC BY-SA. Credit OpenTopoMap |
-| Plan engine | FPro CAD | The FYP project (private) | Not stored in this repository |
-| Python in the browser | FPro CAD | [Pyodide](https://pyodide.org) | MPL 2.0 |
+| SQLite in the browser | FPro GIS (GeoPackage, MBTiles) | [sql.js](https://github.com/sql-js/sql.js) | MIT |
+| Hills in the 3D view | FPro GIS | Terrain Tiles on Amazon open data, by Mapzen | Free with credit |
+| Plan engine | Scheme Planner (private) | The FYP project (private) | Not stored in this repository |
+| Python in the browser | Scheme Planner (private) | [Pyodide](https://pyodide.org) | MPL 2.0 |
 
-Ideas came from [MapPosterCreator](https://github.com/k4m454k/MapPosterCreator), [mapCreator](https://github.com/sjev/mapCreator) and [giscraft](https://github.com/sandraschi/giscraft).
+Ideas came from [MapPosterCreator](https://github.com/k4m454k/MapPosterCreator), [mapCreator](https://github.com/sjev/mapCreator), [giscraft](https://github.com/sandraschi/giscraft) and [RustGIS](https://github.com/opengeos/RustGIS). The last two are not included: FPro has its own code for the features it took from them.

@@ -18,6 +18,7 @@ describe('dropped files', () => {
   it('sends rasters and zipped shapefiles to the map maker', () => {
     for (const n of ['a.tif', 'b.TIFF', 'c.zip']) { const r = detectFile(n, '', () => []); expect(r.ok && r.intent.best).toBe('map-maker'); }
   });
+  it('sends map packages to FPro GIS', () => { for (const n of ['a.gpx', 'b.gpkg', 'c.mbtiles', 'd.osm.pbf', 'e.topojson', 'f.asc']) { const r = detectFile(n, '', () => []); expect(r.ok && r.intent.best, n).toBe('fpro-gis'); } });
   it('explains files it cannot open', () => {
     const r = detectFile('plan.dwg', '', () => []);
     expect(!r.ok && r.reason).toContain('DXF');
