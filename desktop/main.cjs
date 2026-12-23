@@ -80,8 +80,8 @@ else {
   app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); } });
   app.whenReady().then(() => {
     protocol.handle('https', answer);
-    // The street map server asks every program to say who it is.
-    session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://tile.openstreetmap.org/*', 'https://nominatim.openstreetmap.org/*'] }, (d, done) => done({ requestHeaders: { ...d.requestHeaders, 'User-Agent': `FProToolsDesktop/${app.getVersion()}` } }));
+    // The OpenStreetMap servers ask every program to say who it is. Without a name and a Referer the map data server answers 406.
+    session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://tile.openstreetmap.org/*', 'https://nominatim.openstreetmap.org/*', 'https://overpass-api.de/*', 'https://overpass.private.coffee/*'] }, (d, done) => done({ requestHeaders: { ...d.requestHeaders, 'User-Agent': `FProToolsDesktop/${app.getVersion()}`, Referer: `${HOME}/` } }));
     session.defaultSession.setPermissionRequestHandler((_, what, done) => done(['geolocation', 'clipboard-sanitized-write', 'fullscreen'].includes(what)));
     menu(); open(); app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) open(); });
   });

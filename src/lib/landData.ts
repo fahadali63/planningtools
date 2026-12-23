@@ -182,13 +182,17 @@ export function readOsm(els: El[], layer: string): Feature[] {
     const holes = joinRings(ways((r) => r === 'inner')); return joinRings(ways((r) => r !== 'inner')).map((o) => make('Polygon', [o, ...holes.filter((h) => inside(h[0], o))]));
   });
 }
+const REFUSED = 'The OpenStreetMap server refused this app, and its backup is not working. Wait an hour, reload FPro and try again.';
+/** Servers that refused this app. They are not asked again until the page is reloaded, because repeated tries can lead to a ban. */
+const refused = new Set<string>();
 export async function osm(layer: OsmLayer, [w, s, e, n]: Box, say: Say): Promise<Feature[]> {
   const q = `[out:json][timeout:60][maxsize:134217728];(${layer.q.map((x) => `${x}(${s},${w},${n},${e});`).join('')});out tags geom;`;
   let last = '';
   for (const host of ['https://overpass-api.de', 'https://overpass.private.coffee']) {
+    if (refused.has(host)) { last ||= REFUSED; continue; }
     say(`Asking OpenStreetMap for ${layer.name.toLowerCase()}`);
     try {
-      const r = await fetch(`${host}/api/interpreter`, { method: 'POST', body: new URLSearchParams({ data: q }) }); if (!r.ok) { last = r.status === 429 || r.status === 504 ? 'The OpenStreetMap server is busy. Wait a minute and try again, or pick a smaller area.' : `The OpenStreetMap server answered ${r.status}.`; continue; }
+      const r = await fetch(`${host}/api/interpreter`, { method: 'POST', body: new URLSearchParams({ data: q }) }); if (r.status === 406 || r.status === 403) { refused.add(host); last = REFUSED; continue; } if (!r.ok) { last = r.status === 429 || r.status === 504 ? 'The OpenStreetMap server is busy. Wait a minute and try again, or pick a smaller area.' : `The OpenStreetMap server answered ${r.status}.`; continue; }
       const j = await r.json(); if (j.remark && !j.elements.length) { last = 'This area is too large for one request. Pick a smaller area.'; continue; }
       return readOsm(j.elements, layer.id);
     } catch { last ||= 'Could not reach OpenStreetMap. Check your internet connection.'; }
