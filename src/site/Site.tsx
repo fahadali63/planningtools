@@ -2,7 +2,7 @@
 // Counts, limits and document names are read from the app's own data, so the page cannot drift from the product.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen, Calculator, Check, DraftingCompass, Layers3, ChevronRight, FileText, FileUp, Globe, Grid2x2, Languages, Minus, Plus, Search, WifiOff } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calculator, Check, DraftingCompass, Layers3, ChevronRight, Download, FileText, FileUp, Globe, Grid2x2, Languages, Minus, Plus, Search, WifiOff } from 'lucide-react';
 import { STAGES, TOOLS, stageById, toolById, toolsByStage } from '../data/tools';
 import { DOCUMENTS, RULES, STANDARDS } from '../data/library';
 import { ADVISORY } from '../components/ResultCard';
@@ -11,11 +11,12 @@ import { Logo } from '../components/brand';
 import { ClauseRef, Keycap, MOD, Pill, refText } from '../components/ui';
 import { WORKS_WITH } from '../lib/fileIntent';
 import { CAD_POINTS, CAD_TOOLS, GIS_OPENS, GIS_POINTS, GIS_TOOLS } from '../data/workspaces';
+import { APP, APP_FILES } from '../data/app';
 import { plotCheck } from '../lib/plotCheck';
 import { fmt } from '../lib/format';
 import { version } from '../../package.json';
 
-const NAV = [{ to: '#product', label: 'Product' }, { to: '#maps', label: 'GIS and CAD' }, { to: '#tools', label: 'Tools' }, { to: '#how', label: 'How it works' }, { to: '#faq', label: 'FAQ' }];
+const NAV = [{ to: '#product', label: 'Product' }, { to: '#maps', label: 'GIS and CAD' }, { to: '#tools', label: 'Tools' }, { to: '#how', label: 'How it works' }, ...(APP.ready ? [{ to: '#download', label: 'Download' }] : []), { to: '#faq', label: 'FAQ' }];
 const PDFS = 12; // files in ./library
 const W = 'mx-auto w-full max-w-[1440px] px-4 sm:px-10 min-[1180px]:px-16';
 const TEN = plotCheck(10);
@@ -43,6 +44,11 @@ const STEPS = [
   { icon: ArrowUpRight, t: 'Open FPro', d: 'Open it in your browser. There is nothing to sign up for and no key to paste in.' },
   { icon: FileUp, t: 'Type or drop a file', d: `Ask in plain words, press ${MOD} K, or drop a site boundary or survey file onto the page.` },
   { icon: Check, t: 'Use the answer and its source', d: 'Check the inputs, formula and clause, then use the figure in your report or drawing.' },
+];
+const APP_STEPS = [
+  ['Download the file', 'Nothing needs installing. Choose the installer version if you want FPro in the Start menu.'],
+  ['Double-click to open it', 'Windows may say the publisher is unknown, because the app has no paid certificate. Click More info, then Run anyway.'],
+  ['Come back for updates', 'The app does not update by itself. This page always has the newest version.'],
 ];
 const FAQ = [
   ['Is FPro official advice?', 'No. Every result is a planning-level estimate. Confirm it with the relevant authority before you rely on it.'],
@@ -78,7 +84,7 @@ export default function Site() {
             <p className="on-dark inline-flex min-h-9 items-center gap-2 rounded-full py-1 pl-1.5 pr-3.5 text-[13px] font-semibold"><span className="rounded-full bg-coral px-2.5 py-0.5 text-xs">Offline</span>Built for urban, regional and rural planners in Pakistan</p>
             <h1 className="h-xl mt-6">Plan with answers <br className="hidden lg:block" />you can cite.</h1>
             <p className="mt-5 text-[15px] leading-6 text-white/70 sm:text-[17px] sm:leading-[27px] lg:mx-auto lg:max-w-[620px]">FPro is a toolkit with {TOOLS.length} planning tools. Check a plot, project a population or size a drain, and every answer shows the rule or formula it comes from.</p>
-            <div className="mt-7 flex flex-wrap gap-2.5 lg:justify-center"><Pill to="/app" kind="accent" arrow>Open FPro</Pill><Pill href="#how" kind="dark">See how it works</Pill></div>
+            <div className="mt-7 flex flex-wrap gap-2.5 lg:justify-center"><Pill to="/app" kind="accent" arrow>Open FPro</Pill><Pill href="#how" kind="dark">See how it works</Pill>{APP.ready && <Pill href="#download" kind="dark" icon={Download}>Windows app</Pill>}</div>
           </div>
           <div className="mt-10 flex flex-col gap-5 lg:mt-auto lg:flex-row lg:items-end lg:justify-between"><div className="max-lg:hidden"><Pill to="/tools" kind="dark" arrow>Browse {TOOLS.length} tools</Pill></div><HeroStats /></div>
         </div>
@@ -144,6 +150,11 @@ export default function Site() {
             <p className="text-[13px] text-slate-600">{ADVISORY}</p></div>
           <ul className="self-start overflow-hidden rounded-[28px] bg-white">{DOCUMENTS.map((d) => <li key={d} className="border-b border-slate-200 last:border-0"><Link to={`/library?q=${encodeURIComponent(d)}`} className="flex min-h-[58px] items-center gap-4 px-5 py-3 text-[15px] font-semibold leading-5 transition-colors duration-150 hover:bg-slate-50"><FileText size={18} strokeWidth={1.75} className="shrink-0" /><span className="flex-1">{d.replace('Lahore Development Authority', 'LDA')}</span><ChevronRight size={16} strokeWidth={1.75} className="text-slate-500" /></Link></li>)}</ul></div></section>
 
+        {APP.ready && <section id="download" className="panel mx-3 mt-16 rounded-[32px] px-5 py-14 text-[#fff] sm:mx-4 sm:mt-28 sm:px-12 sm:py-20" aria-labelledby="download-h"><div className="mx-auto grid max-w-[1312px] gap-10 lg:grid-cols-2 lg:gap-16">
+          <div><p className="eyebrow text-coral">Windows app</p><h2 id="download-h" className="head-1 mt-3">Keep FPro on your own computer.</h2><p className="mt-4 max-w-[560px] text-[17px] leading-[27px] text-white/70">The same {TOOLS.length} tools in one window, without a browser. Online maps still need the internet. It is free.</p>
+            <div className="mt-7 flex flex-wrap gap-2.5"><Pill href={APP_FILES.portable} kind="accent" icon={Download}>Download for Windows</Pill><Pill href={APP_FILES.setup} kind="dark">Installer version</Pill></div>
+            <p className="mt-4 text-[13px] leading-5 text-white/70">Version <span className="font-mono text-xs">{APP.version}</span>, for 64-bit Windows, more than 100 MB. <a href={APP_FILES.page} className="underline underline-offset-4 hover:text-[#fff]">All files on GitHub</a></p></div>
+          <ol className="space-y-6 self-center">{APP_STEPS.map(([t, d], i) => <li key={t} className="flex gap-5"><span className="pt-1 font-mono text-xs text-coral">0{i + 1}</span><div><h3 className="head-3">{t}</h3><p className="mt-1 text-[15px] leading-[23px] text-white/70">{d}</p></div></li>)}</ol></div></section>}
         <section id="faq" className={`${W} grid gap-10 py-16 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16`} aria-labelledby="faq-h"><div><p className="eyebrow text-coral-text">FAQ</p><h2 id="faq-h" className="head-1 mt-3">Questions planners ask first.</h2><p className="mb-6 mt-4 text-[15px] leading-6 text-slate-600">Missing a tool you need? Tell us what to build next.</p><Pill to="/suggestions" kind="secondary" arrow>Suggest a tool</Pill></div>
           <ul className="space-y-3">{FAQ.map(([q, a], i) => <Question key={q} id={`a${i}`} q={q} a={a} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />)}</ul></section>
 
@@ -151,7 +162,7 @@ export default function Site() {
       </main>
       <footer className={`${W} pb-12 pt-14`}>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]"><div><Logo size={42} /><p className="mt-5 max-w-[320px] text-sm leading-6 text-slate-600">Planning tools for Pakistan. Your files never leave this device.</p></div>
-          {([['Product', [['#what', 'What FPro is'], ['#maps', 'GIS and CAD'], ['#how', 'How it works'], ['#tools', 'Tools'], ['#faq', 'FAQ']]], ['Library', [['/library', 'Rules library'], ['/suggestions', 'Suggest a tool'], ['/about', 'About and credits']]]] as [string, [string, string][]][]).map(([h, l]) => <nav key={h} aria-label={h}><p className="eyebrow text-slate-500">{h}</p><ul className="mt-3 space-y-1">{l.map(([to, x]) => <li key={to}>{to.startsWith('#') ? <a href={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</a> : <Link to={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</Link>}</li>)}</ul></nav>)}</div>
+          {([['Product', [['#what', 'What FPro is'], ['#maps', 'GIS and CAD'], ['#how', 'How it works'], ['#tools', 'Tools'], ...(APP.ready ? [['#download', 'Windows app']] : []), ['#faq', 'FAQ']]], ['Library', [['/library', 'Rules library'], ['/suggestions', 'Suggest a tool'], ['/about', 'About and credits']]]] as [string, [string, string][]][]).map(([h, l]) => <nav key={h} aria-label={h}><p className="eyebrow text-slate-500">{h}</p><ul className="mt-3 space-y-1">{l.map(([to, x]) => <li key={to}>{to.startsWith('#') ? <a href={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</a> : <Link to={to} className="inline-flex min-h-8 items-center text-[15px] font-medium hover:underline">{x}</Link>}</li>)}</ul></nav>)}</div>
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-slate-200 pt-6 text-[13px] text-slate-600"><p>{ADVISORY}</p><p>FPro Tools <span className="font-mono text-xs">v{version}</span></p></div>
       </footer>
     </div>
